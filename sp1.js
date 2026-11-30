@@ -39,7 +39,7 @@ S.sw=(x,y,on)=>`<g data-sw="1" style="cursor:pointer" transform="translate(${x},
  <rect x="-44" y="6" width="88" height="14" rx="5" fill="#5b3b22"/><circle cx="-30" cy="0" r="7" fill="url(#metal)"/><circle cx="30" cy="0" r="7" fill="url(#metal)"/>
  <line x1="-30" y1="0" x2="${on?34:12}" y2="${on?-2:-32}" stroke="url(#copper)" stroke-width="7" stroke-linecap="round"/>
  <circle cx="${on?34:12}" cy="${on?-2:-32}" r="6" fill="#1b2833"/>
- <text x="0" y="44" text-anchor="middle" font-size="15" fill="${on?'#8ef0b0':'#ffb347'}" font-weight="700">${on?'المفتاح مغلق':'اضغطي لغلق المفتاح'}</text></g>`;
+ <text x="0" y="44" text-anchor="middle" font-size="15" fill="${on?'#8ef0b0':'#ffb347'}" font-weight="700">${on?'المفتاح مغلق':'اضغطوا لغلق المفتاح'}</text></g>`;
 S.ammeter=(x,y,I,short)=>{const a=-60+Math.min(I,3)/3*120;const r=a*Math.PI/180;
  return `<g transform="translate(${x},${y})"><rect x="-42" y="-40" width="84" height="80" rx="14" fill="#f4f1ea" stroke="#c0392b" stroke-width="4"/>
  <path d="M-28,8 A30,30 0 0 1 28,8" fill="none" stroke="#999" stroke-width="2"/>
