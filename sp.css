@@ -1,0 +1,26 @@
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:140px;border:2px solid var(--navy);background:var(--card);color:var(--ink);border-radius:30px;padding:10px 14px;font:700 16px Alexandria;cursor:pointer;min-height:46px}
+.tabs button.on{background:var(--navy);color:#fff}
+.bench2{background:linear-gradient(160deg,#16303f,#0e1f33);border-radius:26px;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench2 svg{width:100%;height:auto;display:block}
+.bench2 .drag{cursor:grab}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.meters div{background:var(--navy);color:#fff;border-radius:16px;padding:8px;text-align:center;font-size:13px}
+.meters b{display:block;font-size:22px;color:#ffb347;direction:ltr}
+.steps2{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.steps2 li{display:flex;gap:10px;align-items:flex-start;background:var(--peach2);border-radius:16px;padding:10px 12px;border:2px solid transparent}
+.steps2 li .ck{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.steps2 li.now{border-color:var(--orange)}
+.steps2 li.done{background:var(--gbg)}
+.steps2 li.done .ck{background:var(--green)}
+.steps2 li .ob{display:none;color:var(--green);font-weight:700;margin-top:4px}
+.steps2 li.done .ob{display:block}
+.concl2{display:none;margin-top:12px;background:var(--gbg);border:3px solid var(--green);border-radius:20px;padding:12px 16px;font-weight:600}
+.concl2.show{display:block;animation:in .4s ease}
+.warn{display:none;background:#fdecee;color:#a11f1f;border:2px solid var(--red);border-radius:16px;padding:8px 12px;margin-top:10px;font-weight:700}
+.warn.show{display:block}
+.prob .sol{margin-top:8px}
+.prob .sol div{direction:ltr;text-align:left;font-weight:600;padding:5px 12px;border-radius:12px;background:var(--peach2);margin-top:6px;animation:in .3s ease}
+.prob .sol div.st{direction:rtl;text-align:right;background:none;color:var(--mute)}
+.wz{display:inline-block;background:var(--red);color:#fff;border-radius:20px;padding:0 9px;font-size:12px;margin-right:6px;vertical-align:2px}
+.ptabs{display:flex;gap:8px;margin-bottom:10px}
