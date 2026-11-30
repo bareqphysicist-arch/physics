@@ -51,7 +51,7 @@ function upd(){V=+$('v').value;R=+$('rr').value;I=V/R;
   $('ieq').textContent=`I = V / R = ${V} / ${R} = ${fmt(I)} A`;
   $('am').textContent=I.toFixed(2);$('vm').textContent=V;$('rl').textContent=`R = ${R} Ω`;$('bl').textContent=`بطارية ${V}V`;
   $('gl').setAttribute('opacity',Math.min(.95,(V*I)/120+.05).toFixed(2));
-  $('hint').textContent=I>=4?'تيار كبير! لاحظي توهج المقاومة (حرارة) بسبب تصادم الإلكترونات بذرات الموصل.':R>=20?'مقاومة كبيرة… لاحظي أن التيار صغير والإلكترونات تتحرك ببطء.':'جرّبي: ثبّتي المقاومة وضاعفي فرق الجهد… ماذا يحدث للتيار؟';
+  $('hint').textContent=I>=4?'تيار كبير! لاحظوا توهج المقاومة (حرارة) بسبب تصادم الإلكترونات بذرات الموصل.':R>=20?'مقاومة كبيرة… لاحظوا أن التيار صغير والإلكترونات تتحرك ببطء.':'جرّبوا: ثبّتوا المقاومة وضاعفوا فرق الجهد… ماذا يحدث للتيار؟';
   graph()}
 $('v').addEventListener('input',upd);$('rr').addEventListener('input',upd);
 $('te').onclick=()=>{mode='e';$('te').classList.add('on');$('tc').classList.remove('on');$('dl').textContent='النقاط: حركة الإلكترونات (من القطب السالب إلى الموجب)'};
