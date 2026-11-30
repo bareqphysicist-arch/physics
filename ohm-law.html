@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قانون أوم التفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ohm.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div style="flex:1">
+    <h1><span class="no">8-3</span>قانون أوم</h1>
+    <p>الفصل الثالث: التيار الكهربائي · الصف الثالث المتوسط · ملزمة تفاعلية</p>
+  </div>
+</div></header>
+
+<main class="wrap">
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+  <div class="bubble"><span id="t0">أهلاً بكِ في مختبر قانون أوم! حرّكي المؤشرين وشاهدي كيف يتغير التيار. تذكّري: <b>كلما زاد فرق الجهد زاد التيار، وكلما زادت المقاومة قلّ التيار.</b></span><br>
+  <button class="say" data-t="t0">▶ اسمعي الشرح</button></div></div>
+
+<section>
+<h2>المختبر الافتراضي</h2>
+<div class="lab">
+  <div class="bench"><svg id="circ" viewBox="0 0 700 380" aria-label="دائرة كهربائية: بطارية وأميتر ومقاومة وفولطميتر"></svg></div>
+  <div class="card ctrl">
+    <label for="v">فرق جهد البطارية <output id="vo">12 V</output></label>
+    <input type="range" id="v" min="1" max="24" step="1" value="12">
+    <label for="rr">المقاومة <output id="ro">6 Ω</output></label>
+    <input type="range" id="rr" min="1" max="30" step="1" value="6">
+    <div class="res"><div>قراءة الأميتر (التيار)</div><div class="big" id="io">2 A</div><div class="eq" id="ieq">I = V / R = 12 / 6 = 2 A</div></div>
+    <div class="toggle"><button id="te" class="on">حركة الإلكترونات</button><button id="tc">التيار الاصطلاحي</button></div>
+    <div class="graph"><svg id="gr" viewBox="0 0 300 182" style="width:100%;height:auto;direction:ltr"></svg><div style="font-size:13px;color:var(--mute);text-align:center">العلاقة بين فرق الجهد والتيار خط مستقيم: التيار يتناسب طردياً مع فرق الجهد</div></div>
+    <div class="hint" id="hint">جرّبي: ثبّتي المقاومة وضاعفي فرق الجهد… ماذا يحدث للتيار؟</div>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>مثلث قانون أوم</h2>
+<div class="card tri">
+  <svg viewBox="0 0 300 250" id="trisvg" role="group" aria-label="مثلث قانون أوم">
+    <g data-k="V"><polygon points="150,14 218,125 82,125" fill="#e07b2a"/><text x="150" y="92" text-anchor="middle" fill="#fff" font-size="54" font-weight="800" font-style="italic" font-family="serif" id="lV">V</text></g>
+    <g data-k="I"><polygon points="82,128 150,128 150,236 14,236" fill="#7a1b2b"/><text x="96" y="200" text-anchor="middle" fill="#fff" font-size="50" font-weight="800" font-style="italic" font-family="serif" id="lI">I</text></g>
+    <g data-k="R"><polygon points="150,128 218,128 286,236 150,236" fill="#7a1b2b"/><text x="204" y="200" text-anchor="middle" fill="#fff" font-size="50" font-weight="800" font-style="italic" font-family="serif" id="lR">R</text></g>
+    <line x1="82" y1="128" x2="218" y2="128" stroke="#fff" stroke-width="6"/><line x1="150" y1="130" x2="150" y2="236" stroke="#fff" stroke-width="6"/>
+  </svg>
+  <div>
+    <p style="margin-top:0">ضعي إصبعك على الكمية المطلوبة (اضغطي عليها) فيظهر لكِ القانون:</p>
+    <div class="formula" id="fm">V = I × R</div>
+    <p id="fmt" style="text-align:center;color:var(--mute);margin:0">فرق الجهد = التيار × المقاومة</p>
+    <div class="hint">طريقة للحفظ: «<b>فاصوليا</b>» في الأعلى ← <b>ف</b>رق الجهد، و«<b>تمن</b>» في الأسفل ← <b>ت</b>يار × <b>م</b>قاومة.</div>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>اختبري معلوماتك قبل أن تقرئي الجواب</h2>
+<details><summary><span class="b">س</span>اذكر نص قانون أوم؟</summary><div class="in"><span class="term">قانون أوم:</span> حاصل قسمة فرق الجهد الكهربائي بين طرفي المقاوم على مقدار التيار المنساب فيه يساوي مقداراً ثابتاً ضمن حدود معينة، وقد سُمّي هذا الثابت <b>بالمقاومة الكهربائية</b> وتقاس بالأوم (Ω).</div></details>
+<details><summary><span class="b">س</span>عرّف الأوم؟ <small style="background:var(--red);color:#fff;border-radius:20px;padding:0 8px">وزاري 2018 تمهيدي</small></summary><div class="in"><span class="term">الأوم:</span> مقاومة موصل فرق الجهد بين طرفيه فولطاً واحداً ومقدار التيار المار خلاله أمبيراً واحداً.</div></details>
+<details><summary><span class="b">س</span>هل يمكن قياس المقاومة الكهربائية بطريقة مباشرة؟ <small style="background:var(--red);color:#fff;border-radius:20px;padding:0 8px">وزاري 2015 د3</small></summary><div class="in"><b>نعم</b>، باستعمال جهاز <b>الأوميتر</b>، ويجب أن تكون المقاومة المطلوب قياسها غير موصولة بالدائرة الكهربائية.</div></details>
+</section>
+
+<section>
+<h2>أمثلة محلولة خطوة بخطوة</h2>
+<div id="exs"></div>
+</section>
+
+<section>
+<h2>تدرّبي بنفسك</h2>
+<div class="card prac">
+  <div class="q" style="margin-bottom:8px"><span class="b">مسألة</span><span id="pq"></span></div>
+  <div class="row"><input id="pa" inputmode="decimal" aria-label="جوابك"><span id="pu" style="font-weight:700;direction:ltr"></span>
+    <button class="btn pri" id="pc">تحقّقي</button><button class="btn" id="pn">مسألة جديدة</button></div>
+  <div class="fb" id="pf"></div>
+</div>
+</section>
+
+<section>
+<h2>اختبار قصير</h2>
+<div id="quiz"></div>
+<div class="score" id="score"></div>
+</section>
+</main>
+<footer>ثانوية المستنصرية للبنات · الفيزياء · الصف الثالث المتوسط</footer>
+
+<script src="ohm1.js"></script>
+<script src="ohm2.js"></script>
+</body>
+</html>
