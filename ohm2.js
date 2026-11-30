@@ -18,15 +18,15 @@ let cur=null;
 function newP(){const Rs=[2,3,4,5,6,8,10,12,15,20],Is=[0.5,1,1.5,2,3,4];
   const r=Rs[Math.floor(Math.random()*Rs.length)],i=Is[Math.floor(Math.random()*Is.length)],v=r*i,t=['V','I','R'][Math.floor(Math.random()*3)];
   cur={r,i,v,t};
-  $('pq').textContent=t==='V'?`مقاومة (${r}Ω) يمر بها تيار (${i}A)، احسبي فرق الجهد بين طرفيها.`:t==='I'?`مقاومة (${r}Ω) رُبطت على فرق جهد (${v}V)، احسبي التيار المنساب فيها.`:`فرق الجهد بين طرفي موصل (${v}V) والتيار المار فيه (${i}A)، احسبي مقاومته.`;
+  $('pq').textContent=t==='V'?`مقاومة (${r}Ω) يمر بها تيار (${i}A)، احسبوا فرق الجهد بين طرفيها.`:t==='I'?`مقاومة (${r}Ω) رُبطت على فرق جهد (${v}V)، احسبوا التيار المنساب فيها.`:`فرق الجهد بين طرفي موصل (${v}V) والتيار المار فيه (${i}A)، احسبوا مقاومته.`;
   $('pu').textContent=t==='V'?'V':t==='I'?'A':'Ω';$('pa').value='';$('pf').textContent='';$('pf').className='fb'}
 $('pn').onclick=newP;
 $('pc').onclick=()=>{if(!cur)return;const a=parseFloat(($('pa').value||'').replace(',','.').replace('٫','.'));
   const ans=cur.t==='V'?cur.v:cur.t==='I'?cur.i:cur.r;
   const sol=cur.t==='V'?`V = I × R = ${cur.i} × ${cur.r} = ${fmt(ans)} V`:cur.t==='I'?`I = V / R = ${cur.v} / ${cur.r} = ${fmt(ans)} A`:`R = V / I = ${cur.v} / ${cur.i} = ${fmt(ans)} Ω`;
-  if(isNaN(a)){$('pf').textContent='اكتبي جوابك رقماً أولاً.';$('pf').className='fb no2';return}
+  if(isNaN(a)){$('pf').textContent='اكتبوا جوابكم رقماً أولاً.';$('pf').className='fb no2';return}
   const ok=Math.abs(a-ans)<0.011;$('pf').className='fb '+(ok?'ok':'no2');
-  $('pf').innerHTML=(ok?'أحسنتِ! جواب صحيح. ':'ليس تماماً، راجعي الحل: ')+`<span style="direction:ltr;display:inline-block">${sol}</span>`};
+  $('pf').innerHTML=(ok?'أحسنتم! جواب صحيح. ':'ليس تماماً، راجعوا الحل: ')+`<span style="direction:ltr;display:inline-block">${sol}</span>`};
 $('pa').addEventListener('keydown',e=>{if(e.key==='Enter')$('pc').click()});
 newP();
 const QZ=[
@@ -40,7 +40,7 @@ $('quiz').innerHTML=QZ.map((q,i)=>`<div class="card" style="margin-bottom:12px" 
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const card=b.closest('[data-q]');if(card.dataset.done)return;
   card.dataset.done=1;const q=QZ[+card.dataset.q];const j=+b.dataset.j;answered++;
   card.querySelectorAll('.opt')[q[2]].classList.add('right');if(j!==q[2])b.classList.add('wrong');else correct++;
-  if(answered===QZ.length){const s=$('score');s.style.display='block';s.textContent=`نتيجتكِ: ${correct} من ${QZ.length}`+(correct===QZ.length?' — ممتاز!':correct>=3?' — جيد جداً، راجعي الخطأ.':' — راجعي المثلث والأمثلة ثم أعيدي المحاولة.')}});
+  if(answered===QZ.length){const s=$('score');s.style.display='block';s.textContent=`نتيجتكم: ${correct} من ${QZ.length}`+(correct===QZ.length?' — ممتاز!':correct>=3?' — جيد جداً، راجعوا الخطأ.':' — راجعوا المثلث والأمثلة ثم أعيدوا المحاولة.')}});
 const ss=window.speechSynthesis;
 document.querySelectorAll('.say').forEach(b=>{if(!ss){b.style.display='none';return}
   b.onclick=()=>{try{ss.cancel();const u=new SpeechSynthesisUtterance($(b.dataset.t).textContent);u.lang='ar-SA';u.rate=.95;ss.speak(u)}catch(e){b.textContent='الصوت غير متاح في هذا المتصفح'}}});
