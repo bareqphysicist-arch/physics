@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر التوالي والتوازي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ohm.css">
+<link rel="stylesheet" href="sp.css">
+</head>
+<body>
+<header><div class="wrap"><div style="flex:1">
+<h1><span class="no">9-3</span>ربط المصابيح على التوالي والتوازي</h1>
+<p>الفصل الثالث: التيار الكهربائي · الصف الثالث المتوسط · مختبر افتراضي تجرّبين فيه بيدك</p>
+</div></div></header>
+<main class="wrap">
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t1">في ربط التوالي تُربط المصابيح الواحد بعد الآخر في مسار واحد. ابدئي بسحب مصباح واحد إلى الدائرة، ثم أغلقي المفتاح ولاحظي التوهج وقراءة الأميتر.</span><br>
+<button class="say" data-t="t1" data-a="sp-s">▶ اسمعي الشرح</button></div></div>
+
+<section>
+<h2>المختبر الافتراضي</h2>
+<div class="tabs"><button class="on" data-m="s">نشاط التوالي</button><button data-m="p">نشاط التوازي</button></div>
+<div class="lab">
+ <div>
+  <div class="bench2"><svg id="lab" viewBox="0 0 760 530" aria-label="لوحة تجربة: بطارية ومفتاح وأميتر ومصابيح تُسحب إلى الدائرة"></svg></div>
+  <div class="meters"><div>قراءة الأميتر<b id="mI">0 A</b></div><div>فرق الجهد على كل مصباح<b id="mV">—</b></div><div>المقاومة المكافئة<b id="mR">—</b></div></div>
+  <div class="warn" id="warn">⚠️ دائرة قصيرة! لا يوجد حمل في الدائرة فيمر تيار كبير جداً قد يُتلف الأميتر والبطارية. ضعي مصباحاً أو افتحي المفتاح.</div>
+ </div>
+ <div class="card">
+  <div style="font-weight:800;color:var(--maroon);margin-bottom:8px">خطوات النشاط</div>
+  <ol class="steps2" id="steps"></ol>
+  <div class="concl2" id="concl"></div>
+  <div class="hint">طريقة العمل: اسحبي المصباح بإصبعك إلى مكانه، أو اضغطي على المصباح ثم على مكانه. للفكّ اضغطي على المصباح المركّب. وفي التوالي اضغطي على مكان المصباح المفكوك لتوصيله بسلك.</div>
+  <button class="btn" id="reset" style="margin-top:10px">إعادة التجربة</button>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>تذكّري القوانين</h2>
+<div class="card" style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;direction:ltr;text-align:center;font-weight:600">
+<tr style="background:var(--peach)"><th style="padding:8px;direction:rtl">التوالي</th><th style="padding:8px;direction:rtl">التوازي</th></tr>
+<tr><td style="padding:8px">I = I₁ = I₂ = I₃</td><td style="padding:8px">I = I₁ + I₂ + I₃</td></tr>
+<tr><td style="padding:8px">V = V₁ + V₂ + V₃</td><td style="padding:8px">V = V₁ = V₂ = V₃</td></tr>
+<tr><td style="padding:8px">Req = R₁ + R₂ + R₃</td><td style="padding:8px">1/Req = 1/R₁ + 1/R₂ + 1/R₃</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>المسائل الوزارية محلولة خطوة بخطوة</h2>
+<div class="tabs"><button class="on" data-pm="s">مسائل التوالي (6)</button><button data-pm="p">مسائل التوازي (9)</button></div>
+<div id="probs"></div>
+</section>
+</main>
+<footer>ثانوية المستنصرية للبنات · الفيزياء · الصف الثالث المتوسط</footer>
+<script src="voice.js"></script>
+<script src="sp1.js"></script>
+<script src="sp2.js"></script>
+<script src="sp3.js"></script>
+</body>
+</html>
