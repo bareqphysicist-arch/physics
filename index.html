@@ -3,38 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الملزمة الافتراضية — الفيزياء للصف الثالث المتوسط</title>
+<title>مختبر الفيزياء الافتراضي — الفصل الثالث: التيار الكهربائي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css">
-<style>.cover{display:grid;grid-template-columns:1fr 2.1fr;gap:1.2em;height:100%}
-.cv{background:linear-gradient(160deg,#1f6f78,#0e1f33);color:#fff;border-radius:1.4em;padding:1.4em;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.cv h2{color:#fff;font-size:2.2em;line-height:1.2;margin:.2em 0}.cv h2::before{display:none}
-.cv .k{background:var(--orange);color:#2b1a08;border-radius:2em;padding:.1em .9em;font-weight:800;align-self:flex-start}
-.cv svg{position:absolute;left:-1em;top:-1em;width:38%;opacity:.18}
-.toc{grid-template-columns:repeat(2,1fr);align-content:start}</style>
+<style>
+.mhead{text-align:center;margin-bottom:.6em}
+.mhead .t{font-size:2em;font-weight:800;line-height:1.2}
+.mhead .s{color:var(--mute);font-size:.95em}
+.credit{text-align:center;color:var(--mute);font-size:.9em;line-height:1.8;margin-bottom:.7em}
+.credit b{color:var(--orange)}
+.credit a{display:inline-block;padding:.15em .9em;border-radius:2em;background:#1b2f49;border:.08em solid #2c4263;color:var(--ink);text-decoration:none;direction:ltr;font-size:.92em}
+.chsel{display:flex;justify-content:center;margin-bottom:.8em}
+.chsel span{background:var(--orange);color:#1b1200;border-radius:1em;padding:.35em 2.4em;font-weight:800;font-size:1.25em;text-align:center;line-height:1.4}
+.chsel small{display:block;font-weight:400;font-size:.62em;color:#4a3000}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}
+.grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.15em;background:#1b2f49;border:.08em solid #2c4263;border-radius:1em;padding:.7em .5em;color:var(--ink);text-decoration:none;font-weight:600;transition:transform .12s,background .12s}
+.grid a:hover,.grid a:focus-visible{background:#25416a;border-color:var(--orange);transform:translateY(-.12em);outline:none}
+.grid small{color:var(--mute);font-weight:400;font-size:.75em}
+.grid a.ex{border-color:var(--orange)}
+body.tall .grid{grid-template-columns:1fr 1fr}
+.nav{display:none}
+</style>
 </head>
 <body>
 <div class="book">
-<section class="spread" data-name="الفهرس">
-<div class="top"><span class="no">الفصل الثالث</span><h1>الملزمة الافتراضية: التيار الكهربائي</h1><span class="pg">الفيزياء · الصف الثالث المتوسط</span></div>
-<div class="body"><div class="cover">
-<div class="cv">
-<span class="k">ملزمة الفيزياء</span>
-<div><h2>الفصل الثالث<br>التيار الكهربائي</h2><p style="margin:0;opacity:.9">مختبرات افتراضية تبنون فيها الدوائر بأيديكم، وشرح وأسئلة وزارية ومسائل محلولة خطوة بخطوة.</p></div>
-<p style="margin:0;font-size:.85em;opacity:.85">💡 اختاروا موضوعاً من الفهرس، أو امسحوا رمز QR الموجود في الملزمة الورقية.</p>
-<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6"><rect x="20" y="40" width="160" height="120" rx="10"/><circle cx="100" cy="40" r="16" fill="#eea356" stroke="none"/><path d="M60 160 v-30 M140 160 v-30"/></g></svg>
+<section class="spread" data-name="القائمة">
+<div class="body scroll">
+<div class="mhead"><div class="t">مختبر الفيزياء الافتراضي</div><div class="s">اختاروا التجربة التي تريدون البدء بها</div></div>
+<div class="credit">إعداد الأستاذ <b>بارق عبد السادة</b> &nbsp; <a href="https://t.me/physbareq" target="_blank" rel="noopener noreferrer">✈ قناة التلي كرام: @physbareq</a></div>
+<div class="chsel"><span>⚡ الفصل الثالث<small>التيار الكهربائي</small></span></div>
+<div class="grid">
+<a href="current.html#2">١ ⚡ موصل أم عازل؟<small>2-3</small></a>
+<a href="current.html#3">٢ ⏱️ قياس الشحنة والتيار<small dir="ltr">I = q / t</small></a>
+<a href="current.html#4">٣ 〰️ التيار المستمر والمتناوب<small>DC و AC</small></a>
+<a href="meters.html#2">٤ 🔌 بناء الدائرة والأميتر<small>3-3 · 4-3</small></a>
+<a href="meters.html#3">٥ 🔋 الأميتر وعدد الأعمدة<small>وزاري 2016 د2</small></a>
+<a href="meters.html#4">٦ 📟 الفولطميتر والربط الخاطئ<small>5-3 · 6-3</small></a>
+<a href="resist.html#2">٧ Ω قياس مقاومة مجهولة<small>8-3</small></a>
+<a href="resist.html#3">٨ 🧵 سلك النيكروم<small>الطول ومساحة المقطع</small></a>
+<a href="ohm-law.html#2">٩ 📈 قانون أوم<small dir="ltr">V = I × R</small></a>
+<a href="series-parallel.html">١٠ 💡 التوالي والتوازي<small>9-3</small></a>
+<a href="cells.html#2">١١ 🔥 الدائرة القصيرة<small>10-3</small></a>
+<a href="cells.html#3">١٢ 🔋 ربط الأعمدة<small>11-3</small></a>
+<a href="test.html" class="ex">١٣ 🎓 اختبار الفصل الثالث<small>12 اختياراً و7 مسائل</small></a>
+<a href="current.html">📖 الشرح والأسئلة<small>التيار الكهربائي</small></a>
+<a href="meters.html#5">📖 أسئلة الأميتر والفولطميتر<small>وزاري</small></a>
+<a href="resist.html#4">📖 أسئلة المقاومة<small>وزاري</small></a>
 </div>
-<div class="scroll"><div class="toc">
-<a href="current.html"><span class="n">1-3 · 2-3</span><b>حركة الشحنات والتيار الكهربائي</b><small>مختبر الموصلات والعوازل · قياس q و t · التيار المستمر والمتناوب</small></a>
-<a href="meters.html"><span class="n">3-3 · 6-3</span><b>الدائرة الكهربائية والأميتر والفولطميتر</b><small>ابنوا الدائرة · قراءة الأميتر والأعمدة · قياس فرق الجهد</small></a>
-<a href="resist.html"><span class="n">7-3 · 8-3</span><b>المقاومة الكهربائية وسلك النيكروم</b><small>قياس مقاومة مجهولة · المقاومة وطول السلك وسمكه</small></a>
-<a href="ohm-law.html"><span class="n">8-3</span><b>قانون أوم</b><small>مختبر قانون أوم · المثلث · أمثلة وتدريب</small></a>
-<a href="series-parallel.html"><span class="n">9-3</span><b>ربط المصابيح على التوالي والتوازي</b><small>مختبر الربط · المسائل الوزارية محلولة</small></a>
-<a href="cells.html"><span class="n">10-3 · 11-3</span><b>الدائرة القصيرة وربط الأعمدة</b><small>السلك الغليظ · الأعمدة على التوالي والتوازي</small></a>
-<a href="test.html" style="border-color:var(--orange)"><span class="n" style="background:var(--maroon)">اختبار</span><b>اختبار الفصل الثالث</b><small>12 سؤال اختيار و7 مسائل وزارية مع النتيجة</small></a>
-</div></div>
-</div></div>
+</div>
 </section>
 </div>
 <script src="lab.js"></script>
