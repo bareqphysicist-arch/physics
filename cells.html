@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدائرة القصيرة وربط الأعمدة — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">10-3 · 11-3</span><h1>الدائرة القصيرة وربط الأعمدة الكهربائية</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">الدائرة القصيرة وربط الأعمدة</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">التيار يسلك دائماً <b>الطريق الأسهل</b>. فإذا وصلنا سلكاً مقاومته صغيرة جداً بين طرفي جزء من الدائرة، مرّ التيار فيه وترك ذلك الجزء، وهذا ما نسميه <b>الدائرة القصيرة</b>. وسنجرّب أيضاً ربط الأعمدة على التوالي وعلى التوازي، ونقارن فرق الجهد ومدة التشغيل.</span><br>
+<button class="say" data-t="t0" data-a="cel-1">▶ اسمعوا الشرح</button></div></div>
+</div>
+<div class="card scroll">
+<h2>ماذا سنتعلّم؟</h2>
+<ul class="goals">
+<li>نرى ماذا يحدث لمصباح عند وصل طرفيه بسلك غليظ.</li>
+<li>نفهم خطر <span class="term">الدائرة القصيرة</span> على البطارية والأجهزة.</li>
+<li>نربط الأعمدة <span class="term">على التوالي</span> فنحصل على فرق جهد أكبر.</li>
+<li>نربطها <span class="term">على التوازي</span> فتعمل الدائرة مدة أطول.</li>
+</ul>
+<div class="hint">⚠️ تجربة وصل قطبي البطارية بسلك نجريها هنا في المختبر الافتراضي فقط، ولا تُجرى أبداً في الحقيقة.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: الدائرة القصيرة">
+<div class="top"><span class="no">10-3</span><h1>نشاط: السلك الغليظ والدائرة القصيرة</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labA" viewBox="0 0 1000 760" aria-label="دائرة فيها بطارية ومصباحان متساويان على التوالي وسلك غليظ"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkA"></ol>
+<div class="warn" id="wA"></div>
+<div class="concl" id="cA"><b>الاستنتاج:</b> المصباحان المتساويان على التوالي يتوهجان <b>بالتساوي</b> لأن التيار نفسه يمر فيهما ومقاومتيهما متساويتان. وعند وصل سلك غليظ بين طرفي مصباح <b>ينطفئ</b> لأن التيار يمر في السلك (مقاومته صغيرة جداً)، ويزداد توهج المصباح الآخر لأن المقاومة الكلية قلّت فزاد التيار. أما وصل قطبي البطارية بالسلك فيسبب <b>دائرة قصيرة</b>: تيار كبير جداً يولّد حرارة عالية قد تتلف البطارية وتسبب حريقاً.</div>
+<div class="row"><button class="btn" id="rA">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: ربط الأعمدة">
+<div class="top"><span class="no">11-3</span><h1>نشاط: ربط الأعمدة على التوالي وعلى التوازي</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labB" viewBox="0 0 1000 760" aria-label="حامل أعمدة ومصباح وأميتر وفولطميتر"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="modeB"><button class="on" data-m="s">ربط على التوالي</button><button data-m="p">ربط على التوازي</button></div>
+<ol class="tasks" id="tkB"></ol>
+<div class="meters"><div>فرق الجهد<b id="mV">0.0 V</b></div><div>التيار<b id="mI">0.00 A</b></div><div>مدة التشغيل<b id="mL">—</b></div></div>
+<div class="card" style="padding:.4em .6em"><table class="t" id="tblB"></table></div>
+<div class="warn" id="wB"></div>
+<div class="concl" id="cB"><b>الاستنتاج:</b> عند ربط الأعمدة <b>على التوالي</b> يساوي فرق الجهد الكلي مجموع فروق جهد الأعمدة، فيزداد التيار ويقوى التوهج. وعند ربطها <b>على التوازي</b> يبقى فرق الجهد مساوياً لفرق جهد عمود واحد، لكن الدائرة تعمل <b>مدة أطول</b>، وهذه هي الفائدة العملية من ربط الأعمدة على التوازي.</div>
+<div class="row"><button class="btn" id="rB">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">10-3 · 11-3</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols">
+<div class="qa"><button><span class="b">س</span>ما المقصود بالدائرة القصيرة؟</button><div class="in">هي الدائرة التي يُوصل فيها قطبا المصدر (أو طرفا جزء منها) بسلك مقاومته صغيرة جداً، فيمر تيار كبير جداً يولّد حرارة عالية قد تتلف المصدر والأسلاك وتسبب حريقاً.</div></div>
+<div class="qa"><button><span class="b">علل</span>نتجنب ربط الأميتر مباشرة بين قطبي المصدر من دون حمل</button><div class="in">لأن مقاومة الأميتر صغيرة جداً، فتحدث <b>دائرة قصيرة</b> ويمر فيه تيار كبير جداً يتلفه ويتلف المصدر.</div></div>
+<div class="qa"><button><span class="b">علل</span>مصباحان متساويان مربوطان على التوالي يكون توهجهما متساوياً</button><div class="in">لأن التيار المنساب فيهما <b>متساوٍ</b> (ربط توالي) ومقاومتيهما متساويتان، فيكون فرق الجهد على كل منهما متساوياً والقدرة متساوية.</div></div>
+<div class="qa"><button><span class="b">س</span>ماذا يحدث عند ربط سلك غليظ بين طرفي أحد مصباحين مربوطين على التوالي؟ <span class="wz">وزاري 2011 د1</span></button><div class="in"><b>ينطفئ</b> ذلك المصباح لأن التيار يمر في السلك الغليظ (مقاومته صغيرة جداً)، و<b>يزداد توهج</b> المصباح الآخر لأن المقاومة الكلية قلّت فزاد التيار.</div></div>
+<div class="qa"><button><span class="b">س</span>اذكر مميزات ربط الأعمدة على التوالي</button><div class="in">يُربط القطب الموجب لكل عمود بالقطب السالب للعمود الذي يليه، فيكون <b>فرق الجهد الكلي مساوياً لمجموع فروق جهد الأعمدة</b> (القوة الدافعة الكهربائية الكلية أكبر)، فنحصل على فولطية أكبر.</div></div>
+<div class="qa"><button><span class="b">س</span>كيف تُربط الأعمدة على التوازي؟ وما الفائدة العملية من ذلك؟</button><div class="in">تُربط الأقطاب الموجبة معاً والأقطاب السالبة معاً. يبقى فرق الجهد مساوياً لفرق جهد العمود الواحد، والفائدة العملية: <b>تزويد الدائرة بالتيار مدة زمنية أطول</b>.</div></div>
+</div></div>
+</section>
+
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">10-3 · 11-3</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),B=Book,C=Circ;
+const LOOP=[[150,170],[850,170],[850,500],[150,500]];
+const warn=(el,msg)=>{el.innerHTML=msg||'';el.classList.toggle('show',!!msg)};
+
+/* ---------- Lab A: thick wire & short circuit ---------- */
+const swA={id:'sw',type:'sw',at:'sw',on0:false,fixedItem:1};
+const tkA=B.tasks($('tkA'),[
+ {t:'أغلقوا المفتاح: لاحظوا أن المصباحين المتساويين يتوهجان <b>بالتساوي</b>.',ok:st=>swA.on&&st.I>0.01&&!st.item('p1')&&!st.item('p2')},
+ {t:'اسحبوا <b>السلك الغليظ</b> وضعوه بين طرفي <b>المصباح الثاني</b> (المكان المنقّط تحته).',ok:st=>st.at('wire')==='p2'&&swA.on},
+ {t:'انقلوا السلك الغليظ إلى طرفي <b>المصباح الأول</b>.',ok:st=>st.at('wire')==='p1'&&swA.on},
+ {t:'جرّبوا هنا فقط: ضعوا السلك بين قطبي <b>البطارية</b>.',ok:st=>st.at('wire')==='pb'&&swA.on}]);
+const labA=C.make($('labA'),{loop:LOOP,Amax:1.5,pref:3,
+ slots:[{id:'b1',x:330,y:170,fixed:1},{id:'b2',x:670,y:170,fixed:1},{id:'bat',x:500,y:500,fixed:1},{id:'sw',x:250,y:500,fixed:1},{id:'am',x:850,y:335,fixed:1},
+  {id:'p1',kind:'p',across:'b1',off:[0,140],accept:['wire']},{id:'p2',kind:'p',across:'b2',off:[0,140],accept:['wire']},{id:'pb',kind:'p',across:'bat',off:[0,-140],accept:['wire']}],
+ items:[{id:'l1',type:'bulb',R:6,at:'b1',fixedItem:1},{id:'l2',type:'bulb',R:6,at:'b2',fixedItem:1},{id:'bt',type:'bat',e:6,r:0.3,at:'bat',fixedItem:1,noFlip:1},swA,{id:'a',type:'am',at:'am',fixedItem:1,noFlip:1},
+  {id:'wire',type:'wire',wl:'سلك غليظ',label:'سلك غليظ'}],
+ onChange(st,S){const at=st.at('wire');let w='';
+  if(swA.on&&at==='pb')w='🔥 دائرة قصيرة! قطبا البطارية متصلان بسلك مقاومته صغيرة جداً، فمرّ فيه تيار كبير جداً، وانطفأ المصباحان لأن التيار ترك طريقهما. في الحقيقة يسخن السلك والبطارية بشدة وقد يحدث حريق.';
+  else if(swA.on&&(at==='p1'||at==='p2'))w=`انطفأ المصباح ${at==='p1'?'الأول':'الثاني'} لأن التيار مرّ في السلك الغليظ بدلاً منه، وازداد توهج المصباح الآخر وازدادت قراءة الأميتر لأن المقاومة الكلية قلّت.`;
+  warn($('wA'),w);$('cA').classList.toggle('show',tkA.upd(st,S))}});
+$('rA').onclick=()=>{tkA.reset();labA.reset()};
+
+/* ---------- Lab B: cells in series / parallel ---------- */
+let mode='s';const rows={};
+const swB={id:'sw',type:'sw',at:'sw',on0:false,fixedItem:1};
+const cells=[1,2,3].map(k=>({id:'c'+k,type:'cell',e:1.5,r:0.02,label:'عمود 1.5V'}));
+const CAP=2,Kc=1.3;
+const pack=itemAt=>{const P=['h1','h2','h3'].map(id=>itemAt(id)).filter(Boolean),n=P.length;
+ if(!n)return{E:0,r:0,open:true,n};
+ if(mode==='s')return{E:P.reduce((m,c)=>m+c.e*(c.flip?-1:1),0),r:0.02*n,n,mixed:P.some(c=>c.flip)};
+ const sg=P.map(c=>c.flip?-1:1),same=sg.every(v=>v===sg[0]);return same?{E:1.5*sg[0],r:0.02/n,n}:{E:0,r:0.01,n,mixed:true}};
+const tkB=B.tasks($('tkB'),[
+ {t:'في «ربط على التوالي»: ضعوا <b>عموداً واحداً</b> في الحامل وأغلقوا المفتاح.',ok:()=>!!rows.s1},
+ {t:'أضيفوا <b>العمودين الآخرين</b>: ماذا حدث لفرق الجهد والتوهج؟',ok:()=>!!rows.s3},
+ {t:'اضغطوا «ربط على التوازي» وضعوا <b>عموداً واحداً</b>.',ok:()=>!!rows.p1},
+ {t:'أضيفوا العمودين الآخرين <b>على التوازي</b>، وقارنوا فرق الجهد ومدة التشغيل بربط التوالي.',ok:()=>!!rows.p3}]);
+const drawRows=()=>{$('tblB').innerHTML='<tr><th>الربط</th><th>الأعمدة</th><th>فرق الجهد</th><th>التيار</th><th>مدة التشغيل</th></tr>'+['s1','s2','s3','p1','p2','p3'].filter(k=>rows[k]).map(k=>{const r=rows[k];return `<tr><td>${k[0]==='s'?'توالي':'توازي'}</td><td>${k[1]}</td><td dir="ltr">${r.V.toFixed(1)} V</td><td dir="ltr">${r.I.toFixed(2)} A</td><td>≈ ${r.L.toFixed(1)} ساعة</td></tr>`}).join('')};
+const mk=m=>{const ser=m==='s',X=[290,410,530],Y=[395,470,545];
+ return {loop:LOOP,Amax:2,Vmax:6,pref:6.75,
+ slots:[{id:'sw',x:720,y:500,fixed:1},{id:'bulb',x:500,y:170,fixed:1},{id:'am',x:850,y:335,fixed:1},
+  ...[0,1,2].map(i=>({id:'h'+(i+1),kind:'c',x:ser?X[i]:410,y:ser?500:Y[i],a0:180,accept:['cell'],label:'مكان عمود'}))],
+ items:[swB,{id:'l',type:'bulb',R:3,at:'bulb',fixedItem:1},{id:'a',type:'am',at:'am',fixedItem:1,noFlip:1},...cells],
+ extra:(itemAt)=>pack(itemAt),
+ mid:st=>{const p=pack(st.item),Vt=Math.max(0,p.E-st.I*p.r);let h='';
+  if(ser){h+=`<rect x="218" y="438" width="384" height="124" rx="18" fill="none" stroke="#eea356" stroke-opacity=".55" stroke-width="2" stroke-dasharray="10 6"/><text x="410" y="584" text-anchor="middle" direction="rtl" font-size="15" fill="#eea356">حامل الأعمدة: على التوالي</text>`;
+   h+=`<polyline points="230,500 230,300 360,300" fill="none" stroke="#2f6fd6" stroke-width="3"/><polyline points="590,500 590,300 460,300" fill="none" stroke="#2f6fd6" stroke-width="3"/>`}
+  else{h+=`<rect x="352" y="494" width="116" height="12" fill="#13283a"/><line x1="358" y1="395" x2="358" y2="545" stroke="#9fb3c4" stroke-width="6"/><line x1="462" y1="395" x2="462" y2="545" stroke="#9fb3c4" stroke-width="6"/>`;
+   h+=`<rect x="300" y="355" width="220" height="225" rx="18" fill="none" stroke="#eea356" stroke-opacity=".55" stroke-width="2" stroke-dasharray="10 6"/><text x="410" y="600" text-anchor="middle" direction="rtl" font-size="15" fill="#eea356">حامل الأعمدة: على التوازي</text>`;
+   h+=`<polyline points="358,395 358,300 360,300" fill="none" stroke="#2f6fd6" stroke-width="3"/><polyline points="462,395 462,300 460,300" fill="none" stroke="#2f6fd6" stroke-width="3"/>`}
+  h+=`<g transform="translate(410,300) scale(1.3)">${C.draw({type:'vm'},0,40,{val:Vt,max:6})}</g>`;return h}}};
+const labB=C.make($('labB'),Object.assign(mk('s'),{onChange:upd}));
+function upd(st,S){const p=pack(st.item),Vt=Math.max(0,p.E-st.I*p.r),life=st.I>0.01?(mode==='p'?p.n:1)*CAP/st.I:0;
+ $('mV').textContent=Vt.toFixed(1)+' V';$('mI').textContent=st.I.toFixed(2)+' A';$('mL').textContent=life?'≈ '+life.toFixed(1)+' ساعة':'—';
+ if(swB.on&&p.n&&!p.mixed&&st.I>0.01){rows[mode+p.n]={V:Vt,I:st.I,L:life};drawRows()}
+ warn($('wB'),p.mixed?(mode==='s'?'⚠️ أحد الأعمدة مقلوب: يطرح فرق جهده بدلاً من أن يضيفه. اضغطوا عليه لإعادته.':'⚠️ عمود مقلوب في ربط التوازي: تتصل الأقطاب المختلفة معاً فتفرغ الأعمدة بعضها في بعض. اضغطوا عليه لإعادته.'):(!swB.on&&p.n?'المفتاح مفتوح: اضغطوا عليه لغلق الدائرة.':''));
+ $('cB').classList.toggle('show',tkB.upd(st,S))}
+$('modeB').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;
+ [...$('modeB').children].forEach(x=>x.classList.toggle('on',x===b));cells.forEach(c=>c.flip=false);labB.set(Object.assign(mk(mode),{onChange:upd}))};
+drawRows();
+$('rB').onclick=()=>{for(const k in rows)delete rows[k];drawRows();tkB.reset();labB.reset()};
+
+B.quiz($('quiz'),[
+ ['تحدث الدائرة القصيرة عند:',['فتح المفتاح','وصل قطبي المصدر بسلك مقاومته صغيرة جداً','ربط المصابيح على التوالي','زيادة مقاومة الدائرة'],1],
+ ['مصباحان متساويان على التوالي، وُصل سلك غليظ بين طرفي المصباح الثاني، فإن:',['المصباحين ينطفئان','الثاني ينطفئ ويزداد توهج الأول','الثاني يزداد توهجه','لا يتغير شيء'],1,'2011 د1'],
+ ['ثلاثة أعمدة فرق جهد كل منها (1.5V) رُبطت على التوالي، فرق الجهد الكلي:',['1.5 V','3 V','4.5 V','0.5 V'],2],
+ ['ثلاثة أعمدة فرق جهد كل منها (1.5V) رُبطت على التوازي، فرق الجهد الكلي:',['1.5 V','3 V','4.5 V','0.5 V'],0],
+ ['الفائدة العملية من ربط الأعمدة على التوازي:',['فرق جهد أكبر','تزويد الدائرة بالتيار مدة أطول','تيار أكبر بكثير','تقليل عدد الأسلاك'],1],
+ ['مصباحان متساويان على التوالي يتوهجان بالتساوي لأن:',['التيار المار فيهما متساوٍ ومقاومتيهما متساويتان','فرق الجهد عليهما مختلف','كل منهما مربوط بالبطارية مباشرة','التيار يمر في أحدهما فقط'],0]],$('score'));
+B.init();
+}
+</script>
+</body>
+</html>
