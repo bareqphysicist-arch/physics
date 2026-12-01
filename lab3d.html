@@ -52,8 +52,8 @@
 <p class="help">🖱 اضغطوا على طرف جهاز ثم على طرف ثاني حتى تسحبون سلك · اضغطوا على السلك حتى تفكّونه · اضغطوا على المفتاح لفتحه وسدّه · اسحبوا الشاشة حتى تتلفتون بالمختبر</p>
 </div>
 <div id="err"></div>
-<script>onerror=(m,s,l)=>{const e=document.getElementById('err');e.style.display='block';e.textContent='⚠ '+m+' @'+l}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>onerror=(m,s,l,c,er)=>{const e=document.getElementById('err');e.style.display='block';e.textContent='⚠ '+m+' @'+(s||'').split('/').pop()+':'+l+(/WebGL/i.test(m)?' — المتصفح ما يدعم الرسوم ثلاثية الأبعاد، جرّبوا Chrome':'')}</script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="l3core.js"></script>
 <script src="l3world.js"></script>
 <script src="l3exp.js"></script>
