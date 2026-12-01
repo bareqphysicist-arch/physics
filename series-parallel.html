@@ -2,63 +2,83 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مختبر التوالي والتوازي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مختبر التوالي والتوازي — الملزمة الافتراضية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ohm.css">
-<link rel="stylesheet" href="sp.css">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>
+.lab{grid-template-columns:1.55fr 1fr}
+.bench2{background:linear-gradient(160deg,#16303f,#0e1f33);border-radius:1.2em;padding:.4em;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;min-height:0}
+.bench2 svg{width:100%;max-height:100%;display:block}
+.bench2 .drag{cursor:grab}
+.lab .meters{grid-template-columns:repeat(3,1fr)}
+.steps2{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.35em}
+.steps2 li{display:flex;gap:.5em;align-items:flex-start;background:var(--peach2);border-radius:.9em;padding:.35em .6em;border:.13em solid transparent;font-size:.92em}
+.steps2 li .ck{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--line);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.steps2 li.now{border-color:var(--orange)}
+.steps2 li.done{background:var(--gbg)}
+.steps2 li.done .ck{background:var(--green)}
+.steps2 li .ob{display:none;color:var(--green);font-weight:700;margin-top:.2em}
+.steps2 li.done .ob{display:block}
+.concl2{display:none;background:var(--gbg);border:.13em solid var(--green);border-radius:1em;padding:.5em .8em;font-weight:600;font-size:.92em}
+.concl2.show{display:block;animation:in .4s ease}
+.prob .sol div{direction:ltr;text-align:left;font-weight:600;padding:.2em .7em;border-radius:.7em;background:var(--peach2);margin-top:.3em;animation:in .3s ease}
+.prob .sol div.st{direction:rtl;text-align:right;background:none;color:var(--mute)}
+.mini .bubble{font-size:.88em}
+.mini img{width:2.6em;height:2.6em}
+</style>
 </head>
 <body>
-<header><div class="wrap"><div style="flex:1">
-<h1><span class="no">9-3</span>ربط المصابيح على التوالي والتوازي</h1>
-<p>الفصل الثالث: التيار الكهربائي · الصف الثالث المتوسط · مختبر افتراضي تجرّبون فيه بأيديكم</p>
-</div></div></header>
-<main class="wrap">
-<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="book">
+
+<section class="spread" data-name="المختبر الافتراضي">
+<div class="top"><span class="no">9-3</span><h1>ربط المصابيح على التوالي والتوازي</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench2"><svg id="lab" viewBox="0 0 760 530" aria-label="لوحة تجربة: بطارية ومفتاح وأميتر ومصابيح تُسحب إلى الدائرة"></svg></div>
+<div class="side scroll">
+<div class="tabs"><button class="on" data-m="s">نشاط التوالي</button><button data-m="p">نشاط التوازي</button></div>
+<div class="teacher mini"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
 <div class="bubble"><span id="t1">في ربط التوالي تُربط المصابيح الواحد بعد الآخر في مسار واحد. ابدؤوا بسحب مصباح واحد إلى الدائرة، ثم أغلقوا المفتاح ولاحظوا التوهج وقراءة الأميتر.</span><br>
 <button class="say" data-t="t1" data-a="sp-s">▶ اسمعوا الشرح</button></div></div>
+<ol class="steps2" id="steps"></ol>
+<div class="concl2" id="concl"></div>
+<div class="meters"><div>قراءة الأميتر<b id="mI">0 A</b></div><div>فرق الجهد على كل مصباح<b id="mV">—</b></div><div>المقاومة المكافئة<b id="mR">—</b></div></div>
+<div class="warn" id="warn">⚠️ دائرة قصيرة! لا يوجد حمل في الدائرة فيمر تيار كبير جداً قد يُتلف الأميتر والبطارية. ضعوا مصباحاً أو افتحوا المفتاح.</div>
+<div class="hint">طريقة العمل: اسحبوا المصباح بإصبعكم إلى مكانه، أو اضغطوا على المصباح ثم على مكانه. للفكّ اضغطوا على المصباح المركّب. وفي التوالي اضغطوا على مكان المصباح المفكوك لتوصيله بسلك.</div>
+<div class="row"><button class="btn" id="reset">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
 
-<section>
-<h2>المختبر الافتراضي</h2>
-<div class="tabs"><button class="on" data-m="s">نشاط التوالي</button><button data-m="p">نشاط التوازي</button></div>
-<div class="lab">
- <div>
-  <div class="bench2"><svg id="lab" viewBox="0 0 760 530" aria-label="لوحة تجربة: بطارية ومفتاح وأميتر ومصابيح تُسحب إلى الدائرة"></svg></div>
-  <div class="meters"><div>قراءة الأميتر<b id="mI">0 A</b></div><div>فرق الجهد على كل مصباح<b id="mV">—</b></div><div>المقاومة المكافئة<b id="mR">—</b></div></div>
-  <div class="warn" id="warn">⚠️ دائرة قصيرة! لا يوجد حمل في الدائرة فيمر تيار كبير جداً قد يُتلف الأميتر والبطارية. ضعوا مصباحاً أو افتحوا المفتاح.</div>
- </div>
- <div class="card">
-  <div style="font-weight:800;color:var(--maroon);margin-bottom:8px">خطوات النشاط</div>
-  <ol class="steps2" id="steps"></ol>
-  <div class="concl2" id="concl"></div>
-  <div class="hint">طريقة العمل: اسحبوا المصباح بإصبعكم إلى مكانه، أو اضغطوا على المصباح ثم على مكانه. للفكّ اضغطوا على المصباح المركّب. وفي التوالي اضغطوا على مكان المصباح المفكوك لتوصيله بسلك.</div>
-  <button class="btn" id="reset" style="margin-top:10px">إعادة التجربة</button>
- </div>
+<section class="spread" data-name="القوانين والأسئلة">
+<div class="top"><span class="no">9-3</span><h1>قوانين التوالي والتوازي</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols">
+<div class="card" style="break-inside:avoid;margin-bottom:.7em"><h2>تذكّروا القوانين</h2>
+<table class="t" style="direction:ltr;font-weight:600"><tr><th style="direction:rtl">التوالي</th><th style="direction:rtl">التوازي</th></tr>
+<tr><td>I = I₁ = I₂ = I₃</td><td>I = I₁ + I₂ + I₃</td></tr><tr><td>V = V₁ + V₂ + V₃</td><td>V = V₁ = V₂ = V₃</td></tr><tr><td>Req = R₁ + R₂ + R₃</td><td>1/Req = 1/R₁ + 1/R₂ + 1/R₃</td></tr></table>
+<div class="hint" style="margin-top:.5em">القانون المشترك للطريقتين: <b dir="ltr">Req = V / I</b> (فرق الجهد الكلي ÷ التيار الكلي).</div></div>
+<div class="qa"><button><span class="b">س</span>ما مزايا ربط المصابيح على التوالي؟ <span class="wz">وزاري</span></button><div class="in">1. التيار متساوٍ في جميع المصابيح.<br>2. فرق الجهد الكلي يتوزع على المصابيح.<br>3. المقاومة المكافئة أكبر من أي مقاومة.<br>4. إذا عُطّل أحد المصابيح انطفأت البقية لأن للتيار مساراً واحداً.</div></div>
+<div class="qa"><button><span class="b">س</span>ما مزايا ربط المصابيح على التوازي؟ <span class="wz">وزاري</span></button><div class="in">1. فرق الجهد متساوٍ على جميع المصابيح.<br>2. التيار الكلي يتوزع على الفروع.<br>3. المقاومة المكافئة أصغر من أصغر مقاومة.<br>4. إذا عُطّل أحد المصابيح بقيت الأخرى تعمل.</div></div>
+<div class="qa"><button><span class="b">س</span>لماذا تُربط المصابيح والأجهزة في المنازل على التوازي؟</button><div class="in">لأن كل جهاز يعمل بفرق الجهد الكامل للمصدر، ويمكن تشغيل كل جهاز أو إطفاؤه بمفرده، وإذا تعطّل أحدها بقيت البقية تعمل، والمقاومة المكافئة صغيرة.</div></div>
+<div class="qa"><button><span class="b">علل</span>مصباحان متساويان على التوالي يكون توهجهما متساوياً</button><div class="in">لأن التيار المار فيهما متساوٍ ومقاومتيهما متساويتان، فيكون فرق الجهد على كل منهما والقدرة متساويين.</div></div>
+</div></div>
+</section>
+
+<section class="spread" data-name="المسائل الوزارية">
+<div class="top"><span class="no">9-3</span><h1>المسائل الوزارية محلولة خطوة بخطوة</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll">
+<div class="tabs" style="margin-bottom:.6em"><button class="on" data-pm="s">مسائل التوالي (6)</button><button data-pm="p">مسائل التوازي (9)</button></div>
+<div class="cols" id="probs"></div>
 </div>
 </section>
 
-<section>
-<h2>تذكّروا القوانين</h2>
-<div class="card" style="overflow-x:auto">
-<table style="width:100%;border-collapse:collapse;direction:ltr;text-align:center;font-weight:600">
-<tr style="background:var(--peach)"><th style="padding:8px;direction:rtl">التوالي</th><th style="padding:8px;direction:rtl">التوازي</th></tr>
-<tr><td style="padding:8px">I = I₁ = I₂ = I₃</td><td style="padding:8px">I = I₁ + I₂ + I₃</td></tr>
-<tr><td style="padding:8px">V = V₁ + V₂ + V₃</td><td style="padding:8px">V = V₁ = V₂ = V₃</td></tr>
-<tr><td style="padding:8px">Req = R₁ + R₂ + R₃</td><td style="padding:8px">1/Req = 1/R₁ + 1/R₂ + 1/R₃</td></tr>
-</table></div>
-</section>
-
-<section>
-<h2>المسائل الوزارية محلولة خطوة بخطوة</h2>
-<div class="tabs"><button class="on" data-pm="s">مسائل التوالي (6)</button><button data-pm="p">مسائل التوازي (9)</button></div>
-<div id="probs"></div>
-</section>
-</main>
-<footer>ملزمة الفيزياء · الصف الثالث المتوسط</footer>
+</div>
 <script src="voice.js"></script>
+<script src="lab.js"></script>
 <script src="sp1.js"></script>
 <script src="sp2.js"></script>
 <script src="sp3.js"></script>
+<script>Book.init()</script>
 </body>
 </html>
