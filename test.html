@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار الفصل الثالث — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>.pb .row input{font:600 1.05em Alexandria,Tahoma;padding:.15em .6em;border:.13em solid var(--line);border-radius:.8em;width:6.5em;direction:ltr;min-height:2.1em}
+.pb .sol{display:none;direction:ltr;text-align:left;background:var(--peach2);border-radius:.7em;padding:.3em .7em;margin-top:.4em;font-weight:600}.pb.done .sol{display:block}
+.big2{font-size:3.2em;font-weight:800;color:var(--maroon);text-align:center;line-height:1.1}</style>
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="التعليمات">
+<div class="top"><span class="no">الفصل الثالث</span><h1>اختبار الفصل الثالث: التيار الكهربائي</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">اختبار الفصل</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">هذا الاختبار يجمع الفصل كله: <b>12 سؤال اختيار</b> و<b>7 مسائل وزارية</b>. أجيبوا بأنفسكم أولاً، ولا تنظروا إلى الحل إلا بعد أن تتحققوا من جوابكم. وفي النهاية تظهر نتيجتكم الكلية.</span><br>
+<button class="say" data-t="t0" data-a="tst-1">▶ اسمعوا التعليمات</button></div></div>
+</div>
+<div class="card scroll">
+<h2>أجزاء الاختبار</h2>
+<ul class="goals"><li><b>الجزء الأول:</b> اختيار من متعدد (12 درجة).</li><li><b>الجزء الثاني:</b> مسائل وزارية (7 مسائل، لكل مسألة درجتان).</li><li><b>النتيجة:</b> المجموع من 26 مع نصيحة للمراجعة.</li></ul>
+<div class="hint">الجواب الرقمي يُكتب بالأرقام فقط، والوحدة مكتوبة بجانب المربع.</div>
+<div class="row"><button class="btn pri next">ابدؤوا الاختبار ←</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="الجزء الأول: اختيار">
+<div class="top"><span class="no">الجزء الأول</span><h1>اختاروا الجواب الصحيح</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
+</section>
+
+<section class="spread" data-name="الجزء الثاني: مسائل">
+<div class="top"><span class="no">الجزء الثاني</span><h1>حلّوا المسائل الوزارية</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols" id="probs"></div></div>
+</section>
+
+<section class="spread" data-name="النتيجة">
+<div class="top"><span class="no">النتيجة</span><h1>نتيجتكم في اختبار الفصل</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:.5em">
+<div class="big2" id="tot">0 / 26</div><div style="text-align:center;font-weight:700" id="msg">أجيبوا عن أسئلة الجزأين لتظهر نتيجتكم.</div>
+<div class="meters"><div>الجزء الأول<b id="s1">0 / 12</b></div><div>الجزء الثاني<b id="s2">0 / 14</b></div></div>
+<div class="row" style="justify-content:center"><button class="btn pri" id="again">أعيدوا الاختبار</button></div>
+</div>
+<div class="card scroll"><h2>للمراجعة</h2><div id="rev" class="toc" style="grid-template-columns:1fr 1fr"></div></div>
+</div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),B=Book;
+const QZ=[
+ ['عند زيادة عدد المقاومات المربوطة على التوازي:',['يتساوى فرق الجهد بين طرفي كل مقاومة','يتساوى التيار في كل مقاومة','تزداد المقاومة المكافئة','يقل فرق الجهد الكلي'],0,'2015 تمهيدي'],
+ ['وحدة قياس المقاومة الكهربائية هي:',['Volt / Ampere','Ampere / Volt','Volt × Ampere','Coulomb / second'],0],
+ ['لا يعتمد مقدار المقاومة الكهربائية على:',['طول الموصل','التيار المنساب في السلك','نوع المادة','مساحة المقطع'],1,'2012 تمهيدي'],
+ ['إحدى الوحدات الآتية هي وحدة التيار:',['coulomb','second / coulomb','coulomb / second','volt'],2],
+ ['يُطلق على التيار عبارة التيار الاصطلاحي عندما يكون اتجاهه:',['من القطب الموجب إلى السالب خارج المصدر','من القطب السالب إلى الموجب خارج المصدر','عمودياً على المجال','بعكس المجال الكهربائي'],0],
+ ['تزداد مقاومة الموصل بزيادة:',['مساحة المقطع','طول الموصل','التيار','فرق الجهد'],1],
+ ['يُربط الأميتر مع الحمل:',['على التوالي','على التوازي','بين قطبي البطارية','لا يُربط'],0,'2013 تمهيدي'],
+ ['من مزايا ربط المصابيح على التوازي:',['إذا تعطّل أحدها تبقى البقية تعمل','يقل فرق الجهد على كل مصباح','يتساوى التيار في كل المصابيح','تزداد المقاومة المكافئة'],0],
+ ['مصباحان متساويان على التوالي، وُصل سلك غليظ بين طرفي المصباح الثاني:',['ينطفئ الثاني ويزداد توهج الأول','ينطفئ الاثنان','يزداد توهج الثاني','لا يتغير شيء'],0,'2011 د1'],
+ ['نوعا المقاومة الكهربائية هما:',['ثابتة المقدار ومتغيرة المقدار','موصلة وعازلة','مستمرة ومتناوبة','توالي وتوازي'],0,'2019'],
+ ['المقاومة المكافئة لمقاومتين (6Ω) و(3Ω) مربوطتين على التوازي:',['9 Ω','2 Ω','18 Ω','0.5 Ω'],1],
+ ['المقاومة المكافئة لمقاومتين (4Ω) و(2Ω) مربوطتين على التوالي:',['6 Ω','2 Ω','8 Ω','1.33 Ω'],0,'2011 تمهيدي']];
+let s1=0,n1=0,s2=0;const done2={};
+/* part 1 */
+$('quiz').innerHTML=QZ.map((q,i)=>`<div class="card" style="margin-bottom:.6em;break-inside:avoid" data-q="${i}"><div style="font-weight:700">${i+1}. ${q[0]}${q[3]?` <span class="wz">وزاري ${q[3]}</span>`:''}</div>${q[1].map((o,j)=>`<button class="opt" data-j="${j}" ${/[A-Za-z]/.test(o)&&!/[؀-ۿ]/.test(o)?'dir="ltr" style="text-align:left"':''}>${o}</button>`).join('')}</div>`).join('');
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const c=b.closest('[data-q]');if(c.dataset.done)return;c.dataset.done=1;
+ const q=QZ[+c.dataset.q],j=+b.dataset.j;n1++;c.querySelectorAll('.opt')[q[2]].classList.add('right');if(j!==q[2])b.classList.add('wrong');else s1++;
+ if(n1===QZ.length){$('score').style.display='block';$('score').textContent=`الجزء الأول: ${s1} من ${QZ.length}`}tot()});
+/* part 2 */
+const PB=[
+ {w:'2012 د1',q:'شحنة مقدارها (9µC) تعبر مقطع موصل خلال (3µs). احسبوا التيار.',a:3,u:'A',s:'I = q / t = 9×10⁻⁶ / 3×10⁻⁶ = 3 A'},
+ {w:'2013 د2',q:'تيار مقداره (0.5A) ينساب في سلك لمدة (3s). احسبوا الشحنة المارة.',a:1.5,u:'C',s:'q = I × t = 0.5 × 3 = 1.5 C'},
+ {w:'2011 د1',q:'مقاومتان (4Ω) و(8Ω) على التوالي ربطتا بمصدر فرق جهده (24V). احسبوا التيار في الدائرة.',a:2,u:'A',s:'Req = 4 + 8 = 12 Ω ، I = V / Req = 24 / 12 = 2 A'},
+ {w:'2011 د1',q:'مقاومتان (R) و(2Ω) على التوالي مع مصدر (12V) فانساب تيار (2A). احسبوا R.',a:4,u:'Ω',s:'Req = 12 / 2 = 6 Ω ، R = 6 − 2 = 4 Ω'},
+ {w:'2012 د1',q:'مقاومتان (6Ω) و(3Ω) على التوازي ربطتا بمصدر (12V). احسبوا التيار الكلي.',a:6,u:'A',s:'I₁ = 12/3 = 4 A ، I₂ = 12/6 = 2 A ، I = 4 + 2 = 6 A'},
+ {w:'2013 د3',q:'مقاومتان (180Ω) و(90Ω) على التوازي عبر (36V). احسبوا التيار الكلي.',a:0.6,u:'A',s:'I₁ = 36/180 = 0.2 A ، I₂ = 36/90 = 0.4 A ، I = 0.6 A'},
+ {w:'',q:'مقاومة (5Ω) ينساب فيها تيار (2A). احسبوا فرق الجهد بين طرفيها.',a:10,u:'V',s:'V = I × R = 2 × 5 = 10 V'}];
+$('probs').innerHTML=PB.map((p,i)=>`<div class="card pb" style="margin-bottom:.6em;break-inside:avoid" data-p="${i}"><div class="q"><span class="b">م${i+1}</span><span>${p.q}${p.w?` <span class="wz">وزاري ${p.w}</span>`:''}</span></div>
+ <div class="row"><input inputmode="decimal" aria-label="جواب المسألة ${i+1}"><b dir="ltr">${p.u}</b><button class="btn pri">تحقّقوا</button></div><div class="fb"></div><div class="sol">${p.s}</div></div>`).join('');
+$('probs').addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const c=b.closest('[data-p]'),i=+c.dataset.p,p=PB[i];if(done2[i]!==undefined)return;
+ const v=parseFloat((c.querySelector('input').value||'').replace(',','.').replace('٫','.'));const fb=c.querySelector('.fb');
+ if(isNaN(v)){fb.textContent='اكتبوا جوابكم رقماً أولاً.';fb.className='fb no2';return}
+ const ok=Math.abs(v-p.a)<=Math.max(0.011,p.a*0.01);done2[i]=ok;if(ok)s2+=2;c.classList.add('done');b.disabled=true;c.querySelector('input').disabled=true;
+ fb.textContent=ok?'أحسنتم! جواب صحيح (+2)':'ليس صحيحاً، انظروا إلى الحل:';fb.className='fb '+(ok?'ok':'no2');tot()});
+const REV=[['current.html','التيار الكهربائي','I = q / t والموصلات والعوازل'],['meters.html','الأميتر والفولطميتر','الربط على التوالي والتوازي'],['resist.html','المقاومة','طول الموصل ومساحة مقطعه'],['ohm-law.html','قانون أوم','V = I × R'],['series-parallel.html','التوالي والتوازي','المقاومة المكافئة'],['cells.html','الدائرة القصيرة والأعمدة','السلك الغليظ وربط الأعمدة']];
+$('rev').innerHTML=REV.map(r=>`<a href="${r[0]}"><b>${r[1]}</b><small>${r[2]}</small></a>`).join('');
+function tot(){const t=s1+s2,all=n1===QZ.length&&Object.keys(done2).length===PB.length;$('tot').textContent=`${t} / 26`;$('s1').textContent=`${s1} / 12`;$('s2').textContent=`${s2} / 14`;
+ $('msg').textContent=!all?'أكملوا أسئلة الجزأين لتظهر النصيحة.':t>=24?'ممتاز! أنتم جاهزون للامتحان الوزاري 🌟':t>=18?'جيد جداً، راجعوا الأسئلة التي أخطأتم فيها.':t>=13?'جيد، تحتاجون إلى مراجعة بعض المواضيع.':'راجعوا صفحات الفصل والمختبرات ثم أعيدوا الاختبار.'}
+$('again').onclick=()=>location.reload();
+B.init();
+}
+</script>
+</body>
+</html>
