@@ -52,7 +52,8 @@
 <p class="help">🖱 اضغطوا على طرف جهاز ثم على طرف ثاني حتى تسحبون سلك · اضغطوا على السلك حتى تفكّونه · اضغطوا على المفتاح لفتحه وسدّه · اسحبوا الشاشة حتى تتلفتون بالمختبر</p>
 </div>
 <div id="err"></div>
-<script>onerror=(m,s,l,c,er)=>{const e=document.getElementById('err');e.style.display='block';e.textContent='⚠ '+m+' @'+(s||'').split('/').pop()+':'+l+(/WebGL/i.test(m)?' — المتصفح ما يدعم الرسوم ثلاثية الأبعاد، جرّبوا Chrome':'')}</script>
+<script>(function(){let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}if(!ok){window.NOGL=1;addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('err');e.style.display='block';e.style.inset='40% 10px auto 10px';e.textContent='⚠ هذا المتصفح ما يشغّل الرسوم ثلاثية الأبعاد (WebGL). افتحوا الرابط بـ Chrome أو Safari على الموبايل أو الحاسبة 🙏'})}})()</script>
+<script>onerror=(m,s,l,c,er)=>{if(window.NOGL)return;const e=document.getElementById('err');e.style.display='block';e.textContent='⚠ '+m+' @'+(s||'').split('/').pop()+':'+l+(/WebGL/i.test(m)?' — المتصفح ما يدعم الرسوم ثلاثية الأبعاد، جرّبوا Chrome':'')}</script>
 <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="l3core.js"></script>
 <script src="l3world.js"></script>
