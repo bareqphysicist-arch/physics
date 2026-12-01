@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المقاومة الكهربائية — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">7-3</span><h1>المقاومة الكهربائية</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">المقاومة الكهربائية</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">المقاومة الكهربائية هي <b>الممانعة التي يبديها الموصل لانسياب التيار فيه</b>، وتقاس بالأوم Ω. في هذه الصفحات ستقيسون مقاومة مجهولة بالأميتر والفولطميتر، ثم تحرّكون الملقط على سلك النيكروم بأيديكم لتكتشفوا كيف تتغير المقاومة بتغير طول السلك وسمكه.</span><br>
+<button class="say" data-t="t0" data-a="res-1">▶ اسمعوا الشرح</button></div></div>
+<div class="card" style="margin-top:.8em"><b>أنواع المقاومات</b>
+<svg viewBox="0 0 520 110" style="width:100%;height:auto;direction:ltr" aria-label="رمز المقاومة الثابتة ورمز المقاومة المتغيرة">
+<g stroke="#1b2833" stroke-width="3" fill="none"><path d="M20,45 h40 l8,-14 l14,28 l14,-28 l14,28 l14,-28 l14,28 l8,-14 h40"/><path d="M300,45 h40 l8,-14 l14,28 l14,-28 l14,28 l14,-28 l14,28 l8,-14 h40"/><path d="M350,80 L450,10" stroke="#d62f3a"/><path d="M450,10 l-14,2 l8,10 z" fill="#d62f3a" stroke="#d62f3a"/></g>
+<text x="110" y="98" text-anchor="middle" font-size="17" font-family="Alexandria" direction="rtl">مقاومة ثابتة المقدار</text><text x="390" y="104" text-anchor="middle" font-size="17" font-family="Alexandria" direction="rtl">مقاومة متغيرة المقدار</text></svg></div>
+</div>
+<div class="card scroll">
+<h2>ماذا سنتعلّم؟</h2>
+<ul class="goals">
+<li>نقيس مقاومة مجهولة بالأميتر والفولطميتر ونحسبها من <b dir="ltr">R = V / I</b>.</li>
+<li>نكتشف بالتجربة أن مقاومة الموصل <span class="term">تتناسب طردياً مع طوله</span>.</li>
+<li>ونكتشف أنها <span class="term">تتناسب عكسياً مع مساحة مقطعه</span>.</li>
+<li>نعرف العوامل التي تتوقف عليها مقاومة الموصل.</li>
+</ul>
+<div class="hint">قانون أوم (8-3) له صفحة تفاعلية خاصة: <a href="ohm-law.html">افتحوا مختبر قانون أوم</a>.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: قياس مقاومة">
+<div class="top"><span class="no">8-3</span><h1>نشاط: قياس مقاومة صغيرة بالأميتر والفولطميتر</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labA" viewBox="0 0 1000 760" aria-label="دائرة فيها بطارية ومفتاح ومكان للمقاومة ومكان للأميتر ومكان للفولطميتر"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkA"></ol>
+<div class="row"><button class="btn pri" id="recA">📋 سجّلوا القراءتين</button></div>
+<div class="card" style="padding:.4em .6em"><table class="t" id="tblA"></table></div>
+<div class="warn" id="wA"></div>
+<div class="concl" id="cA"><b>الاستنتاج:</b> نقيس التيار بالأميتر (على التوالي) وفرق الجهد بالفولطميتر (على التوازي)، ثم نحسب المقاومة من قانون أوم: <b dir="ltr">R = V / I</b>.</div>
+<div class="row"><button class="btn" id="rA">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: سلك النيكروم">
+<div class="top"><span class="no">8-3</span><h1>نشاط: المقاومة وطول الموصل ومساحة مقطعه</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labB" viewBox="0 0 1000 760" aria-label="لوح عليه مسطرة ومكان لسلك النيكروم وملقط متحرك"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkB"></ol>
+<div class="row"><button class="btn pri" id="recB">📋 سجّلوا القراءة</button><span id="lenB" style="font-weight:700"></span></div>
+<div class="card" style="padding:.4em .6em"><table class="t" id="tblB"></table></div>
+<div class="card" style="padding:.3em .5em"><svg id="grB" viewBox="0 0 320 170" style="width:100%;height:auto;direction:ltr"></svg></div>
+<div class="warn" id="wB"></div>
+<div class="concl" id="cB"><b>الاستنتاج:</b> كلما زاد طول السلك زادت مقاومته، فالمقاومة <b>تتناسب طردياً مع طول الموصل</b>. والسلك السميك مقاومته أقل من الرفيع المساوي له في الطول، فالمقاومة <b>تتناسب عكسياً مع مساحة المقطع العرضي</b>.</div>
+<div class="row"><button class="btn" id="rB">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">7-3 · 8-3</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols">
+<div class="qa"><button><span class="b">س</span>ما المقصود بالمقاومة الكهربائية؟ وما أنواعها؟ <span class="wz">وزاري 2019</span></button><div class="in"><span class="term">المقاومة الكهربائية:</span> الممانعة التي يبديها الموصل لانسياب التيار الكهربائي فيه، وتقاس بالأوم (Ω).<br>أنواعها: <b>مقاومة ثابتة المقدار</b>، و<b>مقاومة متغيرة المقدار</b>.</div></div>
+<div class="qa"><button><span class="b">س</span>ما الغرض من جهاز الأوميتر؟ <span class="wz">وزاري 2012 · 2015 د3</span></button><div class="in">يُستعمل لقياس <b>المقاومة الكهربائية</b> بطريقة مباشرة، على أن تكون المقاومة المراد قياسها غير موصولة بالدائرة.</div></div>
+<div class="qa"><button><span class="b">س</span>لماذا تُولّد المقاومة حرارة في الموصل؟</button><div class="in">لأن الإلكترونات في أثناء حركتها تتصادم مع ذرات الموصل، فيتحول جزء من الطاقة الكهربائية إلى <b>طاقة حرارية</b>.</div></div>
+<div class="qa"><button><span class="b">س</span>ما العوامل التي تتوقف عليها مقاومة الموصل؟ <span class="wz">وزاري</span></button><div class="in">1. <b>طول الموصل</b> (طردياً).<br>2. <b>مساحة المقطع العرضي</b> (عكسياً).<br>3. <b>نوع مادة الموصل</b>.<br>4. <b>درجة الحرارة</b>.</div></div>
+<div class="qa"><button><span class="b">س</span>املؤوا الفراغ: مقاومة الموصل تتناسب …… مع طوله و…… مع مساحة مقطعه <span class="wz">وزاري 2017 د1</span></button><div class="in">تتناسب <b>طردياً</b> مع طوله، و<b>عكسياً</b> مع مساحة مقطعه العرضي، بثبوت العوامل الأخرى.</div></div>
+<div class="qa"><button><span class="b">علل</span>توجد داخل خزان وقود المركبات مقاومة</button><div class="in">لأنها <b>مقاومة متغيرة</b> مرتبطة بعوّامة: يتغير مقدارها بتغير مستوى الوقود فيتغير التيار المار في مؤشر الوقود، فيبيّن كمية الوقود في الخزان.</div></div>
+<div class="qa"><button><span class="b">س</span>هل يمكن قياس المقاومة الكهربائية بطريقة مباشرة؟ <span class="wz">وزاري 2015 د3</span></button><div class="in"><b>نعم</b>، باستعمال جهاز الأوميتر. ويمكن أيضاً قياسها بطريقة غير مباشرة بالأميتر والفولطميتر ثم الحساب من <span dir="ltr">R = V / I</span>.</div></div>
+<div class="qa"><button><span class="b">س</span>لا يعتمد مقدار مقاومة الموصل على: <span class="wz">وزاري 2012 تمهيدي</span></button><div class="in">على <b>التيار المنساب فيه</b> (ولا على فرق الجهد بين طرفيه)، فالمقاومة صفة للموصل نفسه.</div></div>
+</div></div>
+</section>
+
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">7-3 · 8-3</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),B=Book,C=Circ;
+const LOOP=[[150,170],[850,170],[850,500],[150,500]];
+const warn=(el,msg)=>{el.innerHTML=msg||'';el.classList.toggle('show',!!msg)};
+const meterOf=(st,id)=>st.meters.find(m=>m.id===id);
+
+/* ---------- Lab A: unknown resistance with A + V ---------- */
+let rowsA=[];
+const swA={id:'sw',type:'sw',at:'sw',on0:false,fixedItem:1};
+const rA=[{id:'r1',type:'res',R:5,hideR:1,label:'مقاومة مجهولة (1)'},{id:'r2',type:'res',R:15,hideR:1,label:'مقاومة مجهولة (2)'}];
+const okSetup=st=>st.at('am')==='g2'&&st.at('vm')==='pv'&&st.item('g1')&&swA.on&&st.I>0.001;
+const tkA=B.tasks($('tkA'),[
+ {t:'اسحبوا <b>المقاومة المجهولة (1)</b> إلى مكان المقاومة.',ok:st=>st.item('g1')&&st.item('g1').id==='r1'},
+ {t:'ضعوا <b>الأميتر</b> في الفراغ الآخر، أي <b>على التوالي</b>.',ok:st=>st.at('am')==='g2'},
+ {t:'ضعوا <b>الفولطميتر</b> في المكان المنقّط، أي <b>على التوازي</b> مع المقاومة.',ok:st=>st.at('vm')==='pv'},
+ {t:'أغلقوا المفتاح واضغطوا «سجّلوا القراءتين»، ثم انظروا إلى R المحسوبة.',ok:()=>rowsA.length>0},
+ {t:'استبدلوا بها <b>المقاومة المجهولة (2)</b> وكرّروا التسجيل.',ok:()=>new Set(rowsA.map(r=>r.n)).size>=2}]);
+const drawA=()=>{$('tblA').innerHTML='<tr><th>المقاومة</th><th dir="ltr">V (V)</th><th dir="ltr">I (A)</th><th dir="ltr">R = V / I</th></tr>'+(rowsA.length?rowsA.map(r=>`<tr><td>${r.n}</td><td dir="ltr">${r.V.toFixed(2)}</td><td dir="ltr">${r.I.toFixed(2)}</td><td dir="ltr" style="font-weight:800;color:var(--maroon)">${(r.V/r.I).toFixed(1)} Ω</td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--mute)">لا توجد قراءات بعد</td></tr>')};
+const labA=C.make($('labA'),{loop:LOOP,Amax:1,Vmax:6,pref:1,
+ slots:[{id:'g1',x:330,y:170,accept:['res'],label:'مكان المقاومة'},{id:'g2',x:670,y:170,accept:['am','vm'],label:'فراغ'},{id:'bat',x:640,y:500,fixed:1},{id:'sw',x:330,y:500,fixed:1},
+  {id:'pv',kind:'p',across:'g1',off:[0,150],accept:['am','vm']}],
+ items:[{id:'bt',type:'bat',e:3,r:0,at:'bat',fixedItem:1,noFlip:1},swA,...rA,{id:'am',type:'am',label:'أميتر'},{id:'vm',type:'vm',label:'فولطميتر'}],
+ onChange(st,S){let w='';
+  if(st.at('vm')==='g2'&&swA.on)w='⚠️ الفولطميتر على التوالي: مقاومته كبيرة جداً فكاد التيار ينعدم. ضعوه على التوازي مع المقاومة.';
+  else if(st.at('am')==='pv'&&swA.on&&st.I>0.01)w='⚠️ الأميتر على التوازي مع المقاومة: مرّ التيار فيه بدلاً من المقاومة. ضعوه على التوالي.';
+  else if(st.meters.some(m=>m.val<-0.01))w='⚠️ أقطاب الجهاز معكوسة: اضغطوا عليه لإعادتها.';
+  warn($('wA'),w);$('cA').classList.toggle('show',tkA.upd(st,S))}});
+$('recA').onclick=()=>{const st=labA.st;if(!okSetup(st)){warn($('wA'),'لتسجيل القراءتين: ضعوا المقاومة، والأميتر على التوالي، والفولطميتر على التوازي معها، ثم أغلقوا المفتاح.');return}
+ const it=st.item('g1');rowsA=rowsA.filter(r=>r.n!==it.label);rowsA.push({n:it.label,V:meterOf(st,'vm').val,I:meterOf(st,'am').val});drawA();labA.render()};
+drawA();
+$('rA').onclick=()=>{rowsA=[];drawA();tkA.reset();labA.reset()};
+
+/* ---------- Lab B: nichrome wire ---------- */
+let rowsB=[];
+const swB={id:'sw',type:'sw',at:'sw',on0:false,fixedItem:1};
+const NW=(id,thick)=>{const it={id,type:'nich',thick,L:100,k:thick?0.05:0.1,label:thick?'نيكروم سميك':'نيكروم رفيع'};it.Rf=()=>it.k*it.L;
+ it.draw=(a,len,ctx)=>{const w=thick?8:3.5;
+  if(ctx.tray)return `<circle r="30" fill="#5b3b22"/><circle r="22" fill="none" stroke="#c9c9d6" stroke-width="${w}"/><circle r="14" fill="none" stroke="#c9c9d6" stroke-width="${w}"/><circle r="6" fill="#2b1a08"/><text y="-36" text-anchor="middle" direction="rtl" font-size="14" font-weight="700" fill="#ffd9a8">${thick?'سميك':'رفيع'}</text>`;
+  const xc=-len+it.L/100*2*len,glow=Math.min(1,(ctx.st?Math.abs(ctx.st.I):0)/3);
+  let r=`<rect x="${-len-24}" y="-34" width="${2*len+48}" height="92" rx="10" fill="#7a5230"/><rect x="${-len}" y="18" width="${2*len}" height="30" rx="3" fill="#f4e7c8"/>`;
+  for(let i=0;i<=10;i++){const x=-len+i/10*2*len;r+=`<line x1="${x}" y1="18" x2="${x}" y2="${i%5?28:34}" stroke="#5b3b22" stroke-width="2"/><text x="${x}" y="46" text-anchor="middle" font-size="11" fill="#5b3b22">${i*10}</text>`}
+  r+=`<text x="${len+18}" y="44" font-size="11" fill="#5b3b22">cm</text>`;
+  r+=`<line x1="${-len}" y1="0" x2="${len}" y2="0" stroke="#9a9aa8" stroke-width="${w}" stroke-linecap="round"/><line x1="${-len}" y1="0" x2="${xc}" y2="0" stroke="#ff9a4a" stroke-opacity="${(.25+glow*.75).toFixed(2)}" stroke-width="${w+2}" stroke-linecap="round"/>`;
+  r+=`<circle cx="${-len}" cy="0" r="9" fill="url(#metal)"/><circle cx="${len}" cy="0" r="9" fill="url(#metal)"/>`;
+  r+=`<path d="M${xc},-10 C${xc},-80 ${len},-80 ${len},-10" fill="none" stroke="#e8423f" stroke-width="4"/>`;
+  r+=`<g transform="translate(${xc},0)"><path d="M-10,-24 L0,-4 L10,-24 Z" fill="#d62f3a"/><rect x="-11" y="-34" width="22" height="12" rx="3" fill="#d62f3a"/>
+   <text y="-44" text-anchor="middle" font-size="16" font-weight="800" fill="#ffe0b0" direction="ltr">L = ${it.L} cm</text>
+   <circle data-knob="clip" cy="-22" r="26" fill="rgba(238,163,86,.15)" stroke="#eea356" stroke-width="2" stroke-dasharray="4 4" style="cursor:ew-resize"/><text y="-16" text-anchor="middle" font-size="16" fill="#eea356" style="pointer-events:none">⇆</text></g>`;
+  return r};return it};
+const wires=[NW('thin',0),NW('thick',1)];
+const tkB=B.tasks($('tkB'),[
+ {t:'اسحبوا <b>سلك النيكروم الرفيع</b> من صندوق الأدوات إلى اللوح.',ok:st=>st.item('nw')&&st.item('nw').id==='thin'},
+ {t:'ضعوا <b>الفولطميتر</b> في المكان المنقّط (على التوازي مع السلك)، ثم أغلقوا المفتاح.',ok:st=>st.at('vm')==='pv'&&swB.on},
+ {t:'سجّلوا القراءة والملقط عند <b>100 cm</b>، ثم اسحبوا الملقط إلى <b>50 cm</b> وسجّلوا مرة أخرى.',ok:()=>new Set(rowsB.filter(r=>!r.thick).map(r=>r.L)).size>=2},
+ {t:'سجّلوا عند طول ثالث، وانظروا إلى الرسم البياني.',ok:()=>new Set(rowsB.filter(r=>!r.thick).map(r=>r.L)).size>=3},
+ {t:'استبدلوا به <b>السلك السميك</b>، وسجّلوا عند طول سبق أن سجّلتموه للرفيع. قارنوا.',ok:()=>rowsB.some(r=>r.thick&&rowsB.some(q=>!q.thick&&q.L===r.L))}]);
+const drawB=()=>{const rs=[...rowsB].sort((a,b)=>a.thick-b.thick||a.L-b.L);
+ $('tblB').innerHTML='<tr><th>السلك</th><th dir="ltr">L (cm)</th><th dir="ltr">V</th><th dir="ltr">I</th><th dir="ltr">R = V/I</th></tr>'+(rs.length?rs.map(r=>`<tr><td>${r.thick?'سميك':'رفيع'}</td><td dir="ltr">${r.L}</td><td dir="ltr">${r.V.toFixed(2)}</td><td dir="ltr">${r.I.toFixed(2)}</td><td dir="ltr" style="font-weight:800;color:var(--maroon)">${(r.V/r.I).toFixed(1)} Ω</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--mute)">لا توجد قراءات بعد</td></tr>');
+ const X=v=>40+v/100*265,Y=v=>140-v/10*120;let g=`<line x1="40" y1="140" x2="310" y2="140" stroke="#1b2833" stroke-width="2"/><line x1="40" y1="140" x2="40" y2="12" stroke="#1b2833" stroke-width="2"/><text x="310" y="160" text-anchor="end" font-size="12" font-family="Alexandria">L (cm)</text><text x="44" y="14" font-size="12" font-family="Alexandria">R (Ω)</text>`;
+ for(let i=0;i<=10;i+=2)g+=`<text x="${X(i*10)}" y="154" text-anchor="middle" font-size="10" fill="#5a6774">${i*10}</text>`;for(let i=0;i<=10;i+=5)g+=`<text x="34" y="${Y(i)+4}" text-anchor="end" font-size="10" fill="#5a6774">${i}</text>`;
+ [[0,'#e07b2a','رفيع'],[1,'#2f6fd6','سميك']].forEach(([t,c,n])=>{const p=rs.filter(r=>r.thick==t);if(!p.length)return;g+=`<polyline points="${X(0)},${Y(0)} ${p.map(r=>X(r.L)+','+Y(r.V/r.I)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="${p.length>1?'0':'4 4'}"/>`+p.map(r=>`<circle cx="${X(r.L)}" cy="${Y(r.V/r.I)}" r="4.5" fill="${c}"/>`).join('');const l=p[p.length-1];g+=`<text x="${X(l.L)-6}" y="${Y(l.V/l.I)-8}" text-anchor="end" font-size="12" font-weight="700" fill="${c}" font-family="Alexandria" direction="rtl">${n}</text>`});
+ $('grB').innerHTML=g};
+const labB=C.make($('labB'),{loop:LOOP,Amax:3,Vmax:3,Ishort:20,pref:1,
+ slots:[{id:'nw',x:500,y:170,len:260,k:1,accept:['nich'],label:'لوح سلك النيكروم: اسحبوا السلك إلى هنا'},{id:'bat',x:330,y:500,fixed:1},{id:'sw',x:640,y:500,fixed:1},{id:'am',x:850,y:335,fixed:1},
+  {id:'pv',kind:'p',across:'nw',off:[0,150],accept:['vm','am']}],
+ items:[{id:'bt',type:'bat',e:1.5,r:0,at:'bat',fixedItem:1,noFlip:1},swB,{id:'a',type:'am',at:'am',fixedItem:1,noFlip:1},...wires,{id:'vm',type:'vm',label:'فولطميتر'}],
+ knob(n,x,y,S){const it=S.st.item('nw');if(!it)return;it.L=Math.max(10,Math.min(100,Math.round((x-240)/520*100/5)*5))},
+ onChange(st,S){const it=st.item('nw');$('lenB').textContent=it?'طول السلك المستعمل: '+it.L+' cm':'';
+  let w='';if(st.at('am2')==='pv')w='';if(it&&swB.on&&st.at('vm')!=='pv')w='ضعوا الفولطميتر على التوازي مع السلك (المكان المنقّط) لقياس فرق الجهد.';
+  warn($('wB'),w);$('cB').classList.toggle('show',tkB.upd(st,S))}});
+$('recB').onclick=()=>{const st=labB.st,it=st.item('nw'),v=meterOf(st,'vm');
+ if(!it||!swB.on||!v||st.at('vm')!=='pv'||st.I<0.001){warn($('wB'),'لتسجيل القراءة: ضعوا السلك على اللوح، والفولطميتر على التوازي معه، وأغلقوا المفتاح.');return}
+ rowsB=rowsB.filter(r=>!(r.thick===it.thick&&r.L===it.L));rowsB.push({thick:it.thick,L:it.L,V:v.val,I:st.I});drawB();labB.render()};
+drawB();
+$('rB').onclick=()=>{rowsB=[];wires.forEach(w=>w.L=100);drawB();tkB.reset();labB.reset()};
+
+B.quiz($('quiz'),[
+ ['وحدة قياس المقاومة الكهربائية هي:',['الأوم = فولط / أمبير','الأمبير','الفولط = أوم / أمبير','الكولوم'],0],
+ ['الجهاز الذي يقيس المقاومة بطريقة مباشرة هو:',['الأميتر','الفولطميتر','الأوميتر','الكلفانوميتر'],2,'2015 د3'],
+ ['تزداد مقاومة الموصل بزيادة:',['مساحة مقطعه','طوله','التيار المنساب فيه','فرق الجهد بين طرفيه'],1],
+ ['لا يعتمد مقدار مقاومة الموصل على:',['طوله','نوع مادته','التيار المنساب فيه','درجة حرارته'],2,'2012 تمهيدي'],
+ ['سلكان من النيكروم متساويان في الطول، أحدهما سميك والآخر رفيع. مقاومة السميك:',['أكبر','أقل','مساوية','صفر'],1],
+ ['إذا ضوعف طول سلك (بثبوت العوامل الأخرى) فإن مقاومته:',['تقل إلى النصف','تتضاعف','لا تتغير','تصبح أربعة أمثالها'],1],
+ ['تتولد الحرارة في الموصل بسبب:',['تصادم الإلكترونات مع ذرات الموصل','زيادة عدد البروتونات','نقص فرق الجهد','المجال المغناطيسي'],0]],$('score'));
+B.init();
+}
+</script>
+</body>
+</html>
