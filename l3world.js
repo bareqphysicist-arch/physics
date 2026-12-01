@@ -66,6 +66,9 @@ function buildRoom(){
   const flag=new T.Mesh(new T.PlaneGeometry(.9,.6),new T.MeshStandardMaterial({side:T.DoubleSide,map:ctex(600,400,(g,w,h)=>{g.fillStyle='#ce1126';g.fillRect(0,0,w,h/3);g.fillStyle='#fff';g.fillRect(0,h/3,w,h/3);g.fillStyle='#000';g.fillRect(0,2*h/3,w,h/3);g.fillStyle='#007a3d';g.font=`700 80px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillText('الله أكبر',w/2,h/2+4)})}));
   flag.position.set(-2.55,2.05,ZF+.03);S.add(flag);
   const pole=cyl(.015,.015,1.2,M(0xc9a227,{metalness:.6}));pole.position.set(-3.02,1.85,ZF+.05);S.add(pole);
+  // teacher portrait (teacher.jpg next to the page)
+  const pf=box(.6,.68,.03,M(0x6b4423));pf.position.set(-2.55,1.15,ZF+.03);S.add(pf);const pfl=label('أستاذ المادة 👨‍🔬',{size:30,h:.05});pfl.position.set(-2.55,.75,ZF+.06);S.add(pfl);
+  new T.TextureLoader().load('teacher.jpg',t=>{t.encoding=T.sRGBEncoding;const ph=new T.Mesh(new T.PlaneGeometry(.5,.567),new T.MeshBasicMaterial({map:t}));ph.position.set(-2.55,1.17,ZF+.05);S.add(ph)},undefined,()=>{pf.visible=false;pfl.visible=false});
   // clock
   W.clockTex=ctex(256,256,drawClock);const clk=new T.Mesh(new T.CircleGeometry(.22,40),new T.MeshStandardMaterial({map:W.clockTex}));clk.position.set(0,2.72,ZF+.03);S.add(clk);
   W.anim.push((()=>{let a=0;return dt=>{a+=dt;if(a>1){a=0;drawClock(W.clockTex.userData.g,256,256);W.clockTex.needsUpdate=true}}})());
@@ -128,28 +131,30 @@ function buildTable(){
 const TCH={};
 function buildTeacher(){
   const g=new T.Group();g.position.set(1.32,0,-1.5);g.rotation.y=-.55;S.add(g);TCH.g=g;
-  const skin=M(0xd9a066),suit=M(0x24344d),shirt=M(0xf5f5f5),dark=M(0x1b1b1b),trou=M(0x2b2b2b);
+  const skin=M(0xe0ae86),suit=M(0xf3f5f6,{roughness:.8}),shirt=M(0x1b1b1b),dark=M(0x2a1d15),trou=M(0x2b2b2b);
   [-.1,.1].forEach(x=>{const l=cyl(.065,.06,.85,trou,12);l.position.set(x,.43,0);g.add(l);const sh=box(.11,.07,.22,dark);sh.position.set(x,.035,.04);g.add(sh)});
   const body=new T.Group();body.position.y=.85;g.add(body);TCH.body=body;
   const tor=cyl(.2,.17,.58,suit,20);tor.position.y=.29;body.add(tor);tor.scale.z=.72;
   const sf=box(.12,.5,.02,shirt);sf.position.set(0,.31,.142);body.add(sf);
-  const tie=box(.05,.32,.02,M(0xb3261e));tie.position.set(0,.34,.155);body.add(tie);
+  const lap=s=>{const l=box(.05,.34,.015,M(0xdfe3e6));l.position.set(.075*s,.36,.15);l.rotation.z=.25*s;body.add(l)};lap(1);lap(-1);
+  const clip=box(.012,.05,.01,M(0x2f6fd6));clip.position.set(-.1,.47,.152);body.add(clip);
   const badge=new T.Mesh(new T.PlaneGeometry(.16,.05),new T.MeshBasicMaterial({map:ctex(320,100,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#0e1f33';c.font=`800 44px ${FONT}`;c.textAlign='center';c.direction='rtl';c.fillText('أ. بارق',w/2,66)})}));badge.position.set(-.1,.42,.15);badge.rotation.y=.25;body.add(badge);
   const arm=(s)=>{const a=new T.Group();a.position.set(.22*s,.52,0);const up=cyl(.055,.05,.5,suit,12);up.position.y=-.25;a.add(up);const hd=sph(.055,skin,12);hd.position.y=-.52;a.add(hd);body.add(a);return a};
   TCH.armL=arm(-1);TCH.armR=arm(1);TCH.armR.rotation.z=.15;TCH.armL.rotation.z=-.12;
   const stick=cyl(.008,.008,.7,M(0x8b5a2b),8);stick.position.set(0,-.55,.2);stick.rotation.x=1.2;TCH.armR.add(stick);
   const head=new T.Group();head.position.y=.6+.19;body.add(head);TCH.head=head;
   const hd=sph(.19,skin,28);hd.scale.set(1,1.08,1);head.add(hd);
-  const hair=sph(.198,dark,28);hair.scale.set(1.02,.62,1.02);hair.position.set(0,.08,-.02);head.add(hair);
+  const hair=sph(.198,dark,28);hair.scale.set(1.04,.68,1.04);hair.position.set(0,.09,-.02);head.add(hair);
   const ear=s=>{const e=sph(.045,skin,12);e.position.set(.19*s,0,0);e.scale.z=.6;head.add(e)};ear(1);ear(-1);
   const eye=s=>{const w=sph(.035,M(0xffffff),12);w.position.set(.065*s,.03,.165);head.add(w);const p=sph(.018,dark,10);p.position.set(.065*s,.03,.195);head.add(p);return p};
   TCH.eyes=[eye(1),eye(-1)];
   const brow=s=>{const b=box(.07,.014,.02,dark);b.position.set(.065*s,.09,.18);b.rotation.z=-.15*s;head.add(b);return b};TCH.brows=[brow(1),brow(-1)];
-  const gl=s=>{const r=new T.Mesh(new T.TorusGeometry(.045,.007,8,20),M(0x111111));r.position.set(.065*s,.03,.19);head.add(r)};gl(1);gl(-1);
-  const br=box(.04,.008,.008,M(0x111111));br.position.set(0,.035,.2);head.add(br);
+  const gl=s=>{const r=new T.Mesh(new T.TorusGeometry(.045,.006,8,20),M(0xaeb6bf,{metalness:.6}));r.position.set(.065*s,.03,.19);head.add(r)};gl(1);gl(-1);
+  const br=box(.04,.007,.007,M(0xaeb6bf,{metalness:.6}));br.position.set(0,.035,.2);head.add(br);
   const nose=sph(.035,M(0xc98d56),12);nose.position.set(0,-.02,.2);nose.scale.set(.9,1,1.2);head.add(nose);
-  const mus=new T.Mesh(new T.TorusGeometry(.06,.018,8,16,Math.PI),dark);mus.position.set(0,-.06,.18);mus.rotation.z=Math.PI;head.add(mus);
-  const mouth=new T.Mesh(new T.TorusGeometry(.04,.009,8,16,Math.PI),M(0x7a1b1b));mouth.position.set(0,-.1,.175);mouth.rotation.z=Math.PI;head.add(mouth);TCH.mouth=mouth;
+  const beard=sph(.188,dark,24);beard.scale.set(1.02,.55,.98);beard.position.set(0,-.11,.012);head.add(beard);
+  const mus=new T.Mesh(new T.TorusGeometry(.06,.018,8,16,Math.PI),dark);mus.position.set(0,-.06,.2);mus.rotation.z=Math.PI;head.add(mus);
+  const mouth=new T.Mesh(new T.TorusGeometry(.04,.011,8,16,Math.PI),M(0xffffff));mouth.position.set(0,-.095,.205);mouth.rotation.z=Math.PI;head.add(mouth);TCH.mouth=mouth;
   shadow(g);TCH.talk=0;TCH.mood='happy';TCH.headTop=new T.Vector3();
 }
 function animTeacher(dt,t){if(!TCH.g)return;
