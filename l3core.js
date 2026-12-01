@@ -8,6 +8,7 @@ function elemR(d){
     case 'sw': return d.on?RSW:null;
     case 'bulb': return d.on===false?null:d.R;
     case 'nich': return Math.max(0.05,d.k*d.L);
+    case 'rh': return Math.max(0.5,d.k*d.L);
     default: return d.R;
   }
 }
