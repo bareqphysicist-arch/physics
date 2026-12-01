@@ -2,91 +2,126 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قانون أوم التفاعلي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قانون أوم — الملزمة الافتراضية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ohm.css">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>
+.lab{grid-template-columns:1.6fr 1fr}
+.bench{display:flex;align-items:center;padding:.5em}
+.bench svg{height:auto;direction:rtl}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;margin-top:.3em;font-size:.95em}
+.ctrl output{font-weight:800;color:var(--maroon);direction:ltr}
+input[type=range]{width:100%;accent-color:var(--orange);height:2em;margin:0}
+.res{background:var(--navy);color:#fff;border-radius:1em;padding:.4em .8em;margin-top:.4em;text-align:center;font-size:.9em}
+.res .big{font-size:1.8em;font-weight:800;direction:ltr;color:#ffb347;line-height:1.2}
+.res .eq{direction:ltr;opacity:.9}
+.toggle{display:flex;gap:.4em;margin-top:.5em;flex-wrap:wrap}
+.toggle button{border:.13em solid var(--navy);background:var(--card);color:var(--ink);border-radius:2em;padding:.15em .8em;font-size:.82em;font-weight:600;cursor:pointer;min-height:2.1em}
+.toggle button.on{background:var(--navy);color:#fff}
+.graph{margin-top:.4em}
+.tri{display:grid;grid-template-columns:1fr 1.3fr;gap:1.4em;align-items:center;height:100%}
+.tri svg{width:100%;max-height:100%}
+.tri svg g{cursor:pointer}.tri svg g:hover polygon{filter:brightness(1.15)}
+.formula{font-size:2.6em;font-weight:800;direction:ltr;text-align:center;color:var(--maroon);min-height:1.4em}
+</style>
 </head>
 <body>
-<header><div class="wrap">
-  <div style="flex:1">
-    <h1><span class="no">8-3</span>قانون أوم</h1>
-    <p>الفصل الثالث: التيار الكهربائي · الصف الثالث المتوسط · ملزمة تفاعلية</p>
-  </div>
-</div></header>
+<div class="book">
 
-<main class="wrap">
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">8-3</span><h1>قانون أوم</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">قانون أوم</div>
 <div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
-  <div class="bubble"><span id="t0">أهلاً بكم في مختبر قانون أوم! حرّكوا المؤشرين وشاهدوا كيف يتغير التيار. تذكّروا: <b>كلما زاد فرق الجهد زاد التيار، وكلما زادت المقاومة قلّ التيار.</b></span><br>
-  <button class="say" data-t="t0">▶ اسمعوا الشرح</button></div></div>
-
-<section>
-<h2>المختبر الافتراضي</h2>
-<div class="lab">
-  <div class="bench"><svg id="circ" viewBox="0 0 700 380" aria-label="دائرة كهربائية: بطارية وأميتر ومقاومة وفولطميتر"></svg></div>
-  <div class="card ctrl">
-    <label for="v">فرق جهد البطارية <output id="vo">12 V</output></label>
-    <input type="range" id="v" min="1" max="24" step="1" value="12">
-    <label for="rr">المقاومة <output id="ro">6 Ω</output></label>
-    <input type="range" id="rr" min="1" max="30" step="1" value="6">
-    <div class="res"><div>قراءة الأميتر (التيار)</div><div class="big" id="io">2 A</div><div class="eq" id="ieq">I = V / R = 12 / 6 = 2 A</div></div>
-    <div class="toggle"><button id="te" class="on">حركة الإلكترونات</button><button id="tc">التيار الاصطلاحي</button></div>
-    <div class="graph"><svg id="gr" viewBox="0 0 300 182" style="width:100%;height:auto;direction:ltr"></svg><div style="font-size:13px;color:var(--mute);text-align:center">العلاقة بين فرق الجهد والتيار خط مستقيم: التيار يتناسب طردياً مع فرق الجهد</div></div>
-    <div class="hint" id="hint">جرّبوا: ثبّتوا المقاومة وضاعفوا فرق الجهد… ماذا يحدث للتيار؟</div>
-  </div>
+<div class="bubble"><span id="t0">أهلاً بكم في مختبر قانون أوم! حرّكوا المؤشرين وشاهدوا كيف يتغير التيار. تذكّروا: <b>كلما زاد فرق الجهد زاد التيار، وكلما زادت المقاومة قلّ التيار.</b></span><br>
+<button class="say" data-t="t0">▶ اسمعوا الشرح</button></div></div>
 </div>
-</section>
-
-<section>
-<h2>مثلث قانون أوم</h2>
-<div class="card tri">
-  <svg viewBox="0 0 300 250" id="trisvg" role="group" aria-label="مثلث قانون أوم">
-    <g data-k="V"><polygon points="150,14 218,125 82,125" fill="#e07b2a"/><text x="150" y="92" text-anchor="middle" fill="#fff" font-size="54" font-weight="800" font-style="italic" font-family="serif" id="lV">V</text></g>
-    <g data-k="I"><polygon points="82,128 150,128 150,236 14,236" fill="#7a1b2b"/><text x="96" y="200" text-anchor="middle" fill="#fff" font-size="50" font-weight="800" font-style="italic" font-family="serif" id="lI">I</text></g>
-    <g data-k="R"><polygon points="150,128 218,128 286,236 150,236" fill="#7a1b2b"/><text x="204" y="200" text-anchor="middle" fill="#fff" font-size="50" font-weight="800" font-style="italic" font-family="serif" id="lR">R</text></g>
-    <line x1="82" y1="128" x2="218" y2="128" stroke="#fff" stroke-width="6"/><line x1="150" y1="130" x2="150" y2="236" stroke="#fff" stroke-width="6"/>
-  </svg>
-  <div>
-    <p style="margin-top:0">ضعوا إصبعكم على الكمية المطلوبة (اضغطوا عليها) فيظهر لكم القانون:</p>
-    <div class="formula" id="fm">V = I × R</div>
-    <p id="fmt" style="text-align:center;color:var(--mute);margin:0">فرق الجهد = التيار × المقاومة</p>
-    <div class="hint">طريقة للحفظ: «<b>فاصوليا</b>» في الأعلى ← <b>ف</b>رق الجهد، و«<b>تمن</b>» في الأسفل ← <b>ت</b>يار × <b>م</b>قاومة.</div>
-  </div>
+<div class="card scroll">
+<h2>ماذا سنتعلّم؟</h2>
+<ul class="goals">
+<li>نغيّر فرق الجهد والمقاومة بأيدينا ونراقب قراءة الأميتر.</li>
+<li>نكتشف أن التيار <span class="term">يتناسب طردياً مع فرق الجهد</span> بثبوت المقاومة.</li>
+<li>نستعمل <span class="term">مثلث قانون أوم</span> لإيجاد أي كمية من الكميتين الأخريين.</li>
+<li>نحل المسائل خطوة بخطوة ونتدرّب على مسائل جديدة.</li>
+</ul>
+<div class="hint">لقياس مقاومة مجهولة وتجربة سلك النيكروم: <a href="resist.html">افتحوا صفحة المقاومة الكهربائية</a>.</div>
 </div>
+</div></div>
 </section>
 
-<section>
-<h2>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h2>
-<details><summary><span class="b">س</span>اذكر نص قانون أوم؟</summary><div class="in"><span class="term">قانون أوم:</span> حاصل قسمة فرق الجهد الكهربائي بين طرفي المقاوم على مقدار التيار المنساب فيه يساوي مقداراً ثابتاً ضمن حدود معينة، وقد سُمّي هذا الثابت <b>بالمقاومة الكهربائية</b> وتقاس بالأوم (Ω).</div></details>
-<details><summary><span class="b">س</span>عرّف الأوم؟ <small style="background:var(--red);color:#fff;border-radius:20px;padding:0 8px">وزاري 2018 تمهيدي</small></summary><div class="in"><span class="term">الأوم:</span> مقاومة موصل فرق الجهد بين طرفيه فولطاً واحداً ومقدار التيار المار خلاله أمبيراً واحداً.</div></details>
-<details><summary><span class="b">س</span>هل يمكن قياس المقاومة الكهربائية بطريقة مباشرة؟ <small style="background:var(--red);color:#fff;border-radius:20px;padding:0 8px">وزاري 2015 د3</small></summary><div class="in"><b>نعم</b>، باستعمال جهاز <b>الأوميتر</b>، ويجب أن تكون المقاومة المطلوب قياسها غير موصولة بالدائرة الكهربائية.</div></details>
+<section class="spread" data-name="المختبر الافتراضي">
+<div class="top"><span class="no">8-3</span><h1>مختبر قانون أوم</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="circ" viewBox="0 0 700 380" aria-label="دائرة كهربائية: بطارية وأميتر ومقاومة وفولطميتر"></svg></div>
+<div class="card ctrl scroll">
+<label for="v">فرق جهد البطارية <output id="vo">12 V</output></label>
+<input type="range" id="v" min="1" max="24" step="1" value="12">
+<label for="rr">المقاومة <output id="ro">6 Ω</output></label>
+<input type="range" id="rr" min="1" max="30" step="1" value="6">
+<div class="res"><div>قراءة الأميتر (التيار)</div><div class="big" id="io">2 A</div><div class="eq" id="ieq">I = V / R = 12 / 6 = 2 A</div></div>
+<div class="toggle"><button id="te" class="on">حركة الإلكترونات</button><button id="tc">التيار الاصطلاحي</button></div>
+<div class="graph"><svg id="gr" viewBox="0 0 300 182" style="width:100%;height:auto;direction:ltr"></svg><div style="font-size:.8em;color:var(--mute);text-align:center">العلاقة بين فرق الجهد والتيار خط مستقيم: التيار يتناسب طردياً مع فرق الجهد</div></div>
+<div class="hint" id="hint">جرّبوا: ثبّتوا المقاومة وضاعفوا فرق الجهد… ماذا يحدث للتيار؟</div>
+</div>
+</div></div>
 </section>
 
-<section>
-<h2>أمثلة محلولة خطوة بخطوة</h2>
-<div id="exs"></div>
+<section class="spread" data-name="مثلث قانون أوم">
+<div class="top"><span class="no">8-3</span><h1>مثلث قانون أوم</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="card tri">
+<svg viewBox="0 0 300 250" id="trisvg" role="group" aria-label="مثلث قانون أوم">
+<g data-k="V"><polygon points="150,14 218,125 82,125" fill="#e07b2a"/><text x="150" y="92" text-anchor="middle" fill="#fff" font-size="54" font-weight="800" font-style="italic" font-family="serif" id="lV">V</text></g>
+<g data-k="I"><polygon points="82,128 150,128 150,236 14,236" fill="#7a1b2b"/><text x="96" y="200" text-anchor="middle" fill="#fff" font-size="50" font-weight="800" font-style="italic" font-family="serif" id="lI">I</text></g>
+<g data-k="R"><polygon points="150,128 218,128 286,236 150,236" fill="#7a1b2b"/><text x="204" y="200" text-anchor="middle" fill="#fff" font-size="50" font-weight="800" font-style="italic" font-family="serif" id="lR">R</text></g>
+<line x1="82" y1="128" x2="218" y2="128" stroke="#fff" stroke-width="6"/><line x1="150" y1="130" x2="150" y2="236" stroke="#fff" stroke-width="6"/>
+</svg>
+<div>
+<p style="margin-top:0;font-size:1.1em">ضعوا إصبعكم على الكمية المطلوبة (اضغطوا عليها) فيظهر لكم القانون:</p>
+<div class="formula" id="fm">V = I × R</div>
+<p id="fmt" style="text-align:center;color:var(--mute);margin:0">فرق الجهد = التيار × المقاومة</p>
+<div class="hint" style="margin-top:.8em">طريقة للحفظ: «<b>فاصوليا</b>» في الأعلى ← <b>ف</b>رق الجهد، و«<b>تمن</b>» في الأسفل ← <b>ت</b>يار × <b>م</b>قاومة.</div>
+</div>
+</div></div>
 </section>
 
-<section>
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">8-3</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols">
+<div class="qa"><button><span class="b">س</span>اذكر نص قانون أوم</button><div class="in"><span class="term">قانون أوم:</span> حاصل قسمة فرق الجهد الكهربائي بين طرفي المقاوم على مقدار التيار المنساب فيه يساوي مقداراً ثابتاً ضمن حدود معينة، وقد سُمّي هذا الثابت <b>بالمقاومة الكهربائية</b> وتقاس بالأوم (Ω).</div></div>
+<div class="qa"><button><span class="b">س</span>عرّف الأوم <span class="wz">وزاري 2018 تمهيدي</span></button><div class="in"><span class="term">الأوم:</span> مقاومة موصل فرق الجهد بين طرفيه فولط واحد ومقدار التيار المار خلاله أمبير واحد.</div></div>
+<div class="qa"><button><span class="b">س</span>ما الصيغة الرياضية لقانون أوم؟</button><div class="in"><div dir="ltr" style="text-align:center;font-weight:800;font-size:1.3em;color:var(--maroon)">V = I × R</div>ومنها: <span dir="ltr">I = V / R</span> و <span dir="ltr">R = V / I</span>.</div></div>
+<div class="qa"><button><span class="b">س</span>هل يمكن قياس المقاومة الكهربائية بطريقة مباشرة؟ <span class="wz">وزاري 2015 د3</span></button><div class="in"><b>نعم</b>، باستعمال جهاز <b>الأوميتر</b>، ويجب أن تكون المقاومة المطلوب قياسها غير موصولة بالدائرة الكهربائية.</div></div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أمثلة وتدريب">
+<div class="top"><span class="no">8-3</span><h1>أمثلة محلولة خطوة بخطوة</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="exgrid">
+<div class="scroll" id="exs"></div>
+<div class="scroll">
 <h2>تدرّبوا بأنفسكم</h2>
 <div class="card prac">
-  <div class="q" style="margin-bottom:8px"><span class="b">مسألة</span><span id="pq"></span></div>
-  <div class="row"><input id="pa" inputmode="decimal" aria-label="جوابكم"><span id="pu" style="font-weight:700;direction:ltr"></span>
-    <button class="btn pri" id="pc">تحقّقوا</button><button class="btn" id="pn">مسألة جديدة</button></div>
-  <div class="fb" id="pf"></div>
+<div class="q"><span class="b">مسألة</span><span id="pq"></span></div>
+<div class="row"><input id="pa" inputmode="decimal" aria-label="جوابكم"><span id="pu" style="font-weight:700;direction:ltr"></span>
+<button class="btn pri" id="pc">تحقّقوا</button><button class="btn" id="pn">مسألة جديدة</button></div>
+<div class="fb" id="pf"></div>
 </div>
+</div>
+</div></div>
 </section>
 
-<section>
-<h2>اختبار قصير</h2>
-<div id="quiz"></div>
-<div class="score" id="score"></div>
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">8-3</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
 </section>
-</main>
-<footer>ملزمة الفيزياء · الصف الثالث المتوسط</footer>
 
+</div>
+<script src="lab.js"></script>
 <script src="ohm1.js"></script>
 <script src="ohm2.js"></script>
+<script>Book.init()</script>
 </body>
 </html>
