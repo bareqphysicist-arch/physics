@@ -122,3 +122,61 @@ body.tall .nav{position:sticky;bottom:0}
 }
 body.tall .top{flex-wrap:wrap}body.tall .top h1{font-size:1.2em;flex-basis:100%;order:3}body.tall .top .pg{display:none}
 body.tall .nav .chips{display:none}body.tall .nav{justify-content:space-between}
+/* ===== Dark lab theme (matches chapter 1–2 virtual lab) ===== */
+:root{--bg:#0e1a2b;--card:#1b2f49;--ink:#eef3fa;--mute:#9db0c8;--navy:#0b1626;--orange:#ffb347;--peach:#22364f;--peach2:#13243a;--maroon:#ffb347;--red:#ff5c7a;--green:#4fd18b;--gbg:rgba(79,209,139,.13);--line:#2c4263;--teal:#17304f}
+body{background:#070f1a}
+.spread{background:radial-gradient(120% 90% at 50% 0%,#17304f 0%,#0e1a2b 70%)}
+.top{background:transparent;border-bottom:.08em solid var(--line);padding:.55em 1.2em}
+.top h1{color:var(--ink)}
+.top .no{background:var(--orange);color:#1b1200}
+.top .pg{color:var(--mute)}
+.top a.home{background:var(--orange);color:#1b1200;font-weight:700;border-radius:.7em;padding:.3em .9em}
+.top a.home::before{content:'→ '}
+.top .wz{background:var(--red);color:#2b0610}
+.nav{background:#0b1626;color:var(--ink);border-top:.08em solid var(--line)}
+.nav .chips button{background:var(--card);color:var(--ink);border:.08em solid var(--line)}
+.nav .chips button.on{background:var(--orange);color:#1b1200;border-color:var(--orange)}
+.nav .arr{background:var(--orange);color:#1b1200}
+.card,.bubble,.qa,.opt{background:rgba(27,47,73,.78);border-color:var(--line)}
+.bubble b,.big{color:var(--orange)}
+.teacher img{border-color:var(--orange)}
+.say{background:#22364f;color:var(--ink)}
+.btn{background:#22364f;border-color:#22364f;color:var(--ink);border-radius:.7em}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#1b1200;font-weight:700}
+.hint{background:#0b1626;border-color:#2c4263;color:var(--mute)}
+.hint b,.hint a{color:var(--ink)}
+.term{color:var(--orange)}
+.tabs button{background:#0b1626;color:var(--mute);border:0;border-radius:.6em}
+.tabs button.on{background:var(--orange);color:#1b1200;font-weight:700}
+.tasks li{border-bottom-color:var(--line)}
+.tasks li::before{background:#22364f;color:var(--ink)}
+.tasks li.cur::before{background:var(--orange);color:#1b1200}
+.tasks li.done::before{background:var(--green);color:#06210f}
+.concl{color:var(--ink)}
+/* LCD read-outs like the Coulomb lab */
+.meters div{background:#070f1a;border:.13em solid #22364f;border-radius:.8em;color:var(--mute);padding:.35em .5em}
+.meters b{font-family:"Courier New",ui-monospace,monospace;font-weight:700;color:#ffd36b;text-shadow:0 0 .5em rgba(255,179,71,.55);font-size:1.6em;letter-spacing:.03em}
+.warn{background:rgba(255,92,122,.14);border-color:var(--red);color:#ffd0d8}
+.qa>button{background:#22364f;color:var(--ink)}
+.qa>button .b{background:var(--orange);color:#1b1200}
+.qa>button::after{background:var(--green);color:#06210f}
+table.t th{background:#22364f;color:var(--ink)}
+.q{background:#22364f}
+.q .b{background:var(--orange);color:#1b1200}
+.steps div{background:#0b1626;font-family:"Cambria Math","Times New Roman",serif;font-size:1.05em}
+.steps div.st{background:none;font-family:inherit;font-size:1em}
+.prac input,.pb .row input{background:#070f1a;color:#ffd36b;border-color:#2c4263;font-family:"Courier New",monospace}
+.opt{color:var(--ink)}
+.opt.wrong{background:rgba(255,92,122,.14)}
+.score{background:#070f1a;border:.13em solid #22364f;color:#ffd36b}
+.toc a{background:#1b2f49;border-color:#2c4263}
+.toc a:hover{background:#25416a;border-color:var(--orange)}
+.toc .n{background:var(--orange);color:#1b1200}
+h2::before{background:var(--orange)}
+body.tall{background:var(--bg)}
+.rot{background:#0e1a2b}
+.card svg [stroke="#1b2833"]{stroke:#cfe0ec}.card svg [fill="#5a6774"]{fill:#9db0c8}.card svg text:not([fill]){fill:#eef3fa}
+svg [stroke="#7a1b2b"]{stroke:#ffb347}
+.res{background:#070f1a;border:.13em solid #22364f}.res .big{font-family:"Courier New",monospace;text-shadow:0 0 .5em rgba(255,179,71,.55)}
+.toggle button{background:#0b1626;border-color:#2c4263;color:var(--mute)}.toggle button.on{background:var(--orange);border-color:var(--orange);color:#1b1200}
+.formula{color:#ffd36b}
