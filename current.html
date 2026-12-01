@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التيار الكهربائي — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">1-3 · 2-3</span><h1>حركة الشحنات والتيار الكهربائي</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">التيار الكهربائي</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">الشحنات الساكنة <b>لا تنجز شغلاً</b>، أما الشحنات المتحركة فتنجز شغلاً: تضيء المصباح وتدير المحرك. في هذه الملزمة ستبنون الدائرة بأيديكم: اسحبوا الأدوات من صندوق الأدوات، وأغلقوا المفتاح، وراقبوا الأميتر.</span><br>
+<button class="say" data-t="t0" data-a="cur-1">▶ اسمعوا الشرح</button></div></div>
+</div>
+<div class="card scroll">
+<h2>ماذا سنتعلّم؟</h2>
+<ul class="goals">
+<li>نميّز بالتجربة بين <span class="term">المواد الموصلة</span> و<span class="term">المواد العازلة</span>.</li>
+<li>نقيس الشحنة المارة والزمن ونحسب التيار من القانون <b dir="ltr">I = q / t</b>.</li>
+<li>نفرّق بين <span class="term">التيار الإلكتروني</span> و<span class="term">التيار الاصطلاحي</span>.</li>
+<li>نرسم بأنفسنا الفرق بين <span class="term">التيار المستمر DC</span> و<span class="term">التيار المتناوب AC</span>.</li>
+<li>نحل المسائل الوزارية خطوة بخطوة.</li>
+</ul>
+<div class="hint">استعملوا الأسهم في أسفل الصفحة (أو أسهم لوحة المفاتيح) للتنقل بين صفحات الملزمة.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: موصل أم عازل؟">
+<div class="top"><span class="no">2-3</span><h1>نشاط: موصل أم عازل؟</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labA" viewBox="0 0 1000 760" aria-label="دائرة فيها بطارية ومفتاح ومصباح وأميتر وفراغ لوضع المادة"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkA"></ol>
+<div class="card" style="padding:.4em .6em"><table class="t" id="tblA"><tr><th>المادة</th><th>المصباح</th><th>النوع</th></tr></table></div>
+<div class="concl" id="cA"><b>الاستنتاج:</b> المواد التي أضاء معها المصباح (النحاس، الحديد، الألمنيوم) <b>مواد موصلة</b> تسمح بمرور التيار لاحتوائها على إلكترونات حرة. والمواد التي لم يضئ معها (الخشب، الزجاج، المطاط، البلاستك) <b>مواد عازلة</b> لا تسمح بمروره. وقلم الرصاص (الكرافيت) موصل لكن مقاومته أكبر، لذلك توهج المصباح ضعيفاً.</div>
+<div class="row"><button class="btn" id="rA">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: I = q / t">
+<div class="top"><span class="no">2-3</span><h1>نشاط: نقيس الشحنة والزمن ونحسب التيار</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labB" viewBox="0 0 1000 760" aria-label="دائرة فيها مكان للبطارية ومفتاح ومصباح وأميتر"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkB"></ol>
+<div class="meters"><div>الشحنة المارة q<b id="mq">0.00 C</b></div><div>الزمن t<b id="mt">0.0 s</b></div><div>قراءة الأميتر<b id="mi">0.00 A</b></div></div>
+<div class="row"><button class="btn pri" id="go">▶ ابدؤوا القياس</button><button class="btn" id="dirB">عرض: حركة الإلكترونات</button></div>
+<div class="card" style="padding:.4em .6em"><table class="t" id="tblB"><tr><th>البطارية</th><th dir="ltr">q (C)</th><th dir="ltr">t (s)</th><th dir="ltr">I = q/t</th><th>الأميتر</th></tr></table></div>
+<div class="concl" id="cB"><b>الاستنتاج:</b> التيار الكهربائي هو <b>مقدار الشحنة المارة خلال مقطع الموصل في وحدة الزمن</b>: <span dir="ltr">I = q / t</span>. وناتج القسمة يساوي قراءة الأميتر، أي أن الأميتر يقيس الشحنة المارة في كل ثانية. ويزداد التيار بزيادة فرق جهد البطارية.</div>
+<div class="row"><button class="btn" id="rB">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: DC و AC">
+<div class="top"><span class="no">2-3</span><h1>نشاط: التيار المستمر والتيار المتناوب</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labC" viewBox="0 0 1000 760" aria-label="دائرة مع رسم بياني للتيار مع الزمن"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkC"></ol>
+<div class="row"><button class="btn" id="dirC">عرض: حركة الإلكترونات</button></div>
+<div class="hint" id="dirTxt"><b>حركة الإلكترونات (التيار الإلكتروني):</b> تخرج من القطب السالب للبطارية وتدخل قطبها الموجب، بعكس اتجاه المجال الكهربائي لأن شحنتها سالبة.</div>
+<div class="concl" id="cC"><b>الاستنتاج:</b> تيار البطارية <b>مستمر DC</b>: ثابت المقدار والاتجاه، ورسمه خط مستقيم. وتيار المولد <b>متناوب AC</b>: يتغير مقداره واتجاهه دورياً مع الزمن، ورسمه موجة، لذلك تحرك مؤشر الأميتر يميناً ويساراً.</div>
+<div class="row"><button class="btn" id="rC">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">1-3 · 2-3</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols">
+<div class="qa"><button><span class="b">س</span>هل يمكن للشحنات الساكنة أن تنجز شغلاً؟ <span class="wz">وزاري 2014 د3</span></button><div class="in"><b>لا.</b> الشحنات تنجز شغلاً عندما تكون <span class="term">متحركة</span>، كما في التيار الذي يضيء المصباح.</div></div>
+<div class="qa"><button><span class="b">س</span>ميّز بين الموصلات والعوازل <span class="wz">وزاري 2012 د2</span></button><div class="in"><table class="t"><tr><th>الموصلات</th><th>العوازل</th></tr><tr><td>تسمح بمرور التيار بسهولة</td><td>لا تسمح بمرور التيار</td></tr><tr><td>تحتوي إلكترونات حرة كثيرة</td><td>إلكتروناتها مرتبطة بقوة بذراتها</td></tr><tr><td>مثل النحاس والحديد والألمنيوم</td><td>مثل الخشب والزجاج والمطاط</td></tr></table></div></div>
+<div class="qa"><button><span class="b">س</span>ميّز بين التيار الإلكتروني والتيار الاصطلاحي <span class="wz">وزاري 2013 د1 · 2015 د1</span></button><div class="in"><span class="term">التيار الإلكتروني:</span> حركة الإلكترونات من القطب السالب إلى القطب الموجب خارج المصدر، بعكس اتجاه المجال الكهربائي.<br><span class="term">التيار الاصطلاحي:</span> يُعدّ كأنه حركة شحنات موجبة من القطب الموجب إلى القطب السالب خارج المصدر، باتجاه المجال الكهربائي.</div></div>
+<div class="qa"><button><span class="b">س</span>لماذا تتحرك الإلكترونات بعكس اتجاه المجال الكهربائي؟</button><div class="in">لأن شحنة الإلكترون <b>سالبة</b>، والقوة على الشحنة السالبة تكون بعكس اتجاه المجال.</div></div>
+<div class="qa"><button><span class="b">س</span>ما مصدر التيار في: الموصلات، والمحاليل الإلكتروليتية، والغازات؟ <span class="wz">وزاري</span></button><div class="in"><span class="term">الموصلات الفلزية:</span> الإلكترونات الحرة.<br><span class="term">المحاليل الإلكتروليتية:</span> الأيونات الموجبة والأيونات السالبة.<br><span class="term">الغازات:</span> الأيونات الموجبة والإلكترونات.</div></div>
+<div class="qa"><button><span class="b">س</span>عرّف التيار الكهربائي، واذكر قانونه ووحدته</button><div class="in"><span class="term">التيار الكهربائي:</span> مقدار الشحنة المارة خلال مقطع الموصل في وحدة الزمن.<div dir="ltr" style="text-align:center;font-weight:800;font-size:1.2em;color:var(--maroon)">I = q / t</div>ويقاس بوحدة <b>الأمبير (A)</b> = كولوم / ثانية.<br>ملاحظة: <span dir="ltr">1 mA = 10⁻³ A ، 1 µA = 10⁻⁶ A</span></div></div>
+<div class="qa"><button><span class="b">س</span>عرّف الأمبير</button><div class="in"><span class="term">الأمبير:</span> التيار الذي ينساب في موصل عندما تعبر مقطعه شحنة مقدارها كولوم واحد في ثانية واحدة.</div></div>
+<div class="qa"><button><span class="b">س</span>ماذا يعني أن تياراً مقداره (2A) ينساب في سلك؟</button><div class="in">يعني أن شحنة مقدارها <b>2 كولوم</b> تعبر مقطع السلك في كل ثانية.</div></div>
+<div class="qa"><button><span class="b">س</span>ما المقصود بالتيار المستمر DC؟ وما مصادره؟ <span class="wz">وزاري 2013 د1</span></button><div class="in">تيار ثابت المقدار والاتجاه. من مصادره: <b>البطاريات، والأعمدة الكيميائية، ومولدات التيار المستمر</b>.</div></div>
+<div class="qa"><button><span class="b">س</span>ما المقصود بالتيار المتناوب AC؟</button><div class="in">تيار يتغير مقداره واتجاهه <b>دورياً</b> مع الزمن، ومصدره مولدات التيار المتناوب (مثل تيار الكهرباء الوطنية في البيوت).</div></div>
+<div class="qa"><button><span class="b">س</span>قارن بين التيار الخارج من البطارية والخارج من مولد التيار المتناوب <span class="wz">وزاري</span></button><div class="in"><table class="t"><tr><th>تيار البطارية</th><th>تيار المولد المتناوب</th></tr><tr><td>مستمر DC</td><td>متناوب AC</td></tr><tr><td>ثابت المقدار</td><td>متغير المقدار</td></tr><tr><td>ثابت الاتجاه</td><td>يتغير اتجاهه دورياً</td></tr><tr><td>رسمه خط مستقيم</td><td>رسمه موجة</td></tr></table></div></div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مسائل محلولة">
+<div class="top"><span class="no">2-3</span><h1>المسائل الوزارية محلولة خطوة بخطوة</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="exgrid">
+<div class="scroll" id="exs"></div>
+<div class="scroll">
+<div class="card" style="margin-bottom:.6em"><b>قوانين المجموعة الأولى</b><div dir="ltr" style="text-align:center;font-weight:800;font-size:1.25em;color:var(--maroon);margin:.3em 0">I = q / t &nbsp;&nbsp;·&nbsp;&nbsp; q = I × t &nbsp;&nbsp;·&nbsp;&nbsp; t = q / I</div>
+<div class="hint">تحويلات مهمة: الدقيقة × 60 ← ثانية · الساعة × 3600 ← ثانية · <span dir="ltr">mA × 10⁻³ ، µA × 10⁻⁶ ، µs × 10⁻⁶</span></div></div>
+<h2>تدرّبوا بأنفسكم</h2>
+<div id="prac"></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">2-3</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script src="current.js"></script>
+</body>
+</html>
