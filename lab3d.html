@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>تجارب الفصل الثالث — المختبر ثلاثي الأبعاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0e1a2b;font-family:Alexandria,Tahoma,sans-serif;color:#eef3fa;touch-action:none;user-select:none}
+#stage{position:fixed;inset:0}#stage canvas{display:block}#stage.hot{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+.top{position:fixed;top:0;left:0;right:0;display:flex;gap:6px;align-items:center;padding:8px 10px;background:linear-gradient(#0e1a2bee,#0e1a2b00);z-index:5;flex-wrap:wrap}
+.top b#ttl{font-size:15px;margin-inline-end:auto;text-shadow:0 1px 3px #000}
+.btn{background:#1b2f49;border:1px solid #2c4263;color:#eef3fa;border-radius:10px;padding:6px 10px;font:600 13px Alexandria,Tahoma;cursor:pointer}
+.btn.am{background:#ffb347;color:#1b1b1b;border-color:#ffb347}.btn.on{background:#b87333;border-color:#ffb347}
+.views{position:fixed;bottom:10px;left:10px;display:flex;gap:5px;z-index:5}
+#lcd{position:fixed;bottom:10px;right:10px;display:flex;gap:6px;z-index:5}
+#lcd div{background:#0b1626;border:1px solid #2c4263;border-radius:10px;padding:4px 10px;text-align:center}#lcd small{display:block;color:#9db0c8;font-size:11px}
+#lcd b{font:700 18px "Courier New",monospace;color:#ffd36b;text-shadow:0 0 8px #ffb34788}
+#goals{position:fixed;top:48px;right:10px;display:flex;gap:5px;z-index:5;flex-wrap:wrap;max-width:60vw}
+#goals span{background:#1b2f49cc;border:1px solid #2c4263;border-radius:20px;padding:3px 10px;font-size:12px;color:#9db0c8}
+#goals span.ok{background:#1f9d57;color:#fff;border-color:#2fd27a}#goals span.ok::before{content:'✔ '}
+#rec{position:fixed;top:84px;right:10px;z-index:5;background:#0b1626e6;border:1px solid #2c4263;border-radius:12px;padding:6px 8px;font-size:12px;max-width:260px}
+#rec table{border-collapse:collapse;width:100%}#rec td{padding:3px 6px;border-bottom:1px solid #2c4263}#rec td:last-child{color:#ffd36b;font-family:"Courier New",monospace;font-weight:700}
+#rec>b{display:block;color:#ffb347;margin-bottom:3px}
+.bub{position:fixed;z-index:6;max-width:min(380px,80vw);background:#fff;color:#1b1b1b;border:3px solid #1b1b1b;border-radius:22px;padding:12px 14px 12px 30px;font:600 14px/1.7 Alexandria,Tahoma;white-space:pre-line;box-shadow:4px 5px 0 #1b1b1b;animation:pop .25s}
+.bub::after{content:'';position:absolute;bottom:-17px;left:34px;border:9px solid transparent;border-top:12px solid #1b1b1b;transform:skewX(25deg)}
+.bub.angry{background:#ffe1e1;border-color:#b3261e;box-shadow:4px 5px 0 #b3261e}.bub.angry::after{border-top-color:#b3261e}
+.bub.wow{background:#fff6cc}
+.bub.dock{left:auto!important;right:12px;top:auto!important;bottom:56px}.bub.dock::after{display:none}
+.bub .who{display:block;font-weight:800;font-size:12px;color:#7a1b2b}
+#bx{position:absolute;top:4px;left:8px;cursor:pointer;font-size:16px;color:#888}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#menu{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 0,#1b2f49,#0e1a2b 70%);overflow:auto;padding:22px 14px 40px}
+#menu h1{text-align:center;font-size:24px}#menu p.s{text-align:center;color:#9db0c8;margin:6px 0 16px;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-width:980px;margin:auto}
+#grid button{background:#1b2f49;border:1px solid #2c4263;border-radius:16px;color:#eef3fa;padding:14px;text-align:right;cursor:pointer;font-family:inherit;transition:.15s}
+#grid button:hover{border-color:#ffb347;transform:translateY(-2px)}#grid .ic{font-size:28px;display:block}#grid b{display:block;font-size:15px;margin:4px 0}#grid small{color:#9db0c8;font-size:12px}
+.back{display:block;width:max-content;margin:0 auto 14px;color:#1b1b1b;background:#ffb347;padding:6px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+.help{max-width:980px;margin:16px auto 0;color:#9db0c8;font-size:12px;text-align:center;line-height:1.9}
+#err{position:fixed;inset:auto 10px 60px 10px;z-index:20;background:#b3261e;padding:10px;border-radius:10px;display:none}
+</style></head><body>
+<div id="stage"></div>
+<div class="top"><button class="btn am" id="mbtn">→ القائمة</button><b id="ttl"></b>
+<button class="btn" id="thick" title="سلك نحاسي غليظ">🟫 سلك غليظ</button><button class="btn" id="clr">✂️ فك الأسلاك</button><button class="btn" id="rst">↺ إعادة</button></div>
+<div id="goals"></div>
+<div id="rec" hidden><b>📋 جدول القراءات</b><table id="recb"></table></div>
+<div class="views"><button class="btn" data-look="table">🧪 الميز</button><button class="btn" data-look="teacher">👨‍🏫 الأستاذ</button><button class="btn" data-look="board">🟩 السبورة</button><button class="btn" data-look="left">⬅</button><button class="btn" data-look="right">➡</button></div>
+<div id="lcd"></div>
+<div id="bubble" class="bub" hidden><span id="bx">✕</span><span class="who">الأستاذ بارق:</span><span id="btxt"></span></div>
+<div id="menu" hidden>
+<a class="back" href="index.html">→ مختبر الفصل الثالث</a>
+<h1>🧪 تجارب الفصل الثالث</h1><p class="s">مختبر افتراضي ثلاثي الأبعاد — اربطوا بإيدكم والأستاذ يراقب 👀</p>
+<div id="grid"></div>
+<p class="help">🖱 اضغطوا على طرف جهاز ثم على طرف ثاني حتى تسحبون سلك · اضغطوا على السلك حتى تفكّونه · اضغطوا على المفتاح لفتحه وسدّه · اسحبوا الشاشة حتى تتلفتون بالمختبر</p>
+</div>
+<div id="err"></div>
+<script>onerror=(m,s,l)=>{const e=document.getElementById('err');e.style.display='block';e.textContent='⚠ '+m+' @'+l}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="l3core.js"></script>
+<script src="l3world.js"></script>
+<script src="l3exp.js"></script>
+</body></html>
