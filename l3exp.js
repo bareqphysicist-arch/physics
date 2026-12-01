@@ -123,7 +123,7 @@ function start(i){ex=EX[i];$('menu').hidden=true;$('ttl').textContent=ex.ic+' '+
   ctx={done:{},rows:{},lens:new Set(),rd:new Set(),was:false,dev:W.devs};
   W.drawBoard(ex.t,ex.board);$('rec').hidden=!ex.rec;$('recb').innerHTML='';
   $('goals').innerHTML=ex.goals.map(([k,t])=>`<span data-k="${k}">${t}</span>`).join('');
-  say(ex.intro,'happy','intro');W.lookAt(...W.presets.table);update();location.hash='x'+(i+1)}
+  say(ex.intro,'happy','intro');W.lookAt(...W.presets.table);update();try{history.replaceState(null,'','#x'+(i+1))}catch(e){}}
 function mk(){const D=W.devs,devs=Object.values(D);res=L3core.solve(devs,W.wires.map(w=>({a:w.a,b:w.b})));
   const r=res;const c=Object.assign(ctx,{I:id=>r.I[id]||0,V:id=>r.V[id]||0,same:(p,q)=>r.same(p,q),sw:id=>D[id]&&D[id].on,
     across:(vm,id)=>(r.same(vm+'.a',id+'.a')&&r.same(vm+'.b',id+'.b'))||(r.same(vm+'.a',id+'.b')&&r.same(vm+'.b',id+'.a')),

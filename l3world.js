@@ -67,8 +67,8 @@ function buildRoom(){
   flag.position.set(-2.55,2.05,ZF+.03);S.add(flag);
   const pole=cyl(.015,.015,1.2,M(0xc9a227,{metalness:.6}));pole.position.set(-3.02,1.85,ZF+.05);S.add(pole);
   // teacher portrait (teacher.jpg next to the page)
-  const pf=box(.6,.68,.03,M(0x6b4423));pf.position.set(-2.55,1.15,ZF+.03);S.add(pf);const pfl=label('أستاذ المادة 👨‍🔬',{size:30,h:.05});pfl.position.set(-2.55,.75,ZF+.06);S.add(pfl);
-  new T.TextureLoader().load('teacher.jpg',t=>{t.encoding=T.sRGBEncoding;const ph=new T.Mesh(new T.PlaneGeometry(.5,.567),new T.MeshBasicMaterial({map:t}));ph.position.set(-2.55,1.17,ZF+.05);S.add(ph)},undefined,()=>{pf.visible=false;pfl.visible=false});
+  const pf=box(.5,.6,.03,M(0x6b4423));pf.position.set(-2.55,1.45,ZF+.03);S.add(pf);const pfl=label('أستاذ المادة 👨‍🔬',{size:30,h:.045});pfl.position.set(-2.55,1.19,ZF+.08);S.add(pfl);
+  new T.TextureLoader().load('teacher.jpg',t=>{t.encoding=T.sRGBEncoding;const ph=new T.Mesh(new T.PlaneGeometry(.42,.476),new T.MeshBasicMaterial({map:t}));ph.position.set(-2.55,1.48,ZF+.05);S.add(ph)},undefined,()=>{pf.visible=false;pfl.visible=false});
   // clock
   W.clockTex=ctex(256,256,drawClock);const clk=new T.Mesh(new T.CircleGeometry(.22,40),new T.MeshStandardMaterial({map:W.clockTex}));clk.position.set(0,2.72,ZF+.03);S.add(clk);
   W.anim.push((()=>{let a=0;return dt=>{a+=dt;if(a>1){a=0;drawClock(W.clockTex.userData.g,256,256);W.clockTex.needsUpdate=true}}})());
@@ -144,7 +144,7 @@ function buildTeacher(){
   const stick=cyl(.008,.008,.7,M(0x8b5a2b),8);stick.position.set(0,-.55,.2);stick.rotation.x=1.2;TCH.armR.add(stick);
   const head=new T.Group();head.position.y=.6+.19;body.add(head);TCH.head=head;
   const hd=sph(.19,skin,28);hd.scale.set(1,1.08,1);head.add(hd);
-  const hair=sph(.198,dark,28);hair.scale.set(1.04,.68,1.04);hair.position.set(0,.09,-.02);head.add(hair);
+  const hair=sph(.198,M(0x16100b,{roughness:.9}),28);hair.scale.set(1.04,.68,1.04);hair.position.set(0,.09,-.02);head.add(hair);
   const ear=s=>{const e=sph(.045,skin,12);e.position.set(.19*s,0,0);e.scale.z=.6;head.add(e)};ear(1);ear(-1);
   const eye=s=>{const w=sph(.035,M(0xffffff),12);w.position.set(.065*s,.03,.165);head.add(w);const p=sph(.018,dark,10);p.position.set(.065*s,.03,.195);head.add(p);return p};
   TCH.eyes=[eye(1),eye(-1)];
@@ -186,12 +186,12 @@ function buildHand(){const g=new T.Group(),sk=M(0xe0ac7a),sl=M(0x2f6fd6);
   HAND.index=f(.026,.07,0);f(.009,.045,.012).rotation.x=Math.PI/2+.9;f(-.009,.043,.012).rotation.x=Math.PI/2+.9;f(-.026,.038,.014).rotation.x=Math.PI/2+.9;
   const th=cyl(.01,.01,.045,sk,8);th.position.set(.045,-.002,.005);th.rotation.set(Math.PI/2,0,-.8);g.add(th);
   const sleeve=cyl(.04,.045,.16,sl,12);sleeve.rotation.x=Math.PI/2;sleeve.position.z=.12;g.add(sleeve);
-  g.scale.setScalar(1.15);shadow(g);S.add(g);HAND.g=g;HAND.target=new T.Vector3(0,TOP+.12,.3);HAND.press=0;g.position.copy(HAND.target);
+  g.scale.setScalar(.9);g.visible=false;shadow(g);S.add(g);HAND.g=g;HAND.target=new T.Vector3(0,TOP+.12,.3);HAND.press=0;g.position.copy(HAND.target);
 }
 function animHand(dt){const g=HAND.g;if(!g)return;g.position.lerp(HAND.target,.35);
   if(HAND.press>0)HAND.press-=dt*4;const p=Math.max(0,HAND.press);
   g.rotation.set(-.35-p*.5,0,0);g.position.y-=p*.03}
-W.handTo=(p,lift=.05)=>{HAND.target.set(p.x+.01,p.y+lift,p.z+.075)};
+W.handTo=(p,lift=.05)=>{HAND.g.visible=true;HAND.target.set(p.x+.01,p.y+lift,p.z+.075)};
 W.handPress=()=>{HAND.press=1};
 
 /* ---------------- terminals ---------------- */
