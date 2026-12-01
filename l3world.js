@@ -82,12 +82,22 @@ function buildRoom(){
     g.beginPath();g.moveTo(350,140);g.quadraticCurveTo(330,90,300,100);g.moveTo(395,140);g.quadraticCurveTo(420,90,450,100);g.strokeStyle='#eee';g.stroke();g.strokeStyle='#333';
     [170,220,290,330].forEach(x=>{g.beginPath();g.moveTo(x,290);g.lineTo(x,350);g.stroke()});g.fillStyle='#000';g.beginPath();g.arc(385,175,6,0,7);g.fill();
     g.font=`700 40px ${FONT}`;g.textAlign='center';g.direction='rtl';g.fillStyle='#1f4f9a';g.fillText('ثور حمودي 🐂 — رسمة الصف الثالث ب',w/2,h-30)});
-  poster(RW/2-.02,1.75,-1.4,-Math.PI/2,1,.7,(g,w,h)=>{g.fillStyle='#fffbe6';g.fillRect(0,0,w,h);g.textAlign='center';g.direction='rtl';g.fillStyle='#0e1f33';g.font=`800 46px ${FONT}`;g.fillText('رموز الدائرة الكهربائية',w/2,64);g.lineWidth=6;g.strokeStyle='#0e1f33';
+  poster(1.9,1.75,ZB-.02,Math.PI,1,.7,(g,w,h)=>{g.fillStyle='#fffbe6';g.fillRect(0,0,w,h);g.textAlign='center';g.direction='rtl';g.fillStyle='#0e1f33';g.font=`800 46px ${FONT}`;g.fillText('رموز الدائرة الكهربائية',w/2,64);g.lineWidth=6;g.strokeStyle='#0e1f33';
     const sy=[['بطارية',90],['مصباح',250],['مقاومة',410]];sy.forEach(([n,x])=>{g.font=`600 30px ${FONT}`;g.fillStyle='#333';g.fillText(n,x,300)});
     g.beginPath();g.moveTo(40,180);g.lineTo(80,180);g.moveTo(80,140);g.lineTo(80,220);g.moveTo(100,160);g.lineTo(100,200);g.moveTo(100,180);g.lineTo(140,180);g.stroke();
     g.beginPath();g.arc(250,180,40,0,7);g.moveTo(222,152);g.lineTo(278,208);g.moveTo(278,152);g.lineTo(222,208);g.stroke();
     g.beginPath();g.moveTo(350,180);for(let i=0;i<6;i++)g.lineTo(365+i*15,i%2?150:210);g.lineTo(470,180);g.stroke()});
-  poster(RW/2-.02,1.6,.9,-Math.PI/2,.7,.5,(g,w,h)=>{g.fillStyle='#ffe9ee';g.fillRect(0,0,w,h);g.textAlign='center';g.direction='rtl';g.fillStyle='#c2185b';g.font=`700 44px ${FONT}`;g.fillText('حمودي + الفيزياء ❤️',w/2,120);g.fillStyle='#555';g.font=`600 30px ${FONT}`;g.fillText('(مكتوبة بقلم أحمر… مجهول الفاعل 🕵️)',w/2,200);g.font=`700 70px serif`;g.fillText('⚡💡🔋',w/2,300)});
+  poster(-1.9,1.7,ZB-.02,Math.PI,.7,.5,(g,w,h)=>{g.fillStyle='#ffe9ee';g.fillRect(0,0,w,h);g.textAlign='center';g.direction='rtl';g.fillStyle='#c2185b';g.font=`700 44px ${FONT}`;g.fillText('حمودي + الفيزياء ❤️',w/2,120);g.fillStyle='#555';g.font=`600 30px ${FONT}`;g.fillText('(مكتوبة بقلم أحمر… مجهول الفاعل 🕵️)',w/2,200);g.font=`700 70px serif`;g.fillText('⚡💡🔋',w/2,300)});
+
+  // scientists wall (right side) — images in sci/
+  (()=>{const X=RW/2-.02,SCI=[['newton','إسحاق نيوتن','قوانين الحركة والجاذبية'],['faraday','مايكل فاراداي','الحث الكهرومغناطيسي'],['oersted','هانز أورستد','التيار يولّد مغناطيسية'],
+    ['najla','نجلة عماد 🇮🇶','بطلة ذهبية باريس 2024 🥇',1],['tesla','نيكولا تسلا','التيار المتناوب'],['einstein','ألبرت آينشتاين','النسبية والضوء'],['curie','ماري كوري','النشاط الإشعاعي']];
+    const ban=label('علماء ومُلهِمون ✨',{size:46,h:.16,bg:'rgba(122,27,43,.92)'});ban.position.set(X-.06,2.62,-.3);S.add(ban);
+    SCI.forEach(([f,n,d,star],i)=>{const z=-2.85+i*.85,w=star?.7:.62,h=star?.9:.8,y=1.82;
+      const fr=box(.04,h+.08,w+.08,M(star?0xd4a72c:0x5a3a1e,star?{metalness:.5,roughness:.35}:{}));fr.position.set(X-.02,y,z);S.add(fr);
+      const pl=label(n,{size:34,h:.1,bg:star?'rgba(160,110,20,.95)':'rgba(14,26,43,.88)'});pl.position.set(X-.07,y-h/2-.11,z);S.add(pl);
+      const dl=label(d,{size:26,h:.068,bg:'rgba(255,255,255,.9)',color:'#222'});dl.position.set(X-.07,y-h/2-.22,z);S.add(dl);
+      new T.TextureLoader().load((window.L3SCI&&L3SCI[f])||'sci/'+f+'.jpg',t=>{t.encoding=T.sRGBEncoding;const ph=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));ph.position.set(X-.045,y,z);ph.rotation.y=-Math.PI/2;S.add(ph)},undefined,()=>{})})})();
   // window
   const win=new T.Mesh(new T.PlaneGeometry(1.8,1.1),new T.MeshBasicMaterial({map:ctex(512,320,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#7ec3ff');gr.addColorStop(1,'#d8f0ff');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='#fff';[[90,70],[300,110],[420,60]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,28,0,7);g.arc(x+30,y-10,34,0,7);g.arc(x+64,y,26,0,7);g.fill()});g.fillStyle='#3f8f3f';g.fillRect(0,h-60,w,60);g.fillStyle='#2e6b2e';for(let i=0;i<9;i++){g.beginPath();g.arc(30+i*60,h-60,30,Math.PI,0);g.fill()}g.fillStyle='#c9a46b';g.fillRect(380,h-150,16,90);g.fillStyle='#2e7d32';g.beginPath();g.arc(388,h-160,50,0,7);g.fill()})}));
   win.position.set(-RW/2+.03,1.75,-.4+1.7);win.rotation.y=Math.PI/2;S.add(win);
