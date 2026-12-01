@@ -35,21 +35,23 @@
 #grid button:hover{border-color:#ffb347;transform:translateY(-2px)}#grid .ic{font-size:28px;display:block}#grid b{display:block;font-size:15px;margin:4px 0}#grid small{color:#9db0c8;font-size:12px}
 .back{display:block;width:max-content;margin:0 auto 14px;color:#1b1b1b;background:#ffb347;padding:6px 14px;border-radius:10px;text-decoration:none;font-weight:700}
 .help{max-width:980px;margin:16px auto 0;color:#9db0c8;font-size:12px;text-align:center;line-height:1.9}
+#tip{position:fixed;z-index:7;pointer-events:none;background:#0b1626ee;border:1px solid #ffb347;color:#ffd36b;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;white-space:nowrap}
 #err{position:fixed;inset:auto 10px 60px 10px;z-index:20;background:#b3261e;padding:10px;border-radius:10px;display:none}
 </style></head><body>
 <div id="stage"></div>
 <div class="top"><button class="btn am" id="mbtn">→ القائمة</button><b id="ttl"></b>
-<button class="btn" id="thick" title="سلك نحاسي غليظ">🟫 سلك غليظ</button><button class="btn" id="clr">✂️ فك الأسلاك</button><button class="btn" id="rst">↺ إعادة</button></div>
+<button class="btn" id="thick" title="سلك نحاسي غليظ">🟫 سلك غليظ</button><button class="btn" id="undo">↶ تراجع</button><button class="btn" id="clr">✂️ فك الأسلاك</button><button class="btn" id="rst">↺ إعادة</button></div>
 <div id="goals"></div>
 <div id="rec" hidden><b>📋 جدول القراءات</b><table id="recb"></table></div>
-<div class="views"><button class="btn" data-look="table">🧪 الميز</button><button class="btn" data-look="teacher">👨‍🏫 الأستاذ</button><button class="btn" data-look="board">🟩 السبورة</button><button class="btn" data-look="left">⬅</button><button class="btn" data-look="right">➡</button></div>
+<div class="views"><button class="btn" data-look="table">🧪 الميز</button><button class="btn" data-look="teacher">👨‍🏫 الأستاذ</button><button class="btn" data-look="board">🟩 السبورة</button><button class="btn" id="zin">🔍+</button><button class="btn" id="zout">🔍−</button><button class="btn" data-look="left">⬅</button><button class="btn" data-look="right">➡</button></div>
 <div id="lcd"></div>
+<div id="tip" hidden></div>
 <div id="bubble" class="bub" hidden><span id="bx">✕</span><span class="who">الأستاذ بارق:</span><span id="btxt"></span></div>
 <div id="menu" hidden>
 <a class="back" href="index.html">→ مختبر الفصل الثالث</a>
 <h1>🧪 تجارب الفصل الثالث</h1><p class="s">مختبر افتراضي ثلاثي الأبعاد — اربطوا بإيدكم والأستاذ يراقب 👀</p>
 <div id="grid"></div>
-<p class="help">🖱 اضغطوا على طرف جهاز ثم على طرف ثاني حتى تسحبون سلك · اضغطوا على السلك حتى تفكّونه · اضغطوا على المفتاح لفتحه وسدّه · اسحبوا الشاشة حتى تتلفتون بالمختبر</p>
+<p class="help">🖱 اسحبوا من طرف جهاز إلى طرف ثاني (أو اضغطوا طرف ثم طرف) حتى تمدّون سلك — الطرف يضوي أخضر لمن تقربون منه · اضغطوا على السلك حتى تفكّونه · اضغطوا على المفتاح لفتحه وسدّه · اسحبوا الشاشة حتى تتلفتون بالمختبر</p>
 </div>
 <div id="err"></div>
 <script>(function(){let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}if(!ok){window.NOGL=1;addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('err');e.style.display='block';e.style.inset='40% 10px auto 10px';e.textContent='⚠ هذا المتصفح ما يشغّل الرسوم ثلاثية الأبعاد (WebGL). افتحوا الرابط بـ Chrome أو Safari على الموبايل أو الحاسبة 🙏'})}})()</script>
