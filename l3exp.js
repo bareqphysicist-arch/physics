@@ -115,7 +115,16 @@ const EX=[
 
 /* ---------- engine ---------- */
 let ex=null,ctx=null,sel=null,thick=false,lastKey='',res=null,warnedWire=false;
-function say(msg,mood='happy',key){const b=$('bubble');b.hidden=false;$('btxt').textContent=msg;b.className='bub '+mood+(b.classList.contains('dock')?' dock':'');W.teacherSay(Math.min(6000,1200+msg.length*45),mood);lastKey=key||''}
+/* teacher voice: audio/<id>.mp3 recorded by the teacher (offline file: window.L3AUDIO data URLs) */
+const AUDIO_IDS=['g-amBurn','g-short','g-amRev','g-vmRev','g-vmSer','g-wireOn'];
+const GEN=['amBurn','short','amRev','vmRev','vmSer','wireOn'];let au=null;W.muted=false;
+function voiceId(key){if(!key)return null;if(GEN.includes(key))return'g-'+key;if(!ex)return null;const n=EX.indexOf(ex)+1;
+  if(n===4&&/^R\d$/.test(key))return ctx&&ctx.done.R1&&ctx.done.R2&&ctx.done.R3?'x4-all':'x4-r';return'x'+n+'-'+key}
+function voice(key,mood){if(au){try{au.pause()}catch(e){}au=null}if(W.muted)return false;const id=voiceId(key),A=window.L3AUDIO||{};
+  const src=id&&(A[id]||(AUDIO_IDS.includes(id)?'audio/'+id+'.mp3':null));if(!src)return false;
+  const a=new Audio(src);au=a;a.onloadedmetadata=()=>{if(au===a)W.teacherSay(a.duration*1000+300,mood)};a.play().catch(()=>{});return true}
+W.stopVoice=()=>{if(au){try{au.pause()}catch(e){}au=null}};
+function say(msg,mood='happy',key){const b=$('bubble');b.hidden=false;$('btxt').textContent=msg;b.className='bub '+mood+(b.classList.contains('dock')?' dock':'');W.teacherSay(Math.min(6000,1200+msg.length*45),mood);lastKey=key||'';voice(key,mood)}
 W.say=say;
 function start(i){ex=EX[i];$('menu').hidden=true;$('ttl').textContent=ex.ic+' '+ex.t;
   W.clearDevs();sel=null;W.selId=null;warnedWire=false;lastKey='';thick=!!ex.thick;$('thick').classList.toggle('on',thick);
@@ -188,7 +197,8 @@ $('rst').onclick=()=>start(EX.indexOf(ex));
 $('thick').onclick=()=>{thick=!thick;$('thick').classList.toggle('on',thick)};
 $('zin').onclick=()=>W.zoom(-8);$('zout').onclick=()=>W.zoom(8);
 document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>W.lookAt(...W.presets[b.dataset.look]));
-$('bx').onclick=()=>{$('bubble').hidden=true};
+$('bx').onclick=()=>{$('bubble').hidden=true;W.stopVoice()};
+{const mb=document.createElement('button');mb.className='btn';mb.id='mute';mb.title='صوت الأستاذ';const ml=()=>{mb.textContent=W.muted?'🔇':'🔊'};ml();mb.onclick=()=>{W.muted=!W.muted;if(W.muted)W.stopVoice();ml()};$('thick').before(mb)}
 W.init($('stage'));W.bubbleEl=$('bubble');
 const h=/x(\d)/.exec(location.hash);if(h&&EX[h[1]-1])start(h[1]-1);else{W.drawBoard('مختبر الفيزياء — الفصل الثالث',['التيار الكهربائي ⚡','اختاروا تجربة من القائمة']);menu()}
 })();
