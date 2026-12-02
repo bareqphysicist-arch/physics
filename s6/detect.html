@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الكشف عن الموجات الراديوية · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>9) الكشف عن الموجات الراديوية</h1><div class="sub">بوساطة المجال الكهربائي (شكل 17) أو المغناطيسي (شكل 18) <span class="wz">رسم مطلوب</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>اختر</h3><div class="btns" id="ty"><button class="alt on" data-k="0">بالمجال الكهربائي</button><button class="alt" data-k="1">بالمجال المغناطيسي</button><button class="alt" data-k="2">🚓 لعبة سيارة الشرطة</button></div>
+ <div id="cE"><div class="ctl"><label id="al">ميلان الهوائي عن اتجاه E</label><input id="a" type="range" min="0" max="90" step="1" value="50"></div>
+ <div class="ctl"><label>سعة المتسعة C (التوليف)</label><input id="c" type="range" min="0" max="100" step="1" value="25"></div></div>
+ <div id="cP" style="display:none"><div class="ctl"><label>حرّك السيارة بالشارع</label><input id="cx" type="range" min="60" max="1140" step="1" value="200"></div>
+ <div class="ctl"><label>دوّر الملف فوق السيارة</label><input id="ca" type="range" min="0" max="180" step="1" value="90"></div>
+ <div class="btns"><button id="rec">📏 سجّل الاتجاه</button><button class="alt" id="newg">لعبة جديدة</button></div></div>
+ <div class="ctl"><label>قوة الإشارة المستلمة</label><div class="meter"><i id="m"></i></div></div>
+ <div class="btns"><button class="alt" id="play">⏸ إيقاف الحركة</button></div></div>
+<div class="note" id="tx"></div>
+<div class="navx"><a class="nb" href="txrx.html">→ السابقة</a><a class="nb nx" href="mod.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+let k=0;$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ إيقاف الحركة':'▶ تشغيل الحركة'};
+const TX=['<b>الكشف بالمجال الكهربائي:</b><br>① نربط دائرة مهتزة (ملف ومتسعة متغيرة) وهوائي ملفه مقابل ملف الدائرة.<br>② المجال E<sub>y</sub> يجعل الشحنات تهتز في الهوائي، فتنعكس قطبيته مع انعكاس E.<br>③ يحث التيار المتغير جهداً مهتزاً في دائرة الرنين بوساطة <b>الحث المتبادل</b>.<br>④ نغيّر سعة المتسعة حتى <b>الرنين</b> فنحصل على الإشارة.<br><b>جرّب:</b> عدّل الهوائي حتى يوازي E، ثم وفّق C.',
+'<b>الكشف بالمجال المغناطيسي:</b><br>① دائرة مهتزة وهوائي <b>حلقة</b>.<br>② المجال المغناطيسي المتغير يولّد emf محتثة في الحلقة.<br>③ يتطلب أن يكون <b>مستوي الحلقة عمودياً على الفيض المغناطيسي</b>.<br>④ التوليف بتغيير سعة المتسعة.<br><b>علل:</b> أجهزة الراديو الصغيرة يختلف استقبالها تبعاً لاتجاهها.',
+'<b>🚓 المهمة:</b> محطة إرسال سرية مخبأة بأحد البيوت! الملف فوق السيارة يعطي <b>أعظم emf</b> لما يكون مستويه عمودياً على المجال المغناطيسي للموجة، يعني <b>مستوي الملف يشير نحو المحطة</b>.<br>① دوّر الملف حتى أعلى إشارة واضغط «سجّل الاتجاه».<br>② حرّك السيارة لمكان ثاني وكرر.<br>③ تقاطع الخطين = بيت المحطة!'];
+let houses=[],sec=0,lines=[];function newGame(){houses=[];for(let r=0;r<2;r++)for(let i=0;i<7;i++)houses.push({x:110+i*165,y:r?560:150,c:['#f4c27a','#e8a0a0','#a0c8e8','#b9e0a5','#d9c1f0'][(i+r*3)%5]});sec=Math.floor(Math.random()*houses.length);lines=[]}newGame();
+function setk(n){k=n;document.querySelectorAll('#ty button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('tx').innerHTML=TX[k];$('cE').style.display=k<2?'':'none';$('cP').style.display=k===2?'':'none';$('al').textContent=k===0?'ميلان الهوائي عن اتجاه E':'دوران مستوي الحلقة'}
+document.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>setk(+b.dataset.k));setk(0);
+$('newg').onclick=newGame;$('rec').onclick=()=>{if(lines.length>=2)lines=[];lines.push({x:+$('cx').value,a:+$('ca').value})};
+function coilV(x,y1,y2,side){g.strokeStyle='#c8283f';g.lineWidth=5;g.beginPath();const n=6,h=(y2-y1)/n;g.moveTo(x,y1);for(let i=0;i<n;i++)g.bezierCurveTo(x+side*30,y1+i*h,x+side*30,y1+(i+1)*h,x,y1+(i+1)*h);g.stroke()}
+function capT(x,y){g.fillStyle='#fbfcff';g.fillRect(x-12,y-30,24,60);L(x-8,y-26,x-8,y+26,'#23314f',6);L(x+8,y-26,x+8,y+26,'#23314f',6);AR(x-30,y+30,x+32,y-34,'#2459c9',3,12)}
+function res(x,y1,y2){g.fillStyle='#fbfcff';g.fillRect(x-20,y1,40,y2-y1);g.strokeStyle='#23314f';g.lineWidth=5;g.beginPath();g.moveTo(x,y1);for(let i=0;i<6;i++)g.lineTo(x+(i%2?-15:15),y1+(i+.5)*(y2-y1)/6);g.lineTo(x,y2);g.stroke()}
+function gnd(x,y){L(x,y,x,y+14);L(x-26,y+14,x+26,y+14);L(x-16,y+24,x+16,y+24);L(x-7,y+34,x+7,y+34)}
+function rf(x,yT,yB){AR(x,yT,x+190,yT,'#23314f',4);AR(x,yB,x+190,yB,'#23314f',4);T('إلى مرحلة',x+110,(yT+yB)/2-14,'800 22px Alexandria');T('التكبير الراديوي',x+110,(yT+yB)/2+16,'800 22px Alexandria');TL('RF amplifier',x+110,(yT+yB)/2+46,'700 18px Alexandria')}
+function waveIcon(x,y,Bsym){g.strokeStyle='#c8283f';g.lineWidth=4;g.beginPath();for(let i=0;i<=60;i++){const xx=x+i*4,yy=y-45*Math.sin(i/9.5-t*5);i?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke();L(x,y,x+250,y,'#8a93a6',2);
+ TL('E',x+20,y-62,'italic 800 30px serif','#c8283f');g.font='700 18px serif';g.fillText('y',x+38,y-55);TL('B',x-12,y+40,'italic 800 30px serif','#2459c9');g.fillText('z',x+6,y+48)}
+function draw(){BG();let S=0;
+ if(k<2){const a=+$('a').value*Math.PI/180,c=+$('c').value;const R=Math.exp(-Math.pow((c-70)/7,2));const geo=Math.pow(Math.cos(a),2);S=geo*R;$('m').style.width=(S*100)+'%';
+  const osc=Math.sin(t*5);
+  if(k===0){waveIcon(60,150);const ax=380;// antenna
+   g.save();g.translate(ax,320);g.rotate(a);L(0,0,0,-230,'#23314f',6);L(-26,-260,0,-230,'#23314f',5);L(26,-260,0,-230,'#23314f',5);
+   const q=osc*geo;T(q>0?'+':'−',-30,-200,'900 34px Alexandria',q>0?'#c8283f':'#2459c9');for(let i=0;i<5;i++)C(0,-40-i*38+20*q,6,'#c49a3c');g.restore();
+   T('الهوائي المستقبل',ax+120,110,'800 22px Alexandria');L(ax,320,ax,340);coilV(ax,340,500,1);L(ax,500,ax,560);gnd(ax,560);
+   const x1=500,x2=700,y1=300,y2=560;L(x1,y1,x2,y1);L(x1,y2,x2,y2);L(x1,y1,x1,340);L(x1,500,x1,y2);coilV(x1,340,500,-1);capT(600,y1);res(x2,370,490);L(x2,y1,x2,370);L(x2,490,x2,y2);
+   TL('L',x1-50,430,'italic 800 30px serif','#c8283f');TL('C',600,y1-48,'italic 800 30px serif','#2459c9');TL('R',x2-45,440,'italic 800 30px serif');rf(x2,y1,y2);T('دائرة رنين',600,600,'800 22px Alexandria')}
+  else{waveIcon(60,150);// B symbols region
+   for(let i=0;i<4;i++)for(let j=0;j<3;j++)SYM(300+i*110,80+j*90,osc>0,'rgba(36,89,201,.8)');
+   const lx=470,ly=170,w=Math.abs(Math.cos(a))*110+6;g.strokeStyle='#c8283f';g.lineWidth=9;g.beginPath();g.ellipse(lx,ly,w,110,0,0,7);g.stroke();T('المستقبل (حلقة)',lx,40,'800 22px Alexandria');
+   L(lx-14,ly+110,lx-14,330);L(lx+14,ly+110,lx+14,330);const x1=380,x2=640,y1=330,y2=600;L(x1,y1,lx-14,y1);L(lx+14,y1,x2,y1);L(x1,y2,x2,y2);L(x1,y1,x1,y2);L(x2,y1,x2,390);L(x2,550,x2,y2);
+   capT(x1,410);res(x1,470,560);coilV(x2,390,550,1);TL('C',x1-48,410,'italic 800 30px serif','#2459c9');TL('R',x1-45,520,'italic 800 30px serif');TL('L',x2+50,470,'italic 800 30px serif','#c8283f');
+   AR(x1,420,x1-160,420,'#23314f',4);AR(x1,580,x1-160,580,'#23314f',4);T('إلى مرحلة',x1-130,470,'800 22px Alexandria');T('التكبير الراديوي',x1-130,502,'800 22px Alexandria');T('دائرة رنين',510,640,'800 22px Alexandria');
+   T(geo>0.9?'مستوي الحلقة عمودي على B ✔':'',lx,320-20,'800 20px Alexandria','#0f7a5c')}
+  // meter
+  g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(960,200,210,300,20);g.fill();T('الإشارة',1065,240,'800 24px Alexandria','#e6c878');
+  g.strokeStyle='#e6c878';g.lineWidth=5;g.beginPath();g.arc(1065,370,80,Math.PI,2*Math.PI);g.stroke();const na=Math.PI+S*Math.PI;L(1065,370,1065+70*Math.cos(na),370+70*Math.sin(na),'#ff7d8e',5);TL(Math.round(S*100)+'%',1065,420,'800 28px Alexandria','#fff');
+  T(geo<0.85?'غيّر الاتجاه':(R<0.85?'وفّق C للرنين':'✔ رنين!'),1065,470,'800 20px Alexandria',S>0.8?'#7fe0b0':'#ffd28a')}
+ else{// police game
+  g.fillStyle='#cfe8b8';g.fillRect(0,0,W,H);g.fillStyle='#6b7280';g.fillRect(0,300,W,140);for(let x=0;x<W;x+=80){g.fillStyle='#f5f5f5';g.fillRect(x+10,366,45,8)}
+  const sh=houses[sec];houses.forEach((h,i)=>{g.fillStyle=h.c;g.fillRect(h.x-55,h.y-50,110,100);g.fillStyle='#8b3a2b';g.beginPath();g.moveTo(h.x-65,h.y-50);g.lineTo(h.x,h.y-95);g.lineTo(h.x+65,h.y-50);g.fill();g.fillStyle='#5a3b22';g.fillRect(h.x-12,h.y+10,24,40);g.fillStyle='#bfe3ff';g.fillRect(h.x-45,h.y-30,24,22);g.fillRect(h.x+21,h.y-30,24,22)});
+  const cx=+$('cx').value,cy=370,ca=+$('ca').value*Math.PI/180;const ang=Math.atan2(sh.y-cy,sh.x-cx);const d=Math.hypot(sh.x-cx,sh.y-cy);
+  let diff=Math.abs(((ca-ang)%Math.PI+Math.PI)%Math.PI);diff=Math.min(diff,Math.PI-diff);S=Math.pow(Math.cos(diff),2)*Math.min(1,260/d+0.35);$('m').style.width=(Math.min(1,S)*100)+'%';
+  // waves from secret house (faint)
+  for(let i=0;i<3;i++){const r=((t*90+i*120)%360)+20;g.strokeStyle=`rgba(196,154,60,${0.35*(1-r/380)})`;g.lineWidth=3;g.beginPath();g.arc(sh.x,sh.y,r,0,7);g.stroke()}
+  lines.forEach(l=>{const a=l.a*Math.PI/180;g.setLineDash([14,10]);L(l.x-1400*Math.cos(a),cy-1400*Math.sin(a),l.x+1400*Math.cos(a),cy+1400*Math.sin(a),'#c8283f',3);g.setLineDash([])});
+  // car
+  g.save();g.translate(cx,cy);g.fillStyle='#1f3b8a';g.beginPath();g.roundRect(-60,-30,120,60,16);g.fill();g.fillStyle='#fff';g.fillRect(-35,-24,70,48);g.fillStyle='#e63946';g.fillRect(-14,-24,12,48);g.fillStyle='#3b82f6';g.fillRect(2,-24,12,48);
+  g.rotate(ca);g.strokeStyle='#c49a3c';g.lineWidth=8;g.beginPath();g.moveTo(-48,0);g.lineTo(48,0);g.stroke();C(0,0,6,'#16203a');g.restore();
+  T('مستوي الملف',cx,cy+62,'700 18px Alexandria','#16203a');
+  if(lines.length===2){const [p,q]=lines;const a1=p.a*Math.PI/180,a2=q.a*Math.PI/180;const den=Math.cos(a1)*Math.sin(a2)-Math.sin(a1)*Math.cos(a2);
+   if(Math.abs(den)>0.05){const tt=((q.x-p.x)*Math.sin(a2))/den;const ix=p.x+tt*Math.cos(a1),iy=cy+tt*Math.sin(a1);C(ix,iy,14,'#c8283f');
+    let best=0;houses.forEach((h,i)=>{if(Math.hypot(h.x-ix,h.y-iy)<Math.hypot(houses[best].x-ix,houses[best].y-iy))best=i});
+    const ok=best===sec;g.fillStyle='rgba(13,26,58,.88)';g.beginPath();g.roundRect(330,20,540,70,18);g.fill();T(ok?'🚨 أحسنت! لقيت المحطة السرية':'❌ مو هذا البيت، جرّب مرة ثانية',600,66,'800 28px Alexandria',ok?'#7fe0b0':'#ffb3b3');
+    if(ok)T('📡',sh.x,sh.y+5,'56px sans-serif')}}
+  else{g.fillStyle='rgba(13,26,58,.85)';g.beginPath();g.roundRect(380,20,440,60,18);g.fill();T('سجّلت '+lines.length+' من 2 اتجاه',600,60,'800 26px Alexandria','#e6c878')}
+ }
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

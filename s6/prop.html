@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدى الموجات الراديوية وانتشارها · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>11) مدى الموجات الراديوية وانتشارها</h1><div class="sub">الموجات الأرضية والسماوية والفضائية، وطبقات الأيونوسفير <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3><div class="ctl"><label>التردد <b id="fv"></b></label><input id="f" type="range" min="0" max="100" step="1" value="35"></div>
+ <div class="btns" id="dn"><button class="alt on" data-k="0">☀ نهار</button><button class="alt" data-k="1">☾ ليل</button></div></div>
+<div class="note" id="tx"></div>
+<div class="law" style="font-size:14px" id="tb"></div>
+<div class="law"><div class="eq">v = 1 / √(εµ)</div><div style="font-size:14px;color:#c9d2e6">سرعة الموجة في الوسط تحددها السماحية الكهربائية ε (F/m) والنفاذية المغناطيسية µ (H/m) للوسط <span class="wz">تكرر 10 مرات</span></div></div>
+<div class="navx"><a class="nb" href="mod.html">→ السابقة</a><a class="nb nx" href="radar.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+let night=0;document.querySelectorAll('#dn button').forEach(b=>b.onclick=()=>{night=+b.dataset.k;document.querySelectorAll('#dn button').forEach(x=>x.classList.toggle('on',x===b))});
+function fval(){return Math.pow(10,Math.log10(0.1)+(+$('f').value/100)*(Math.log10(300)-Math.log10(0.1)))}// MHz
+const R=[['VLF/LF','3kHz–300kHz','الملاحة البحرية',0.003,0.3],['MF','300kHz–3MHz','البث الإذاعي المعتاد',0.3,3],['HF','3MHz–30MHz','الهواتف والطائرات والسفن',3,30],['VHF','30MHz–300MHz','التلفاز والإذاعة والحركة الجوية والشرطة',30,300]];
+function draw(){BG();const f=fval();$('fv').textContent=f<1?(f*1000).toFixed(0)+' kHz':f.toFixed(f<10?1:0)+' MHz';
+ let type=f<0.53?'none':f<=2?'ground':f<=30?'sky':'space';
+ $('tb').innerHTML='<b style="color:var(--gold2)">مدى الموجات الراديوية</b><br>'+R.map(r=>`<div style="padding:2px 6px;border-radius:8px;${f>=r[3]&&f<r[4]?'background:#c49a3c;color:#0d1a3a;font-weight:800':''}"><span class="ltr">${r[0]} · ${r[1]}</span>: ${r[2]}</div>`).join('');
+ const TX={ground:'<b>موجة أرضية</b> (530kHz – 2MHz): تنتشر قريبة جداً من سطح الأرض وينحني مسارها مع انحنائه. تُستعمل لاتصالات محدودة المسافة لمحدودية قدرة بثها.',
+  sky:'<b>موجة سماوية</b> (2 – 30MHz): تعكسها طبقات الأيونوسفير عالية التأين إلى الأرض. '+(night?'<b>ليلاً</b> تختفي D-layer فتنعكس من F-layer العليا: مدى أبعد واستلام أوضح.':'<b>نهاراً</b> تنعكس من D-layer السفلى المسؤولة عن التوهين: مدى أقل.'),
+  space:'<b>موجة فضائية</b> (أكثر من 30MHz · VHF): موجات دقيقة تنتشر بخطوط مستقيمة وتنفذ من الأيونوسفير، فنستعمل <b>أقماراً صناعية</b> كمعيدات للاتصال بين القارات.',none:'ترددات أقل من 530kHz: خارج مدى الموجات الأرضية بالمنهج.'};$('tx').innerHTML=TX[type];
+ const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,night?'#0b1430':'#bcd8ff');sky.addColorStop(1,night?'#1d2d5a':'#eef6ff');g.fillStyle=sky;g.fillRect(0,0,W,H);
+ if(night){for(let i=0;i<40;i++)C((i*137)%W,(i*71)%260,2,'#fff')}else C(1080,70,40,'#ffd34d');
+ const ex=600,ey=1900,er=1350;
+ g.strokeStyle='#3b6fd8';g.lineWidth=26;g.globalAlpha=.55;g.beginPath();g.arc(ex,ey,er+260,Math.PI*1.25,Math.PI*1.75);g.stroke();g.globalAlpha=1;T('F-layer',150,340,'800 24px Alexandria',night?'#cfe0ff':'#2459c9','left');
+ if(!night){g.strokeStyle='#c8283f';g.lineWidth=20;g.globalAlpha=.5;g.beginPath();g.arc(ex,ey,er+130,Math.PI*1.25,Math.PI*1.75);g.stroke();g.globalAlpha=1;T('D-layer',150,480,'800 24px Alexandria','#c8283f','left')}
+ g.fillStyle='#f2a65a';g.beginPath();g.arc(ex,ey,er,0,7);g.fill();T('الأرض',600,H-30,'800 30px Alexandria','#7a3d0a');
+ const pt=a=>[ex+er*Math.cos(a),ey+er*Math.sin(a)];const a0=Math.PI*1.38,[tx0,ty0]=pt(a0);
+ L(tx0,ty0,tx0,ty0-50,'#23314f',5);T('مرسل',tx0,ty0-60,'800 22px Alexandria');
+ const prog=(t*0.35)%1;g.lineWidth=6;
+ if(type==='ground'){g.strokeStyle='#0f7a5c';g.setLineDash([16,10]);g.beginPath();g.arc(ex,ey,er+12,a0,a0+0.04+0.26*prog);g.stroke();g.setLineDash([])}
+ if(type==='sky'){const h=night?260:130;const rr=er+h;const am=a0+(night?0.25:0.13);const [mx,my]=[ex+rr*Math.cos(am),ey+rr*Math.sin(am)];const [rx,ry]=pt(am+(am-a0));
+  g.strokeStyle='#c8283f';g.beginPath();g.moveTo(tx0,ty0-50);g.lineTo(mx,my);g.lineTo(rx,ry);g.stroke();C(prog<0.5?tx0+(mx-tx0)*prog*2:mx+(rx-mx)*(prog-0.5)*2,prog<0.5?ty0-50+(my-ty0+50)*prog*2:my+(ry-my)*(prog-0.5)*2,10,'#ffd34d');
+  L(rx,ry,rx,ry-50,'#23314f',5);T('مستقبل',rx,ry-60,'800 22px Alexandria');T(night?'مدى أبعد ليلاً':'مدى أقل نهاراً',(tx0+rx)/2,ty0+40,'800 26px Alexandria','#7a3d0a')}
+ if(type==='space'){const sx=900,sy=95;const ar=a0+0.62,[rx2,ry2]=pt(ar);
+  // satellite drawing
+  g.save();g.translate(sx,sy);g.rotate(-0.2);g.fillStyle='#2459c9';g.fillRect(-90,-14,55,28);g.fillRect(35,-14,55,28);g.strokeStyle='#cfe0ff';g.lineWidth=2;for(let k=-80;k<-35;k+=11)L(k,-14,k,14,'#cfe0ff',2);for(let k=45;k<90;k+=11)L(k,-14,k,14,'#cfe0ff',2);
+  g.fillStyle='#d9dde6';g.fillRect(-30,-24,60,48);g.fillStyle='#c49a3c';g.beginPath();g.arc(0,30,16,0,Math.PI);g.fill();g.restore();
+  T('قمر صناعي (معيد)',sx,sy-45,'800 24px Alexandria',night?'#e6c878':'#0d1a3a');
+  L(rx2,ry2,rx2,ry2-50,'#23314f',5);T('مستقبل بعيد',rx2,ry2-60,'800 22px Alexandria');
+  g.setLineDash([12,10]);L(tx0,ty0-50,sx,sy+20,'rgba(36,89,201,.6)',4);L(sx,sy+20,rx2,ry2-50,'rgba(15,122,92,.7)',4);g.setLineDash([]);
+  const u=(t*0.3)%1;let px,py,col;if(u<0.5){const v=u*2;px=tx0+(sx-tx0)*v;py=ty0-50+(sy+20-ty0+50)*v;col='#2459c9'}else{const v=(u-0.5)*2;px=sx+(rx2-sx)*v;py=sy+20+(ry2-50-sy-20)*v;col='#0f7a5c'}
+  for(let k=0;k<3;k++){g.strokeStyle=col;g.globalAlpha=1-k*0.3;g.lineWidth=4;g.beginPath();g.arc(px,py,14+k*10,0,7);g.stroke()}g.globalAlpha=1;C(px,py,9,col);
+  T('① تصعد وتنفذ من الأيونوسفير',330,170,'800 22px Alexandria',night?'#cfe0ff':'#2459c9');T('② القمر يقوّيها ويعيد إرسالها',1000,250,'800 22px Alexandria',night?'#7fe0b0':'#0f7a5c')}
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

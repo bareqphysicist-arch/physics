@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الهوائي · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>7) الهوائي</h1><div class="sub">نصف موجة وربع موجة، وتوزيع الفولطية والتيار <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="ctl"><label>التردد f <b id="fv"></b></label><input id="f" type="range" min="0" max="100" step="1" value="60"></div>
+ <div class="btns" style="margin-bottom:8px"><button id="play">⏸ إيقاف الحركة</button></div><div class="btns" id="ty"><button class="alt on" data-q="2">نصف موجة (غير مؤرّض)</button><button class="alt" data-q="4">ربع موجة (مؤرّض)</button></div></div>
+<div class="law"><div class="eq">λ = c / f</div><div class="eq" id="q">ℓ = λ / 2</div><div class="eq" id="calc" style="font-size:16px"></div><div style="font-size:14px;color:#c9d2e6">ℓ طول سلك الهوائي (m) · c = 3×10⁸ m/s</div></div>
+<div class="note" id="why"></div>
+<div class="task"><b>🎯 من الملزمة:</b><div id="t1">① مثال 2: هوائي نصف موجة لتردد 200MHz ← كم طوله؟</div><div id="t2">② هوائي سيارة لإشارة 500MHz ← أقل طول؟</div><div id="t3">③ م2: هوائي سيارة لإشارة 100MHz.</div></div>
+<div class="navx"><a class="nb" href="lc.html">→ السابقة</a><a class="nb nx" href="txrx.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+let q=2;$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ إيقاف الحركة':'▶ تشغيل الحركة'};const FS=[20e3,100e3,500e3,1e6,5e6,10e6,30e6,50e6,88e6,100e6,150e6,200e6,300e6,500e6,800e6,1e9];
+function fval(){const v=+$('f').value/100*(FS.length-1);const i=Math.floor(v),r=v-i;return i>=FS.length-1?FS[FS.length-1]:Math.exp(Math.log(FS[i])*(1-r)+Math.log(FS[i+1])*r)}
+function snap(){const f=fval();let best=FS[0];FS.forEach(x=>{if(Math.abs(Math.log(x/f))<Math.abs(Math.log(best/f)))best=x});return best}
+function fmt(f){return f>=1e9?(f/1e9)+' GHz':f>=1e6?(f/1e6)+' MHz':(f/1e3)+' kHz'}
+function fmL(x){return x>=1000?(x/1000).toFixed(2)+' km':x>=1?x.toFixed(2)+' m':(x*100).toFixed(1)+' cm'}
+document.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{q=+b.dataset.q;document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b))});
+function draw(){BG();const f=snap(),lam=3e8/f,l=lam/q;$('fv').textContent=fmt(f);$('q').textContent='ℓ = λ / '+q;
+ $('calc').innerHTML=`λ = 3×10⁸ / ${fmt(f)} = ${fmL(lam)} ⇒ <span class="v">ℓ = ${fmL(l)}</span>`;
+ const ok=(id,c)=>{const e=$(id);if(c&&!e.classList.contains('ok')){e.classList.add('ok');e.style.color='#0f7a5c';e.style.fontWeight='800';e.innerHTML+=' ✔'}};
+ ok('t1',q===2&&f===200e6);ok('t2',q===2&&f===500e6);ok('t3',q===2&&f===100e6);
+ $('why').innerHTML=l>100?'<b>غير مناسب عملياً</b>: الهوائي طويل جداً (مثل 20kHz ⇐ 7.5km).':'<b>مناسب عملياً</b>. أكبر طاقة للإشارة لما يكون طول الهوائي نصف طول الموجة: الفولطية عظمى عند الطرفين، والتيار أعظم عند نقطة التغذية (المنتصف) فتكون الممانعة قليلة.';
+ const s=Math.cos(t*4);
+ if(q===2){const xL=200,xR=1000,ya=330,xm=600;g.fillStyle='#5b6478';g.fillRect(xL,ya-10,xm-xL-14,20);g.fillRect(xm+14,ya-10,xR-xm-14,20);L(xm-11,ya+10,xm-11,560,'#5b6478',8);L(xm+11,ya+10,xm+11,560,'#5b6478',8);
+  g.lineWidth=6;g.strokeStyle='#2459c9';g.beginPath();for(let i=0;i<=100;i++){const x=xL+(xR-xL)*i/100;const y=ya-170*s*Math.cos(Math.PI*i/100);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  g.strokeStyle='#c8283f';g.beginPath();for(let i=0;i<=100;i++){const x=xL+(xR-xL)*i/100;const y=ya-170*Math.sin(t*4)*Math.sin(Math.PI*i/100);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  TL('V max',xL+40,90,'800 30px Alexandria','#2459c9');TL('V max',xR-40,90,'800 30px Alexandria','#2459c9');TL('I max',xm,90,'800 30px Alexandria','#c8283f');
+  T('خط التغذية',xm-40,600,'800 26px Alexandria','#16203a','right');AR(xL,640,xR,640,'#8a93a6',3);AR(xR,640,xL,640,'#8a93a6',3);TL('ℓ = λ/2 = '+fmL(l),xm,680,'800 28px Alexandria','#8a6a1e')}
+ else{const x=600,yt=110,yg=520;g.fillStyle='#9ccf6a';g.fillRect(150,yg,900,20);T('مستوى الأرض',1000,yg+60,'800 24px Alexandria','#4c7a22');
+  g.fillStyle='#5b6478';g.fillRect(x-9,yt,18,yg-yt-40);g.setLineDash([14,12]);L(x,yg+25,x,690,'#8a93a6',6);g.setLineDash([]);T('الصورة التخيلية للقطب الثاني',x+30,640,'700 22px Alexandria','#8a93a6','left');
+  C(x,yg-20,20,'#fff');g.strokeStyle='#23314f';g.lineWidth=4;g.beginPath();g.arc(x,yg-20,20,0,7);g.stroke();
+  g.lineWidth=6;g.strokeStyle='#2459c9';g.beginPath();for(let y=yt;y<=yg;y+=5){const u=(y-yt)/(yg-yt);const X=x+200*s*Math.cos(Math.PI/2*u);y==yt?g.moveTo(X,y):g.lineTo(X,y)}g.stroke();
+  g.strokeStyle='#c8283f';g.beginPath();for(let y=yt;y<=yg;y+=5){const u=(y-yt)/(yg-yt);const X=x-200*Math.sin(t*4)*Math.sin(Math.PI/2*u);y==yt?g.moveTo(X,y):g.lineTo(X,y)}g.stroke();
+  TL('V max',x+230,yt+10,'800 28px Alexandria','#2459c9','left');TL('I max',x-230,yg-30,'800 28px Alexandria','#c8283f','right');AR(260,yt,260,yg,'#8a93a6',3);AR(260,yg,260,yt,'#8a93a6',3);TL('ℓ = λ/4 = '+fmL(l),300,(yt+yg)/2,'800 26px Alexandria','#8a6a1e','left');
+  T('النهاية الطليقة: V أعظم · النهاية المؤرّضة: I أعظم',600,40,'800 24px Alexandria','#16203a')}
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

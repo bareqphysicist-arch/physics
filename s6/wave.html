@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الموجة الكهرومغناطيسية وخصائصها · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>3) الموجة الكهرومغناطيسية وخصائصها</h1><div class="sub">المجالان E و B متعامدان، ويتذبذبان بطور واحد، وعموديان على اتجاه الانتشار <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="ctl"><label>التردد f <b id="fv"></b></label><input id="f" type="range" min="50" max="300" step="5" value="100"></div>
+ <div class="btns" id="med"><button class="alt on" data-n="1">الفراغ</button><button class="alt" data-n="1.33">الماء</button><button class="alt" data-n="1.5">الزجاج</button></div>
+ <div class="btns" style="margin-top:8px"><button id="play">⏸ إيقاف</button><button class="alt on" id="tE">E</button><button class="alt on" id="tB">B</button><button class="alt" id="t3">↻ زاوية</button></div></div>
+<div class="law">الطول الموجي:<div class="eq">λ = v / f</div><div class="eq" id="calc" style="font-size:17px"></div>
+ <div style="font-size:14px;color:#c9d2e6">في الفراغ v = c = 3×10⁸ m/s · f بالهيرتز Hz · λ بالمتر m</div></div>
+<div class="note"><b>الخصائص:</b> مستعرضة · E و B متعامدان وعموديان على الانتشار وبطور واحد · تنتشر بسرعة الضوء في الفراغ و<b>تقل سرعتها في الوسط المادي</b> (جرّب الماء والزجاج) · طاقتها موزعة بالتساوي بين E و B.</div>
+<div class="task">🎯 <b>مهمة:</b> في الفراغ، اضبط التردد حتى يصير λ = <span class="ltr">1.5 m</span>.<div id="tk"></div></div>
+<div class="navx"><a class="nb" href="disp.html">→ السابقة</a><a class="nb nx" href="hertz.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+const fS=$('f');let showE=true,showB=true,tilt=0,n=1;
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ إيقاف':'▶ تشغيل'};
+$('tE').onclick=()=>{showE=!showE;$('tE').classList.toggle('on',showE)};$('tB').onclick=()=>{showB=!showB;$('tB').classList.toggle('on',showB)};$('t3').onclick=()=>{tilt=(tilt+1)%3};
+document.querySelectorAll('#med button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;document.querySelectorAll('#med button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+function upd(){const f=+fS.value;const v=3/n;const lam=v*1e8/(f*1e6);$('fv').textContent=f+' MHz';
+ $('calc').innerHTML=`v = ${v.toFixed(2)}×10⁸ m/s<br>λ = ${v.toFixed(2)}×10⁸ / ${f}×10⁶ = <span class="v">${lam.toFixed(2)} m</span>`;
+ $('tk').innerHTML=(n===1&&Math.abs(lam-1.5)<0.01)?'<span class="ok">✔ أحسنت! f = 200MHz ⇒ λ = 1.5m</span>':''}
+fS.oninput=upd;upd();
+function draw(){const f=+fS.value;const lam=3/n*1e8/(f*1e6);BG();
+ if(n>1){g.fillStyle=n<1.4?'rgba(80,150,230,.10)':'rgba(120,200,190,.13)';g.fillRect(0,0,W,H);T(n<1.4?'وسط: ماء':'وسط: زجاج',W-90,40,'800 26px Alexandria','#2459c9')}
+ const x0=90,x1=W-80,yc=H/2+10,pxm=160,k=2*Math.PI/(lam*pxm),A=170,dz=[[-0.55,0.42],[-0.75,0.15],[-0.3,0.6]][tilt],ph=t*2*Math.PI*0.6/n;
+ AR(x0-40,yc,x1+46,yc,'#16203a',4,22);T('اتجاه الانتشار',x1+40,yc+48,'700 26px Alexandria','#16203a','right');
+ for(let x=x0;x<=x1;x+=14){const v=Math.sin(k*(x-x0)-ph);if(showE)L(x,yc,x,yc-A*v,'rgba(200,40,63,.35)',3);if(showB)L(x,yc,x+A*.85*v*dz[0],yc+A*.85*v*dz[1],'rgba(36,89,201,.35)',3)}
+ if(showE){g.strokeStyle='#c8283f';g.lineWidth=6;g.beginPath();for(let x=x0;x<=x1;x+=3){const v=Math.sin(k*(x-x0)-ph);x==x0?g.moveTo(x,yc-A*v):g.lineTo(x,yc-A*v)}g.stroke();TL('E',x0,yc-A-24,'italic 800 40px serif','#c8283f')}
+ if(showB){g.strokeStyle='#2459c9';g.lineWidth=6;g.beginPath();for(let x=x0;x<=x1;x+=3){const v=Math.sin(k*(x-x0)-ph);const X=x+A*.85*v*dz[0],Y=yc+A*.85*v*dz[1];x==x0?g.moveTo(X,Y):g.lineTo(X,Y)}g.stroke();TL('B',x0-50,yc+A*.6,'italic 800 40px serif','#2459c9')}
+ const Lp=lam*pxm;if(Lp<x1-x0-20){let xs=x0+((ph/k)%Lp+Lp)%Lp;const y=H-60;L(xs,y,xs+Lp,y,'#c49a3c',4);L(xs,y-14,xs,y+14,'#c49a3c',4);L(xs+Lp,y-14,xs+Lp,y+14,'#c49a3c',4);TL('λ = '+lam.toFixed(2)+' m',xs+Lp/2,y-20,'800 28px Alexandria','#8a6a1e')}
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

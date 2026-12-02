@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التضمين · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>10) التضمين</h1><div class="sub">تحميل موجة المعلومات (المحمولة) على موجة عالية التردد (الحاملة) <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="700"></canvas></div>
+<div class="panel">
+<div class="card"><h3>نوع التضمين</h3><div class="btns" id="ty"><button class="alt on" data-k="AM">سعوي AM</button><button class="alt" data-k="FM">ترددي FM</button><button class="alt" data-k="PM">طوري PM</button></div>
+ <div class="ctl"><label>تردد موجة المعلومات (الصوت)</label><input id="fi" type="range" min="1" max="4" step="0.5" value="1"></div>
+ <div class="ctl"><label>سعة موجة المعلومات</label><input id="ai" type="range" min="0" max="1" step="0.05" value="0.6"></div>
+ <div class="ctl"><label>تردد الموجة الحاملة</label><input id="fc" type="range" min="12" max="30" step="1" value="20"></div>
+ <div class="ctl"><label>مقدار الدمج <b id="mxv"></b></label><input id="mx" type="range" min="0" max="1" step="0.01" value="1"></div>
+ <div class="btns"><button id="play">⏸ إيقاف</button><button class="alt" id="anim">▶ شوف الدمج خطوة بخطوة</button></div></div>
+<div class="note" id="tx"></div>
+<div class="law" style="font-size:15px"><b style="color:var(--gold2)">لماذا التضمين؟</b> الموجات السمعية ترددها واطئ فطاقتها واطئة وتضمحل بسرعة ولا تقطع مسافات طويلة؛ نحمّلها على موجة راديوية عالية التردد.<br><b style="color:var(--gold2)">التضمين الرقمي:</b> يقلل التأثيرات الخارجية ويمكن تشفيره، والتماثلي لا يمكن تشفيره.</div>
+<div class="navx"><a class="nb" href="detect.html">→ السابقة</a><a class="nb nx" href="prop.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+let k='AM',animT=-1;$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ إيقاف':'▶ تشغيل'};$('anim').onclick=()=>{animT=0;$('mx').value=0};const TX={AM:'<b>التضمين السعوي AM:</b> تغيير في <b>سعة</b> الموجة الحاملة كدالة خطية مع سعة الموجة المحمولة على وفق تردد الإشارة المحمولة. الناتج: سعة متغيرة وتردد ثابت.',
+FM:'<b>التضمين الترددي FM:</b> تغيير <b>تردد</b> الموجة الحاملة كدالة خطية مع تردد الموجة المحمولة على وفق سعتها. الناتج: <b>سعة ثابتة وتردد متغير</b> (وزاري).',
+PM:'<b>التضمين الطوري PM:</b> تغيير في <b>طور</b> الموجة الحاملة كدالة خطية مع سعة الموجة المحمولة على وفق تردد الإشارة المحمولة.'};
+document.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{k=b.dataset.k;document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b));$('tx').innerHTML=TX[k]});$('tx').innerHTML=TX.AM;
+function panel(y,title,col,fn){g.fillStyle='#fff';g.strokeStyle='#d9dfeb';g.lineWidth=3;g.beginPath();g.roundRect(40,y,1120,190,18);g.fill();g.stroke();T(title,1140,y+36,'800 24px Alexandria',col,'right');
+ g.strokeStyle=col;g.lineWidth=3.5;g.beginPath();for(let i=0;i<=1000;i++){const u=i/1000;const yy=y+110-70*fn(u);i?g.lineTo(60+1080*u,yy):g.moveTo(60,yy)}g.stroke();L(60,y+110,1140,y+110,'rgba(0,0,0,.08)',2)}
+function draw(dt){BG();if(animT>=0){animT+=dt*0.25;$('mx').value=Math.min(1,animT);if(animT>=1.2)animT=-1}
+ const fi=+$('fi').value,ai=+$('ai').value,fc=+$('fc').value,s=t*0.3,mx=+$('mx').value;$('mxv').textContent=Math.round(mx*100)+'%';
+ const m=u=>Math.sin(2*Math.PI*fi*(u+s));
+ panel(20,'موجة المعلومات (المحمولة) · تردد واطئ','#b5473a',u=>ai*m(u));
+ T('+',600,232,'900 30px Alexandria','#8a93a6');panel(240,'الموجة الحاملة (راديوية) · تردد عالٍ','#2c8a3e',u=>Math.sin(2*Math.PI*fc*(u+s)));
+ let fn;if(k==='AM')fn=u=>(0.5+0.5*ai*mx*m(u))*Math.sin(2*Math.PI*fc*(u+s));
+ else if(k==='FM')fn=u=>Math.sin(2*Math.PI*fc*(u+s)-mx*ai*3.2*Math.cos(2*Math.PI*fi*(u+s)));
+ else fn=u=>Math.sin(2*Math.PI*fc*(u+s)+mx*ai*2.4*m(u));
+ panel(460,'الموجة المضمَّنة ('+k+') · الدمج '+Math.round(mx*100)+'%','#2459c9',fn);
+ // overlay info wave on modulated panel
+ g.setLineDash([10,8]);g.strokeStyle='rgba(181,71,58,.85)';g.lineWidth=3;
+ if(k==='AM'){for(const sg of [1,-1]){g.beginPath();for(let i=0;i<=500;i++){const u=i/500;const yy=570-70*sg*(0.5+0.5*ai*mx*m(u));i?g.lineTo(60+1080*u,yy):g.moveTo(60,yy)}g.stroke()}}
+ else{g.beginPath();for(let i=0;i<=500;i++){const u=i/500;const yy=570-70*ai*mx*m(u);i?g.lineTo(60+1080*u,yy):g.moveTo(60,yy)}g.stroke()}
+ g.setLineDash([]);T(k==='AM'?'الخط المتقطع (الغلاف) = موجة المعلومات':k==='FM'?'الموجات تتقارب عند قمة المعلومات وتتباعد عند قعرها':'الطور يتقدم ويتأخر مع موجة المعلومات',600,655,'800 22px Alexandria','#b5473a');
+ AR(600,436,600,460,'#8a93a6',4);
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

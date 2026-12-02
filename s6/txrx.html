@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دائرتا الإرسال والتسلّم · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>8) دائرتا الإرسال والتسلّم</h1><div class="sub">الأجزاء الرئيسة وطريقة العمل <span class="wz">رسم مطلوب</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>وفّق المستقبل مع المرسل</h3>
+ <div class="ctl"><label>سعة متسعة دائرة التسلّم <b id="cv2"></b></label><input id="c" type="range" min="0" max="100" step="1" value="20"></div>
+ <div class="ctl"><label>التيار المحتث في دائرة التسلّم</label><div class="meter"><i id="m"></i></div></div>
+ <div class="btns" id="sw"><button class="alt on" data-k="0">دائرة الإرسال</button><button class="alt" data-k="1">دائرة التسلّم</button></div></div>
+<div class="note" id="tx"></div>
+<div class="law" style="font-size:15px" id="parts"></div>
+<div class="navx"><a class="nb" href="antenna.html">→ السابقة</a><a class="nb nx" href="detect.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+let k=0;const TX=['<b>عمل دائرة الإرسال:</b><br>① تُغذّى الدائرة المهتزة بالطاقة فتولّد موجات الإشارة الكهربائية، ونتحكم بترددها بتغيير سعة المتسعة (أو L).<br>② تولّد موجات الإشارة تياراً محتثاً متناوباً في ملف الهوائي بنفس التردد.<br>③ ينتج التيار في ملف الهوائي قوة دافعة كهربائية في سلك الهوائي، فتتولد الموجات الكهرومغناطيسية التي يبثها إلى الفضاء.',
+'<b>عمل دائرة التسلّم:</b><br>① يستقبل الهوائي الموجات فيتولد فيه تيار متناوب تردده يساوي تردد تلك الموجات.<br>② يولّد التيار المحتث في ملف الهوائي إشارة كهربائية بنفس التردد.<br>③ نغيّر سعة المتسعة حتى <b>حالة الرنين</b>، فيتولد في ملف الدائرة المهتزة تيار محتث تردده يساوي تردد تيار الهوائي.'];
+const PT=['<b style="color:var(--gold2)">أجزاء جهاز الإرسال:</b><br>① دائرة الاهتزاز الكهرومغناطيسي: ملف + متسعة متغيرة.<br>② هوائي: ملف مقابل ملف الدائرة المهتزة + متسعة متغيرة + سلك حر أو موصول بالأرض.','<b style="color:var(--gold2)">أجزاء جهاز التسلّم:</b><br>① دائرة مهتزة: ملف + متسعة متغيرة السعة.<br>② هوائي: سلك معدني مرتبط بملف.<br><span style="color:#c9d2e6">الدايود يعدّل الموجة، والسماعة تحوّلها صوتاً.</span>'];
+function setk(n){k=n;document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('tx').innerHTML=TX[k];$('parts').innerHTML=PT[k]}
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>setk(+b.dataset.k));setk(0);
+function coil(x,y1,y2,side,col){g.strokeStyle=col||'#c8283f';g.lineWidth=6;g.beginPath();const n=6,h=(y2-y1)/n;g.moveTo(x,y1);for(let i=0;i<n;i++)g.bezierCurveTo(x+side*34,y1+i*h,x+side*34,y1+(i+1)*h,x,y1+(i+1)*h);g.stroke()}
+function capV(x,y,v){g.fillStyle='#fbfcff';g.fillRect(x-36,y-12,72,24);L(x-30,y-9,x+30,y-9,'#23314f',7);L(x-30,y+9,x+30,y+9,'#23314f',7);if(v)AR(x-36,y+36,x+38,y-38,'#2459c9',4,14)}
+function ant(x,y){L(x,y,x,y+40,'#23314f',5);L(x-26,y-30,x,y,'#23314f',5);L(x+26,y-30,x,y,'#23314f',5)}
+function gnd(x,y){L(x,y,x,y+14);L(x-28,y+14,x+28,y+14);L(x-18,y+24,x+18,y+24);L(x-8,y+34,x+8,y+34)}
+function capH(x,y,v){g.fillStyle='#fbfcff';g.fillRect(x-12,y-34,24,68);L(x-9,y-30,x-9,y+30,'#23314f',7);L(x+9,y-30,x+9,y+30,'#23314f',7);if(v)AR(x-38,y+36,x+38,y-38,'#2459c9',4,14)}
+function draw(){BG();const cval=+$('c').value;const S=Math.exp(-Math.pow((cval-62)/6,2));$('m').style.width=(S*100)+'%';$('cv2').textContent=cval+'%';
+ // ===== transmitter (right): rect with var C (left side) + coil (right side), antenna coil + var C + ground
+ const tx1=700,tx2=900,ty1=200,ty2=460;L(tx1,ty1,tx2,ty1);L(tx1,ty2,tx2,ty2);L(tx1,ty1,tx1,ty2);L(tx2,ty1,tx2,240);L(tx2,420,tx2,ty2);
+ capV(tx1,330,true);coil(tx2,240,420,1);T('دائرة مهتزة',800,505,'800 24px Alexandria');
+ const ax=990;ant(ax,120);L(ax,160,ax,240);coil(ax,240,420,-1);L(ax,420,ax,470);capV(ax,485,true);L(ax,497,ax,530);gnd(ax,530);
+ T('الهوائي',ax+60,130,'800 22px Alexandria','#16203a');T('المرسل',820,150,'800 32px Alexandria','#c8283f');
+ // oscillating dots in transmitter
+ for(let i=0;i<10;i++){const u=(i/10+t*0.4)%1,per=2*(200+260),d=u*per;let px,py;if(d<200){px=tx1+d;py=ty1}else if(d<460){px=tx2;py=ty1+(d-200)}else if(d<660){px=tx2-(d-460);py=ty2}else{px=tx1;py=ty2-(d-660)}C(px,py,7,'#c49a3c')}
+ // waves from transmitter antenna to receiver
+ for(let i=0;i<6;i++){const r=((t*170+i*110)%660)+20;g.strokeStyle=`rgba(196,154,60,${1-r/700})`;g.lineWidth=4;g.beginPath();g.arc(ax,110,r,Math.PI*0.82,Math.PI*1.18);g.stroke()}
+ // ===== receiver (left)
+ const rx=80;ant(rx,120);L(rx,160,rx,220);coil(rx,220,420,1);L(rx,420,rx,470);gnd(rx,470);T('الهوائي',rx+50,80,'800 22px Alexandria');
+ const x1=150,x2=560,y1=200,y2=440;L(x1,y1,x2,y1);L(x1,y2,x2,y2);L(x1,y1,x1,220);L(x1,420,x1,y2);coil(x1,220,420,-1);
+ const xc=260;L(xc,y1,xc,298);L(xc,322,xc,y2);capV(xc,310,true);
+ g.fillStyle='#fbfcff';g.fillRect(335,y1-22,50,44);g.fillStyle='#23314f';g.beginPath();g.moveTo(340,y1-18);g.lineTo(340,y1+18);g.lineTo(372,y1);g.fill();L(374,y1-20,374,y1+20,'#23314f',6);
+ const xf=440;L(xf,y1,xf,298);L(xf,322,xf,y2);capV(xf,310,false);
+ g.fillStyle='#fbfcff';g.fillRect(x2-6,260,12,100);L(x2,y1,x2,260);L(x2,360,x2,y2);g.strokeStyle='#23314f';g.lineWidth=6;g.beginPath();g.arc(x2,310,50,-Math.PI/2,Math.PI/2);g.stroke();
+ const lb=[[x1-10,'ملف','#c8283f'],[xc,'متسعة متغيرة','#2459c9'],[xf,'متسعة','#2459c9'],[x2+20,'سماعة','#16203a']];lb.forEach(([x,s,c])=>T(s,x,480,'800 21px Alexandria',c));
+ T('دايود (معدل موجة)',360,170,'800 21px Alexandria');T('المستقبل',330,130,'800 32px Alexandria','#0f7a5c');
+ for(let i=0;i<12;i++){const u=(i/12+t*0.4*S)%1,per=2*(410+240),d=u*per;let px,py;if(d<410){px=x1+d;py=y1}else if(d<650){px=x2;py=y1+(d-410)}else if(d<1060){px=x2-(d-650);py=y2}else{px=x1;py=y2-(d-1060)}C(px,py,7,`rgba(15,122,92,${0.12+0.88*S})`)}
+ if(S>0.6){for(let i=0;i<3;i++){const r=60+((t*60+i*25)%70);g.strokeStyle=`rgba(15,122,92,${1-(r-60)/70})`;g.lineWidth=4;g.beginPath();g.arc(x2,310,r,-0.5,0.5);g.stroke()}}
+ g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(380,590,440,80,18);g.fill();T(S>0.8?'✔ رنين: الصوت واضح بالسماعة':'غيّر سعة متسعة المستقبل حتى الرنين',600,640,'800 24px Alexandria',S>0.8?'#7fe0b0':'#ffd28a');
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>
