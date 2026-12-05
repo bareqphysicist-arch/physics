@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جهاز هيرتز · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>4) جهاز هيرتز</h1><div class="sub">كيف تمكّن هيرتز من توليد الموجات الكهرومغناطيسية واستقبالها؟</div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="700"></canvas></div>
+<div class="panel">
+<div class="card"><h3>حرّك الحلقة المستقبلة</h3>
+ <div class="ctl"><label>زاوية فتحة الحلقة <b id="av"></b></label><input id="a" type="range" min="0" max="90" step="1" value="60"></div>
+ <div class="ctl"><label>قطر الحلقة <b id="dv"></b></label><input id="d" type="range" min="20" max="80" step="1" value="35"></div>
+ <div class="ctl"><label>قوة الشرارة في المستقبل</label><div class="meter"><i id="m"></i></div></div></div>
+<div class="note">هيرتز أحدث <b>شرارة</b> بين قطبي الملف الثانوي لملف الحث، واستقبل الموجات في فجوة بين نهايتي <b>حلقة معدنية</b> فتولدت شرارة بينهما <b>بدون أسلاك</b> بين المرسل والمستقبل.</div>
+<div class="task"><b>🎯 الشرط اللازم للشرارة في المستقبل:</b><br>① أن تكون الحلقة ذات <b>قطر محدد</b>.<br>② أن يكون الخط الفاصل بين طرفي فتحتها <b>يوازي</b> الخط الواصل بين قطبي المرسل.<div id="tk"></div></div>
+<div class="navx"><a class="nb" href="wave.html">→ السابقة</a><a class="nb nx" href="dipole.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+function draw(){BG();const a=+$('a').value,d=+$('d').value;$('av').textContent=a+'°';$('dv').textContent=d+' cm';
+ const par=Math.pow(Math.cos(a*Math.PI/180),2),res=Math.exp(-Math.pow((d-50)/7,2)),S=par*res;$('m').style.width=(S*100)+'%';
+ $('tk').innerHTML=S>0.85?'<span class="ok">✔ تحقق الشرطان! تطلع شرارة بالمستقبل.</span>':(res<0.5?'<span style="color:#c8283f">القطر غير مناسب</span>':(par<0.85?'<span style="color:#c8283f">الفتحة غير موازية للمرسل</span>':''));
+ // induction coil
+ g.fillStyle='#f3e2a6';g.strokeStyle='#c49a3c';g.lineWidth=5;g.beginPath();g.roundRect(450,60,300,120,18);g.fill();g.stroke();T('ملف الحث',600,112,'800 32px Alexandria');TL('Induction coil',600,150,'italic 600 22px serif');
+ L(350,120,450,120);L(750,120,850,120);T('الدخل',320,128,'800 26px Alexandria');
+ L(520,180,520,280);L(520,280,560,280);L(680,180,680,280);L(680,280,640,280);C(575,280,18,'#e2564f');C(625,280,18,'#3d6fd8');
+ const fl=(Math.sin(t*30)>0.2);if(fl){g.strokeStyle='#f0b400';g.lineWidth=4;g.beginPath();g.moveTo(592,272);g.lineTo(600,288);g.lineTo(606,274);g.lineTo(610,288);g.stroke()}
+ T('المرسل (شرارة)',800,290,'800 26px Alexandria','#16203a','right');
+ // waves
+ for(let i=0;i<4;i++){const r=((t*120+i*70)%280)+30;g.strokeStyle=`rgba(196,154,60,${1-r/310})`;g.lineWidth=3;g.beginPath();g.arc(600,300,r,0.3,Math.PI-0.3);g.stroke()}
+ // receiver ring
+ const cx=600,cy=530,R=d*2.6;g.save();g.translate(cx,cy);g.rotate(a*Math.PI/180);g.strokeStyle='#23314f';g.lineWidth=7;g.beginPath();g.arc(0,0,R,-Math.PI/2+0.12,3*Math.PI/2-0.12);g.stroke();
+ const gx=R*Math.sin(0.12);C(-gx-6,-R,10,'#e2564f');C(gx+6,-R,10,'#3d6fd8');
+ if(S>0.5&&Math.sin(t*30+1)>0.3){g.strokeStyle='#f0b400';g.lineWidth=4;g.beginPath();g.moveTo(-gx,-R);g.lineTo(-2,-R+8);g.lineTo(2,-R-8);g.lineTo(gx,-R);g.stroke()}
+ g.restore();T('المستقبل (حلقة معدنية)',cx,cy+R+50,'800 26px Alexandria');
+ L(cx-200,280,cx+200,280,'rgba(36,89,201,.25)',2);
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

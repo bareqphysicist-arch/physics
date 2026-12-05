@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استقطاب الضوء · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>6) استقطاب الضوء</h1><div class="sub">الحبل والشق، ثم المستقطِب والمحلِّل وشدة الضوء النافذ <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="btns" id="mb"><button class="alt on" data-k="0">🪢 الحبل والشق</button><button class="alt" data-k="1">💡 شريحتا تورمالين</button></div>
+ <div class="ctl"><label id="l1">زاوية الشق <b id="av"></b></label><input id="a" type="range" min="0" max="180" value="0"></div>
+ <div class="ctl" id="c2"><label>زاوية المحلِّل <b id="bv"></b></label><input id="b" type="range" min="0" max="180" value="30"></div>
+ <div class="btns" id="xb"><button class="alt" id="one">شريحة واحدة فقط</button><button class="alt" id="auto">🔄 دوّر المحلِّل</button><button id="pz">⏸ إيقاف</button></div></div>
+<div class="law" id="lw"></div>
+<div class="note" id="nt"></div>
+<div class="navx"><a class="nb" href="grating.html">→ السابقة</a><a class="nb nx" href="brewster.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+function WL(l){let r=0,q=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){q=(l-440)/50;b=1}else if(l<510){q=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;q=1}else if(l<645){r=1;q=-(l-645)/65}else r=1;
+ const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;return [r*f,q*f,b*f]}
+function WC(l,a){const c=WL(l);return `rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a==null?1:a})`}
+const SPEC=[];for(let l=400;l<=700;l+=10)SPEC.push(l);
+const SN=[0,0,0];SPEC.forEach(l=>{const c=WL(l);SN[0]+=c[0];SN[1]+=c[1];SN[2]+=c[2]});
+function white(fn){const o=[0,0,0];SPEC.forEach(l=>{const c=WL(l),k=fn(l);o[0]+=c[0]*k;o[1]+=c[1]*k;o[2]+=c[2]*k});return [o[0]/SN[0],o[1]/SN[1],o[2]/SN[2]]}
+function rgb(a){return `rgb(${Math.min(255,a[0]*255)|0},${Math.min(255,a[1]*255)|0},${Math.min(255,a[2]*255)|0})`}
+function PAUSE(id){$(id).onclick=()=>{run=!run;$(id).textContent=run?'⏸ إيقاف':'▶ تشغيل'}}
+function BOX(x,y,w,h){g.fillStyle='rgba(255,255,255,.93)';g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.stroke()}
+
+let mode=0,one=0,auto=0;PAUSE('pz');
+document.querySelectorAll('#mb button').forEach(b=>b.onclick=()=>{mode=+b.dataset.k;document.querySelectorAll('#mb button').forEach(x=>x.classList.toggle('on',x===b))});
+$('one').onclick=()=>{one^=1;$('one').classList.toggle('on')};$('auto').onclick=()=>{auto^=1;$('auto').classList.toggle('on')};
+function disk(x,y,ang,lab){g.save();g.translate(x,y);g.fillStyle='rgba(219,233,243,.92)';g.strokeStyle='#3d8bd9';g.lineWidth=5;g.beginPath();g.ellipse(0,0,60,150,0,0,7);g.fill();g.stroke();
+ g.rotate(-ang*Math.PI/180);for(const k of [-16,0,16])L(k*0.4,-120,k*0.4,120,'#2459c9',3);g.restore();T(lab,x,y+185,'800 22px Alexandria','#2459c9')}
+function draw(dt){BG();const a=+$('a').value;if(auto&&run){$('b').value=(+$('b').value+dt*30)%180}const b=+$('b').value;$('av').textContent=a+'°';$('bv').textContent=b+'°';
+ $('l1').firstChild.textContent=mode?'زاوية المستقطِب ':'زاوية الشق ';$('c2').style.display=mode&&!one?'':'none';$('xb').style.display=mode?'':'none';
+ if(!mode){ // rope
+  g.fillStyle='#b9a37e';g.fillRect(20,140,24,420);const yc=350,A=110,ra=a*Math.PI/180,tr=Math.cos(ra);
+  g.save();g.translate(600,yc);g.fillStyle='rgba(61,139,217,.85)';g.fillRect(-24,-200,48,400);g.rotate(-ra);g.fillStyle='#fff';g.fillRect(-7,-150,14,300);g.restore();
+  g.beginPath();g.lineWidth=7;g.strokeStyle='#c8283f';for(let x=44;x<=600;x+=4){const y=yc-A*Math.sin(2*Math.PI*(x/240)-5*t);x==44?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+  g.beginPath();for(let x=600;x<=1160;x+=4){const v=A*tr*Math.sin(2*Math.PI*(x/240)-5*t);const X=x,Y=yc-v;x==600?g.moveTo(X,Y):g.lineTo(X,Y)}g.stroke();
+  AR(90,200,90,140,'#16203a',3,12);AR(90,200,90,260,'#16203a',3,12);T('الحبل يتذبذب عمودياً',230,130,'800 20px Alexandria');
+  T(a<8||a>172?'الشق طولي: الموجة تمر ✔':Math.abs(a-90)<8?'الشق أفقي: الموجة لا تمر ✘':'يمر جزء فقط',880,110,'800 26px Alexandria',a<8||a>172?'#0f7a5c':Math.abs(a-90)<8?'#c8283f':'#8a6a1c');
+  $('lw').innerHTML='الموجة المستعرضة تمر فقط بمركبة تذبذبها الموازية للشق.<br>سعة الموجة النافذة = <span class="v ltr">A cos('+a+'°) = '+Math.abs(tr).toFixed(2)+' A</span>';
+  $('nt').innerHTML='<b>الاستنتاج:</b> نفس الشي يصير لموجات الضوء ويه شريحة <b>التورمالين</b>: تمرّر الضوء اللي مجاله الكهربائي يتذبذب باتجاه محورها، وتمتص الباقي. والموجات الطولية ما تستقطب.';return}
+ // light
+ C(60,350,28,'#ffd34d');for(let k=0;k<8;k++){const r=k*Math.PI/8+t;AR(170,350,170+55*Math.cos(r),350+55*Math.sin(r),'#e08a1e',3,10);AR(170,350,170-55*Math.cos(r),350-55*Math.sin(r),'#e08a1e',3,10)}
+ T('غير مستقطب',170,450,'700 18px Alexandria','#8a93a6');disk(340,350,a,'المستقطِب');
+ const E1=0.707,ra=a*Math.PI/180;const ex=500;
+ const osc=Math.sin(6*t);AR(ex,350,ex-90*E1*osc*Math.sin(ra),350-90*E1*osc*Math.cos(ra),'#c8283f',5,14);TL('E₀',ex+40,240,'800 22px Alexandria','#c8283f');
+ let I=0.5,Ein=E1,dth=0;
+ if(!one){disk(680,350,b,'المحلِّل');dth=(b-a)*Math.PI/180;const E2=E1*Math.cos(dth),rb=b*Math.PI/180;
+  AR(860,350,860-90*E2*osc*Math.sin(rb),350-90*E2*osc*Math.cos(rb),'#c8283f',5,14);TL('E₀cosθ',880,240,'800 22px Alexandria','#c8283f');I=0.5*Math.pow(Math.cos(dth),2);Ein=E2}
+ L(240,350,1040,350,'rgba(224,138,30,.5)',2);
+ // photocell meter
+ g.fillStyle=`rgba(255,${200+55*I},${60+190*I},${0.2+I*1.6})`;g.beginPath();g.arc(1080,350,44,0,7);g.fill();g.strokeStyle='#16203a';g.lineWidth=3;g.stroke();T('خلية ضوئية',1080,425,'800 18px Alexandria');
+ g.fillStyle='#e8edf6';g.fillRect(1040,470,80,200);g.fillStyle='#c49a3c';g.fillRect(1040,670-200*I*2,80,200*I*2);g.strokeRect(1040,470,80,200);T((I*200).toFixed(0)+'%',1080,700,'800 20px Alexandria');
+ const deg=Math.abs(((b-a)%180+180)%180);
+ $('lw').innerHTML=one?'<b style="color:var(--gold2)">شريحة واحدة:</b> دوّر المستقطِب وشوف: شدة الضوء النافذ <b>لا تتغير</b> لأن الضوء الساقط غير مستقطب أصلاً.':
+  `الزاوية بين محوري الشريحتين θ = <span class="v ltr">${Math.min(deg,180-deg).toFixed(0)}°</span><br>المجال النافذ: <span class="v ltr">E = E₀ cosθ = ${Math.abs(Math.cos(dth)).toFixed(2)} E₀</span><br>`+
+  (Math.abs(Math.cos(dth))<0.05?'<b style="color:#ff8a9a">المحوران متعامدان: المحلِّل حجب الضوء بالكامل (ظلام)</b>':Math.abs(Math.cos(dth))>0.98?'<b style="color:#7fe0b0">المحوران متوازيان: أكبر إضاءة</b>':'الشدة تقل كلما زادت الزاوية');
+ $('nt').innerHTML='الضوء النافذ من <b>المستقطِب</b> صار مستقطباً استوائياً وقلّت شدته، وعند نفوذه من <b>المحلِّل</b> قلّت أكثر، وعند وضع معين (تعامد) تختفي الشدة تماماً.'}
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

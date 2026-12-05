@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توليد الموجة بثنائي القطب · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>5) توليد الموجة بثنائي القطب</h1><div class="sub">وضّح كيفية توليد الموجات الكهرومغناطيسية <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="760"></canvas></div>
+<div class="panel"><style>.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.steps button{font-size:14px;padding:8px}
+#stxt{min-height:150px}</style><div class="card"><h3>المراحل</h3>
+  <div class="steps"><button class="alt" data-p="0.12">1 ازدياد الفولطية</button><button class="alt" data-p="0.25">2 الفولطية عظمى</button><button class="alt" data-p="0.40">3 تناقص الفولطية</button><button class="alt" data-p="0.62">4 انقلاب القطبية</button></div>
+  <div class="ctl"><label>السرعة <b id="sv"></b></label><input id="sp" type="range" min="0.05" max="0.6" step="0.05" value="0.2"></div>
+  <div class="btns"><button id="play">⏸ إيقاف</button><button class="alt" id="rst">↺ من البداية</button></div>
+ </div>
+ <div class="note" id="stxt"></div>
+ <div class="law" style="font-size:15px">رموز المجال المغناطيسي:<br><b style="color:var(--gold2)">⊗</b> نحو الداخل (داخل الورقة) · <b style="color:var(--gold2)">⊙</b> نحو الخارج (خارج الورقة)<br>خطوط المجال الكهربائي تتجه من <span style="color:#ff8a8a">+</span> إلى <span style="color:#8ab4ff">−</span></div>
+<div class="navx"><a class="nb" href="hertz.html">→ السابقة</a><a class="nb nx" href="lc.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+
+
+const TXT=[
+'<b>ازدياد الفولطية:</b> نربط ساقين معدنيين متقاربين (ثنائي قطب كهربائي) إلى مصدر فولطية متناوبة (مذبذب كهربائي)، فتتحرك الشحنات الموجبة في الساق العلوي نحو الأعلى والسالبة في السفلي نحو الأسفل. خطوط المجال الكهربائي من الموجب إلى السالب، وخطوط المجال المغناطيسي دوائر عمودية عليها (نحو الداخل ⊗).',
+'<b>الفولطية عظمى:</b> عندما تبلغ القوة الدافعة الكهربائية (emf) مقدارها الأعظم تصل الشحنات إلى طرفي الساقين البعيدين، وتصبح سرعتها صفراً.',
+'<b>تناقص الفولطية:</b> عندما تبدأ (emf) بالتناقص ينعكس اتجاه حركة الشحنات فتتقارب، وتتقارب نهايتا خطوط المجالين لتكوّن حلقة مغلقة تنتشر في الفضاء مبتعدة.',
+'<b>انقلاب القطبية:</b> عندما تتنامى (emf) من جديد بالاتجاه المعاكس تصبح السالبة في القضيب العلوي والموجبة في السفلي، فينعكس المجالان الكهربائي والمغناطيسي (نحو الخارج ⊙).'];
+let ph=0,loops=[],lastPh=0;
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ إيقاف':'▶ تشغيل'};
+$('rst').onclick=()=>{ph=0;loops=[];lastPh=0};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ph=+b.dataset.p;run=false;$('play').textContent='▶ تشغيل';lastPh=ph;
+ if(ph>0.5&&!loops.length)loops.push({x:0,age:0.25,sign:1});});
+$('sp').oninput=()=>$('sv').textContent=(+$('sp').value).toFixed(2)+'×';$('sp').oninput();
+const X=330,Y=360,ROD=210,GAP=18;
+function stage(p){p=p%1;if(p<0.2)return 0;if(p<0.3)return 1;if(p<0.5)return 2;return 3}
+function sym(x,y,into,col){g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();
+ if(into){g.beginPath();g.moveTo(x-7,y-7);g.lineTo(x+7,y+7);g.moveTo(x-7,y+7);g.lineTo(x+7,y-7);g.stroke()}else{g.fillStyle=col;g.beginPath();g.arc(x,y,4.5,0,7);g.fill()}}
+function draw(dt){dt=dt||0;if(run){const sp=+$('sp').value;const np=ph+dt*sp;if(Math.floor(np*2)>Math.floor(ph*2)){const sign=(Math.floor(ph*2)%2===0)?1:-1;loops.push({age:0,sign});}loops.forEach(o=>o.age+=dt*sp*1.6);loops=loops.filter(o=>o.age<2);ph=np;}
+ g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H);
+ const p=ph%1,e=Math.sin(2*Math.PI*p),st=stage(p),top=e>=0?1:-1;
+ // oscillator
+ g.fillStyle='#8fc46a';g.beginPath();g.roundRect(60,Y-60,150,120,18);g.fill();g.fillStyle='#fff';g.font='800 30px Alexandria';g.textAlign='center';g.fillText('مذبذب',135,Y+10);
+ g.strokeStyle='#23314f';g.lineWidth=6;g.beginPath();g.moveTo(210,Y-25);g.lineTo(X,Y-25);g.lineTo(X,Y-GAP);g.moveTo(210,Y+25);g.lineTo(X,Y+25);g.lineTo(X,Y+GAP);g.stroke();
+ // rods
+ g.fillStyle='#c5cad6';g.fillRect(X-9,Y-GAP-ROD,18,ROD);g.fillRect(X-9,Y+GAP,18,ROD);
+ const L=ROD*Math.abs(e);const cu=top>0?'#c8283f':'#2459c9',cd=top>0?'#2459c9':'#c8283f';
+ g.fillStyle=cu;g.fillRect(X-9,Y-GAP-L,18,L);g.fillStyle=cd;g.fillRect(X-9,Y+GAP,18,L);
+ g.font='900 40px Alexandria';g.fillStyle=cu;g.fillText(top>0?'+':'−',X-42,Y-GAP-Math.max(L,40)+20);g.fillStyle=cd;g.fillText(top>0?'−':'+',X-42,Y+GAP+Math.max(L,40));
+ // attached E lines (semicircles) scaled by |e|
+ const into=top>0;
+ if(Math.abs(e)>0.03){g.strokeStyle='#16203a';g.lineWidth=3;
+  for(let i=1;i<=3;i++){const r=(i/3)*Math.max(L,20)+GAP;g.beginPath();g.ellipse(X,Y,r*(st===2?0.8:1.05),r,0,-Math.PI/2,Math.PI/2);g.stroke();
+   // arrow direction + to -
+   const ay=Y,ax=X+r*(st===2?0.8:1.05);g.fillStyle='#16203a';g.beginPath();const d=top>0?1:-1;g.moveTo(ax-8,ay-8*d);g.lineTo(ax+8,ay-8*d);g.lineTo(ax,ay+8*d);g.fill();}
+  // B symbols near attached field
+  const rr=Math.max(L,20)*0.7+GAP;[[X+rr*0.5,Y-rr*0.85],[X+rr*0.5,Y+rr*0.85],[X+rr*1.05,Y]].forEach(([a,b])=>sym(a,b,into,'#2459c9'));}
+ // detached loops
+ loops.forEach(o=>{const cx=X+60+o.age*560,rx=40+o.age*60,ry=ROD*0.9;if(cx-rx>W)return;
+  g.strokeStyle='#16203a';g.lineWidth=3;g.beginPath();g.ellipse(cx,Y,rx,ry,0,0,7);g.stroke();
+  sym(cx,Y-ry*0.55,o.sign>0,'#2459c9');sym(cx,Y+ry*0.55,o.sign>0,'#2459c9');
+  g.fillStyle='#0f7a5c';g.beginPath();g.arc(cx-rx,Y,8,0,7);g.fill();g.beginPath();g.arc(cx+rx,Y,8,0,7);g.fill();});
+ // stage label
+ g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(W-470,24,440,64,18);g.fill();g.fillStyle='#e6c878';g.font='800 30px Alexandria';g.textAlign='center';
+ g.fillText(['(1) ازدياد الفولطية','(2) الفولطية عظمى','(3) تناقص الفولطية','(4) انقلاب القطبية'][st],W-250,66);
+ // emf graph
+ const gx=60,gy=H-90,gw=W-120,gh=60;g.strokeStyle='#c5cad6';g.lineWidth=2;g.beginPath();g.moveTo(gx,gy);g.lineTo(gx+gw,gy);g.stroke();
+ g.strokeStyle='#c49a3c';g.lineWidth=4;g.beginPath();for(let i=0;i<=200;i++){const q=i/200;const yy=gy-gh*Math.sin(2*Math.PI*q);i?g.lineTo(gx+gw*q,yy):g.moveTo(gx,yy)}g.stroke();
+ g.fillStyle='#c8283f';g.beginPath();g.arc(gx+gw*p,gy-gh*e,11,0,7);g.fill();
+ g.fillStyle='#5a6478';g.font='700 22px Alexandria';g.textAlign='right';g.fillText('emf',gx+gw,gy-gh-8);
+ $('stxt').innerHTML=TXT[st];
+ document.querySelectorAll('[data-p]').forEach((b,i)=>b.classList.toggle('on',i===st));
+}
+
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

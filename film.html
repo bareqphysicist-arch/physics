@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التداخل في الأغشية الرقيقة · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>3) التداخل في الأغشية الرقيقة</h1><div class="sub">ألوان فقاعة الصابون: انقلاب الطور والسمك البصري nt <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="ctl"><label>سمك الغشاء t <b id="tv"></b></label><input id="t" type="range" min="0" max="900" value="113"></div>
+ <div class="ctl"><label>معامل الانكسار n <b id="nv"></b></label><input id="n" type="range" min="120" max="160" value="133"></div>
+ <div class="ctl"><label>الطول الموجي λ <b id="lv"></b></label><input id="lam" type="range" min="400" max="700" value="600"></div>
+ <div class="btns" id="mb"><button class="alt on" data-k="0">ضوء أحادي</button><button class="alt" data-k="1">🌈 ضوء أبيض</button></div>
+ <div class="btns" style="margin-top:8px"><button class="alt" id="q1">nt = ¼λ</button><button class="alt" id="q2">nt = 2/4 λ</button><button class="alt" id="q3">nt = ¾λ</button></div></div>
+<div class="law"><div class="eq">Δℓ = 2nt + ½λ</div><div id="calc"></div></div>
+<div class="note">الموجة 1 تنعكس عن <b>السطح الأمامي</b> فتنقلب بالطور π، والموجة 2 تنعكس عن <b>الخلفي</b> بلا انقلاب لكنها تقطع مساراً إضافياً 2nt.</div>
+<div class="navx"><a class="nb" href="young.html">→ السابقة</a><a class="nb nx" href="slit.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+function WL(l){let r=0,q=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){q=(l-440)/50;b=1}else if(l<510){q=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;q=1}else if(l<645){r=1;q=-(l-645)/65}else r=1;
+ const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;return [r*f,q*f,b*f]}
+function WC(l,a){const c=WL(l);return `rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a==null?1:a})`}
+const SPEC=[];for(let l=400;l<=700;l+=10)SPEC.push(l);
+const SN=[0,0,0];SPEC.forEach(l=>{const c=WL(l);SN[0]+=c[0];SN[1]+=c[1];SN[2]+=c[2]});
+function white(fn){const o=[0,0,0];SPEC.forEach(l=>{const c=WL(l),k=fn(l);o[0]+=c[0]*k;o[1]+=c[1]*k;o[2]+=c[2]*k});return [o[0]/SN[0],o[1]/SN[1],o[2]/SN[2]]}
+function rgb(a){return `rgb(${Math.min(255,a[0]*255)|0},${Math.min(255,a[1]*255)|0},${Math.min(255,a[2]*255)|0})`}
+function PAUSE(id){$(id).onclick=()=>{run=!run;$(id).textContent=run?'⏸ إيقاف':'▶ تشغيل'}}
+function BOX(x,y,w,h){g.fillStyle='rgba(255,255,255,.93)';g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.stroke()}
+
+let mode=0;document.querySelectorAll('#mb button').forEach(b=>b.onclick=()=>{mode=+b.dataset.k;document.querySelectorAll('#mb button').forEach(x=>x.classList.toggle('on',x===b))});
+[['q1',.25],['q2',.5],['q3',.75]].forEach(([id,q])=>$(id).onclick=()=>{const n=$('n').value/100,l=+$('lam').value;$('t').value=Math.round(q*l/n)});
+const R=(t,n,l)=>Math.pow(Math.sin(2*Math.PI*n*t/l),2);
+function draw(){const t0=+$('t').value,n=$('n').value/100,lam=+$('lam').value;$('tv').textContent=t0+' nm';$('nv').textContent=n.toFixed(2);$('lv').textContent=lam+' nm';BG();
+ // bubble wedge
+ const X=50,Y=40,BW=300,BH=620;
+ for(let y=0;y<BH;y+=2){const tt=y/BH*900;const c=mode?white(l=>R(tt,n,l)):(()=>{const I=R(tt,n,lam),cc=WL(lam);return [cc[0]*I,cc[1]*I,cc[2]*I]})();g.fillStyle=rgb(c);g.fillRect(X,Y+y,BW,2.5)}
+ g.strokeStyle='#16203a';g.lineWidth=3;g.strokeRect(X,Y,BW,BH);const my=Y+t0/900*BH;AR(X+BW+46,my,X+BW+6,my,'#c8283f',4,14);
+ T('غشاء يزداد سمكه للأسفل',X+BW/2,Y-12,'800 18px Alexandria');TL('t = 0',X+BW+30,Y+14,'700 16px Alexandria','#4a5466');TL('900 nm',X+BW+40,Y+BH,'700 16px Alexandria','#4a5466');
+ // ray diagram
+ const fx=470,fy=300,fh=40+t0/900*140;g.fillStyle='rgba(214,170,230,.5)';g.fillRect(fx,fy,680,fh);g.strokeStyle='#6a3fb5';g.lineWidth=3;g.strokeRect(fx,fy,680,fh);
+ T('غشاء (n = '+n.toFixed(2)+')',fx+600,fy+fh/2+8,'800 18px Alexandria','#6a3fb5');T('هواء',fx+620,fy-20,'700 18px Alexandria','#8a93a6');
+ const A=[fx+170,fy],B=[fx+250,fy+fh],Cc=[fx+330,fy],cl=mode?'#d9a400':WC(lam);
+ AR(fx+20,fy-200,A[0],A[1],cl,5,16);L(A[0],A[1],B[0],B[1],cl,4);L(B[0],B[1],Cc[0],Cc[1],cl,4);AR(A[0],A[1],A[0]+150,fy-200,'#c8283f',5,16);AR(Cc[0],Cc[1],Cc[0]+150,fy-200,'#0f7a5c',5,16);
+ T('1',A[0]+165,fy-210,'800 24px Alexandria','#c8283f');T('2',Cc[0]+165,fy-210,'800 24px Alexandria','#0f7a5c');
+ BOX(A[0]-150,fy-70,130,36);T('انقلاب π',A[0]-85,fy-45,'800 18px Alexandria','#c8283f');
+ BOX(B[0]-60,fy+fh+12,200,36);T('بلا انقلاب + 2nt',B[0]+40,fy+fh+37,'800 18px Alexandria','#0f7a5c');
+ // waves 1 & 2 and sum
+ BOX(470,560,680,150);const Dl=2*n*t0+lam/2,ph=2*Math.PI*Dl/lam;
+ for(let s=0;s<3;s++){g.beginPath();g.lineWidth=s==2?4:3;g.strokeStyle=s==0?'#c8283f':s==1?'#0f7a5c':'#16203a';
+  for(let x=0;x<=600;x+=4){const a=2*Math.PI*x/200-3*t;const v=s==0?Math.sin(a):s==1?Math.sin(a-ph):Math.sin(a)+Math.sin(a-ph);const y=(s==2?675:s==0?590:628)-v*(s==2?20:12);x?g.lineTo(510+x,y):g.moveTo(510+x,y)}g.stroke()}
+ T('1',490,596,'800 18px Alexandria','#c8283f');T('2',490,634,'800 18px Alexandria','#0f7a5c');T('Σ',490,681,'800 20px Alexandria','#16203a');
+ const q=n*t0/(lam/4),r=Dl/lam,fr=r%1,kind=(fr<0.08||fr>0.92)?'b':(Math.abs(fr-.5)<0.08?'d':'p');
+ $('calc').innerHTML=`nt = <span class="v ltr">${(n*t0).toFixed(0)} nm = ${q.toFixed(2)} × (λ/4)</span><br>Δℓ = <span class="v ltr">${Dl.toFixed(0)} nm = ${r.toFixed(2)} λ</span><br>`+
+  (mode?'<span style="font-size:14px">بالضوء الأبيض كل لون يحتاج سمكاً مختلفاً، فتظهر ألوان زاهية</span>':
+  `<b style="color:${kind=='b'?'#7fe0b0':kind=='d'?'#ff8a9a':'#e6c878'}">${kind=='b'?'تداخل بناء: nt أعداد فردية من ربع λ ⇒ الغشاء مضاء':kind=='d'?'تداخل إتلاف: nt أعداد زوجية من ربع λ ⇒ الغشاء مظلم':'إضاءة جزئية'}</b>`)}
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

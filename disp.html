@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تيار الإزاحة · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>2) تيار الإزاحة</h1><div class="sub">متسعة مربوطة بمصدر فولطية متناوبة <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="700"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3><div class="ctl"><label>تردد المصدر <b id="fv"></b></label><input id="f" type="range" min="0.2" max="1.5" step="0.05" value="0.5"></div>
+<div class="btns"><button id="play">⏸ إيقاف</button></div></div>
+<div class="note">المجال الكهربائي <b>E</b> المتغير مع الزمن بين صفيحتي المتسعة يولّد تياراً يسمى <b>تيار الإزاحة I<sub>d</sub></b>، والذي بدوره يولّد مجالاً مغناطيسياً <b>B</b> متغيراً مع الزمن وعمودياً عليه.</div>
+<div class="law">I<sub>d</sub> يتناسب طردياً مع المعدل الزمني لتغير المجال الكهربائي:<div class="eq">I<sub>d</sub> ∝ ΔE / Δt</div><div style="font-size:14px;color:#c9d2e6">الفرق: تيار الإزاحة يرافق الموجة المنتشرة في الفضاء، وتيار التوصيل ينتقل خلال الموصل فقط.</div></div>
+<div class="navx"><a class="nb" href="maxwell.html">→ السابقة</a><a class="nb nx" href="wave.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ إيقاف':'▶ تشغيل'};$('f').oninput=()=>$('fv').textContent=$('f').value+' Hz (تمثيلي)';$('f').oninput();
+let ph=0;function draw(dt){if(run)ph+=dt*2*Math.PI*(+$('f').value);BG();const q=Math.sin(ph),dq=Math.cos(ph);const x1=430,x2=770,yt=150,yb=470;
+ g.fillStyle='#e9c26b';g.strokeStyle='#c49a3c';g.lineWidth=4;g.beginPath();g.roundRect(x1-26,yt,26,yb-yt,10);g.fill();g.stroke();g.beginPath();g.roundRect(x2,yt,26,yb-yt,10);g.fill();g.stroke();
+ const n=Math.round(Math.abs(q)*5);for(let i=0;i<5;i++){const y=yt+30+i*(yb-yt-60)/4;if(i<n){T(q>0?'+':'−',x1-13,y+10,'900 30px Alexandria',q>0?'#c8283f':'#2459c9');T(q>0?'−':'+',x2+13,y+10,'900 30px Alexandria',q>0?'#2459c9':'#c8283f')}
+  if(Math.abs(q)>0.08){const L0=(x2-x1-40)*Math.abs(q);const xs=(x1+x2)/2-L0/2;q>0?AR(xs,y,xs+L0,y,'#c8283f',4,16):AR(xs+L0,y,xs,y,'#c8283f',4,16)}}
+ const a=Math.abs(dq);g.globalAlpha=0.1+0.9*a;for(const [rx,ry] of [[90,190],[140,240],[190,290]]){g.strokeStyle='#2459c9';g.lineWidth=5;g.beginPath();g.ellipse(600,310,rx*.55,ry,0,0,7);g.stroke();
+  const d=dq>0?1:-1;AR(600+rx*.55,310+d*14,600+rx*.55,310-d*14,'#2459c9',5,18)}g.globalAlpha=1;
+ TL('E',600,135,'italic 800 40px serif','#c8283f');TL('B',600+190*.55+40,120,'italic 800 40px serif','#2459c9');
+ L(x1-13,yb,x1-13,600);L(x2+13,yb,x2+13,600);L(x1-13,600,560,600);L(x2+13,600,640,600);C(600,600,42,'#fff');g.strokeStyle='#23314f';g.lineWidth=5;g.beginPath();g.arc(600,600,42,0,7);g.stroke();
+ g.beginPath();g.moveTo(575,600);g.quadraticCurveTo(587,578,600,600);g.quadraticCurveTo(612,622,625,600);g.stroke();T('مصدر فولطية متناوبة',600,675,'800 26px Alexandria');
+ // graphs
+ const gx=880,gy=200,gw=280;g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(860,60,320,420,20);g.fill();
+ const plot=(yc,col,fn,lab)=>{L(gx,yc,gx+gw,yc,'#4a5a7a',2);g.strokeStyle=col;g.lineWidth=4;g.beginPath();for(let i=0;i<=100;i++){const u=i/100;const y=yc-50*fn(ph-2*Math.PI*(1-u));i?g.lineTo(gx+gw*u,y):g.moveTo(gx,y)}g.stroke();C(gx+gw,yc-50*fn(ph),8,col);T(lab,gx+gw/2,yc-62,'800 22px Alexandria','#e6c878')};
+ plot(170,'#ff7d8e',Math.sin,'المجال الكهربائي E');plot(370,'#8ab4ff',Math.cos,'تيار الإزاحة I_d و B');
+ T(a<0.15?'E عند قمته (لا يتغير) ⇐ I_d ≈ 0':'E يتغير بسرعة ⇐ I_d كبير',600,40,'800 26px Alexandria','#0d1a3a');
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

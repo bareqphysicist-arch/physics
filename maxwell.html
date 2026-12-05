@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حقائق ماكسويل · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>1) حقائق ماكسويل</h1><div class="sub">الحقائق التي ربط بها ماكسويل المجالين الكهربائي والمغناطيسي <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="700"></canvas></div>
+<div class="panel">
+<div class="card"><h3>اختر الحقيقة</h3><div class="btns" id="tabs">
+<button class="alt on" data-k="0">1 الشحنة الساكنة</button><button class="alt" data-k="1">2 لا قطب منفرد</button>
+<button class="alt" data-k="2">3 E متغير ← B</button><button class="alt" data-k="3">4 B متغير ← E</button></div>
+<div class="btns" style="margin-top:10px"><button id="act" class="alt">± اقلب الشحنة</button></div></div>
+<div class="note" id="tx"></div>
+<div class="law" style="font-size:15px">استنتاج ماكسويل: المجالان الكهربائي والمغناطيسي <b style="color:var(--gold2)">المتغيران مع الزمن والمتلازمان</b> ينتشران بشكل موجة في الفضاء تسمى <b style="color:var(--gold2)">الموجة الكهرومغناطيسية</b>.</div>
+<div class="navx"><a class="nb nx" href="disp.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+let k=0,sg=1,cut=false;
+const TX=['<b>الحقيقة 1:</b> الشحنة الكهربائية النقطية الساكنة في الفضاء تولّد حولها مجالاً كهربائياً تنبع خطوطه من أو إلى موقع تلك الشحنة. <br>جرّب زر «اقلب الشحنة»: للموجبة تطلع الخطوط، وللسالبة تدخل.',
+'<b>الحقيقة 2:</b> لا يتوافر قطب مغناطيسي منفرد؛ لذا فإن خطوط المجال المغناطيسي تكون <b>مغلقة</b>. <br>جرّب زر «اقطع المغناطيس»: كل قطعة تصير مغناطيس كامل بقطبين.',
+'<b>الحقيقة 3:</b> المجال الكهربائي المتغير مع الزمن يولّد حوله مجالاً مغناطيسياً متغيراً مع الزمن، وعمودياً عليه، ومتفقاً معه في الطور. <br>لاحظ: لما E يثبت لحظياً عند قمته يختفي B.',
+'<b>الحقيقة 4:</b> المجال المغناطيسي المتغير مع الزمن يولّد حوله مجالاً كهربائياً متغيراً مع الزمن، وعمودياً عليه، ومتفقاً معه في الطور.'];
+const ACT=['± اقلب الشحنة','✂ اقطع المغناطيس','',''];
+function setk(n){k=n;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('tx').innerHTML=TX[k];$('act').style.display=ACT[k]?'':'none';$('act').textContent=ACT[k]}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setk(+b.dataset.k));
+$('act').onclick=()=>{if(k===0)sg=-sg;if(k===1)cut=!cut};setk(0);
+function magnet(x,y,w){g.fillStyle='#d64545';g.fillRect(x-w,y-30,w,60);g.fillStyle='#3d6fd8';g.fillRect(x,y-30,w,60);T('N',x-w/2,y+12,'900 34px Alexandria','#fff');T('S',x+w/2,y+12,'900 34px Alexandria','#fff')}
+function loops(x,y,w,n){// field lines: leave N (left end), loop outside, enter S (right end), continue inside S->N
+ for(let i=1;i<=n;i++){const h=40+i*70,ext=i*40;for(const sg of [-1,1]){g.strokeStyle='#2459c9';g.lineWidth=3.5;g.beginPath();g.moveTo(x-w,y+sg*12);
+   g.bezierCurveTo(x-w-ext-60,y+sg*(h*1.1),x+w+ext+60,y+sg*(h*1.1),x+w,y+sg*12);g.stroke();
+   // moving arrow along curve
+   const u=((t*0.25)+i*0.13)%1;const P=(u)=>{const a=[x-w,y+sg*12],b=[x-w-ext-60,y+sg*h*1.1],c=[x+w+ext+60,y+sg*h*1.1],d=[x+w,y+sg*12];const m=1-u;return[m*m*m*a[0]+3*m*m*u*b[0]+3*m*u*u*c[0]+u*u*u*d[0],m*m*m*a[1]+3*m*m*u*b[1]+3*m*u*u*c[1]+u*u*u*d[1]]};
+   const [p1x,p1y]=P(u),[p2x,p2y]=P(Math.min(1,u+0.02));AR(p1x,p1y,p2x+(p2x-p1x)*3,p2y+(p2y-p1y)*3,'#2459c9',3,16);
+   const [q1x,q1y]=P(0.5),[q2x,q2y]=P(0.52);AR(q1x,q1y,q2x,q2y,'#2459c9',3,16)}}
+ // inside the magnet: S -> N
+ g.setLineDash([10,8]);L(x+w-10,y,x-w+10,y,'#ffffff',3);g.setLineDash([]);}
+function magnet(x,y,w){g.fillStyle='#d64545';g.fillRect(x-w,y-30,w,60);g.fillStyle='#3d6fd8';g.fillRect(x,y-30,w,60);T('N',x-w/2,y+12,'900 34px Alexandria','#fff');T('S',x+w/2,y+12,'900 34px Alexandria','#fff');
+ g.setLineDash([10,8]);g.strokeStyle='#ffd34d';g.lineWidth=3;g.beginPath();g.moveTo(x+w-12,y+22);g.lineTo(x-w+24,y+22);g.stroke();g.setLineDash([]);g.fillStyle='#ffd34d';g.beginPath();g.moveTo(x-w+12,y+22);g.lineTo(x-w+26,y+14);g.lineTo(x-w+26,y+30);g.fill()}
+function draw(){BG();const cx=600,cy=H/2;
+ if(k===0){for(let i=0;i<16;i++){const a=i*Math.PI/8;const r0=50,r1=300;const ph=(t*90)%60;
+   for(let s=r0+ph;s<r1;s+=60){const x1=cx+s*Math.cos(a),y1=cy+s*Math.sin(a);const d=sg>0?1:-1;AR(x1-d*14*Math.cos(a),y1-d*14*Math.sin(a),x1+d*14*Math.cos(a),y1+d*14*Math.sin(a),'#c8283f',3,14)}
+   L(cx+r0*Math.cos(a),cy+r0*Math.sin(a),cx+r1*Math.cos(a),cy+r1*Math.sin(a),'rgba(200,40,63,.3)',2)}
+  C(cx,cy,40,sg>0?'#e2564f':'#3d6fd8');T(sg>0?'+':'−',cx,cy+16,'900 50px Alexandria','#fff');TL('E',cx+300,cy-240,'italic 800 44px serif','#c8283f');
+  T(sg>0?'شحنة موجبة: الخطوط تنبع منها':'شحنة سالبة: الخطوط تتجه إليها',cx,H-30,'800 28px Alexandria','#c8283f')}
+ if(k===1){if(!cut){loops(cx,cy,110,3);magnet(cx,cy,110)}else{loops(cx-260,cy,70,2);loops(cx+260,cy,70,2);magnet(cx-260,cy,70);magnet(cx+260,cy,70);T('كل قطعة صارت مغناطيساً كاملاً بقطبين N و S',cx,H-30,'800 28px Alexandria','#2459c9')}
+  if(!cut)T('خطوط مغلقة: خارج المغناطيس من N إلى S، وداخله من S إلى N (الخط الأصفر) فتكمل الدورة',cx,H-30,'800 26px Alexandria','#2459c9')}
+ if(k>=2){const s=Math.sin(t*1.6),c=Math.cos(t*1.6);const inC=k===2?'#c8283f':'#2459c9',ouC=k===2?'#2459c9':'#c8283f';const inN=k===2?'E':'B',ouN=k===2?'B':'E';
+  const len=220*s;for(const dx of [-70,0,70]){if(Math.abs(len)>8)AR(cx+dx,cy+len/2,cx+dx,cy-len/2,inC,7,22)}
+  TL(inN,cx+130,cy-200,'italic 800 48px serif',inC);
+  const amp=Math.abs(c);g.globalAlpha=0.15+0.85*amp;g.strokeStyle=ouC;g.lineWidth=8;g.beginPath();g.ellipse(cx,cy,260,90,0,0,7);g.stroke();
+  const d=c>0?1:-1;AR(cx-d*20,cy+90,cx+d*20,cy+90,ouC,8,26);AR(cx+d*20,cy-90,cx-d*20,cy-90,ouC,8,26);g.globalAlpha=1;TL(ouN,cx-320,cy-20,'italic 800 48px serif',ouC);
+  // bar meters
+  g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(40,40,300,130,18);g.fill();
+  T(inN+' (المتغيّر)',190,76,'800 24px Alexandria','#e6c878');g.fillStyle=inC;g.fillRect(190,88,120*s,12);
+  L(190,100,190,165,'#4a5a7a',2);T(ouN+' (المتولد)',190,150,'800 24px Alexandria','#e6c878');g.fillStyle=ouC;g.fillRect(190,155,120*c,0);g.fillRect(190,158,120*c,10);
+  g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(860,40,300,90,18);g.fill();T(Math.abs(c)<0.15?inN+' ثابت لحظياً ⇐ '+ouN+' ≈ صفر':(c*s>0?inN+' يتزايد':inN+' يتناقص')+' ⇐ يتولد '+ouN,1010,95,'800 22px Alexandria','#fff');}
+}
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

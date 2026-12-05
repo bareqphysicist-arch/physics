@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدائرة المهتزة: لقّط المحطة 📻 · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>6) الدائرة المهتزة: لقّط المحطة 📻</h1><div class="sub">ملف L + متسعة متغيرة C ← تردد رنيني f<sub>r</sub> <span class="wz">رسم مطلوب</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="760"></canvas></div>
+<div class="panel"><style>.tk{margin:4px 0}.tk.ok{color:var(--green);font-weight:800}</style><div class="card"><h3>دوّر المؤشرات</h3>
+  <div class="ctl"><label>معامل الحث الذاتي L <b id="Lv"></b></label><input id="L" type="range" min="0.01" max="0.10" step="0.001" value="0.04"></div>
+  <div class="ctl"><label>سعة المتسعة C <b id="Cv"></b></label><input id="C" type="range" min="0.2" max="6" step="0.01" value="1.5"></div>
+  <div class="ctl"><label>قوة الإشارة</label><div class="meter"><i id="m"></i></div></div>
+  <div class="btns"><button id="snd">🔊 شغّل الصوت</button></div>
+ </div>
+ <div class="card"><h3>محطات الراديو 📻</h3><div id="stl"></div><div style="font-size:13px;color:#5a6478;margin-top:6px;line-height:1.7">المحطات بيها أصوات جاهزة. وتكدر تبدّل صوت أي محطة من جهازك بزر 🎵 صوت.</div></div>
+ <div class="law">التردد الرنيني:<div class="eq">f<sub>r</sub> = 1 / 2π√(LC)</div><div class="eq" id="calc" style="font-size:16px"></div>
+  <div style="font-size:14px;color:#c9d2e6">L بالهنري H · C بالفاراد F · f بالهيرتز Hz<br>mH = 10⁻³ H · nF = 10⁻⁹ F · kHz = 10³ Hz</div></div>
+ <div class="task"><b>🎯 مهام من الملزمة:</b>
+  <div class="tk" id="t1">① مثال 4: الملف <span class="ltr">0.04 mH</span>، لقّط محطة <span class="ltr">500 kHz</span>. كم تطلع C؟</div>
+  <div class="tk" id="t2">② مسألة م1: نفس الملف، لقّط محطة <span class="ltr">840 kHz</span>.</div>
+  <div class="tk" id="t3">③ لاحظ: زيادة C أو L تقلّل التردد.</div></div>
+<div class="navx"><a class="nb" href="dipole.html">→ السابقة</a><a class="nb nx" href="antenna.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+
+
+const ST=[{f:500,n:'🎶 الأغاني القديمة',k:'song'},{f:700,n:'📰 الأخبار',k:'news'},{f:840,n:'📖 القرآن الكريم',k:'quran'},{f:1100,n:'⚽ الرياضة',k:'sport'},{f:1400,n:'🧸 الأطفال',k:'kids'}];
+const FMIN=400,FMAX=1600;let done1=false,done2=false,t2=0;
+function fr(){const L=+$('L').value*1e-3,C=+$('C').value*1e-9;return 1/(2*Math.PI*Math.sqrt(L*C))/1e3}
+function sig(f){let best=0,bi=-1;ST.forEach((s,i)=>{const v=1/(1+Math.pow((f-s.f)/6,2));if(v>best){best=v;bi=i}});return[best,bi]}
+function upd(){const f=fr();$('Lv').textContent=(+$('L').value).toFixed(3)+' mH';$('Cv').textContent=(+$('C').value).toFixed(2)+' nF';
+ $('calc').innerHTML=`f = 1 / 2π√(${(+$('L').value).toFixed(3)}×10⁻³ × ${(+$('C').value).toFixed(2)}×10⁻⁹) = <span class="v">${f.toFixed(0)} kHz</span>`;
+ const [s,i]=sig(f);$('m').style.width=(s*100)+'%';
+ const Lok=Math.abs(+$('L').value-0.04)<0.0005;
+ if(Lok&&Math.abs(f-500)<3&&!done1){done1=true;$('t1').classList.add('ok');$('t1').innerHTML+=' <br>✔ أحسنت! C ≈ 2.53 nF مثل جواب الملزمة.'}
+ if(Lok&&Math.abs(f-840)<3&&!done2){done2=true;$('t2').classList.add('ok');$('t2').innerHTML+=' <br>✔ أحسنت! C ≈ 0.90 nF.'}
+ audioUpd(s,i);}
+['L','C'].forEach(k=>$(k).oninput=upd);
+// ===== audio: stations
+let ac=null,ng,mg,osc,on=false,cur=-1,cs=0;const EL={},SRC={};
+function initAC(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const src=ac.createBufferSource();src.buffer=b;src.loop=true;ng=ac.createGain();ng.gain.value=0;src.connect(ng).connect(ac.destination);src.start();
+ mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);osc=ac.createOscillator();osc.type='triangle';const og=ac.createGain();og.gain.value=0.5;osc.connect(og).connect(mg);osc.start();osc._g=og;
+ Object.keys(EL).forEach(hook)}
+function hook(i){if(!ac||SRC[i])return;try{SRC[i]=ac.createMediaElementSource(EL[i]);const gg=ac.createGain();gg.gain.value=0;SRC[i].connect(gg).connect(ac.destination);SRC[i]._g=gg}catch(e){}}
+$('snd').onclick=()=>{initAC();on=!on;$('snd').textContent=on?'🔇 أوقف الصوت':'🔊 شغّل الصوت';if(ac.state==='suspended')ac.resume();if(!on){speechSynthesis&&speechSynthesis.cancel();Object.values(EL).forEach(a=>a.pause())}upd();};
+// file loading + persistence
+let db=null;try{const rq=indexedDB.open('s6radio',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('f');rq.onsuccess=()=>{db=rq.result;ST.forEach((s,i)=>{const tx=db.transaction('f').objectStore('f').get(i);tx.onsuccess=()=>{if(tx.result)setFile(i,tx.result,false)}})}}catch(e){}
+function setFile(i,blob,save){const a=EL[i]||new Audio();a.loop=true;a.src=URL.createObjectURL(blob);EL[i]=a;hook(i);const el=document.getElementById('fl'+i);if(el)el.textContent='✔ '+(blob.name||'صوت محفوظ');
+ if(save&&db){try{db.transaction('f','readwrite').objectStore('f').put(blob,i)}catch(e){}}}
+document.getElementById('stl').innerHTML=ST.map((s,i)=>`<div style="display:flex;align-items:center;gap:6px;margin:4px 0;font-size:14px"><b style="flex:1">${s.n} <span class="ltr" style="color:#8a93a6">${s.f} kHz</span></b><label class="alt" style="cursor:pointer;background:var(--gold3);border:2px solid var(--gold2);border-radius:10px;padding:3px 8px;font-weight:800">🎵 صوت<input type="file" accept="audio/*" data-i="${i}" style="display:none"></label></div><div id="fl${i}" style="font-size:12px;color:#0f7a5c"></div>`).join('');
+document.querySelectorAll('#stl input').forEach(inp=>inp.onchange=()=>{if(inp.files[0])setFile(+inp.dataset.i,inp.files[0],true)});
+const DEF={0:'song',1:'news',2:'quran',3:'sport'};
+Object.entries(DEF).forEach(([i,n])=>{const src=(window.L6AUDIO&&L6AUDIO[n])||(n==='song'?null:'radio/'+n+'.mp3');if(!src||EL[i])return;const a=new Audio();a.loop=true;a.preload='auto';a.src=src;EL[i]=a;hook(+i);const el=document.getElementById('fl'+i);if(el&&!el.textContent)el.textContent='✔ صوت المختبر'});
+const MEL={song:[[294,311,370,392,440,392,370,311],400],kids:[[523,523,784,784,880,880,784,0],300],sport:[[0],500]};
+const NEWS='هنا إذاعة الفيزياء. أيها الطلاب الأعزاء، إليكم نشرة الأخبار. الموجات الكهرومغناطيسية تنتشر في الفراغ بسرعة الضوء. والدائرة المهتزة تلتقط المحطة عند الرنين. انتهت النشرة.';
+function audioUpd(s,i){if(!ac)return;cs=s;cur=i;ng.gain.value=on?0.08*(1-s):0;
+ Object.keys(EL).forEach(j=>{const a=EL[j];const live=on&&+j===i&&s>0.05;if(SRC[j])SRC[j]._g.gain.value=live?s:0;else a.volume=live?s:0;if(live&&a.paused)a.play().catch(()=>{});if(!live&&!a.paused)a.pause()});
+ const st=ST[i],hasF=!!EL[i];mg.gain.value=(on&&!hasF&&st&&MEL[st.k])?0.15*s:0;
+ if(st&&st.k==='news'&&!hasF&&on&&s>0.6){if(!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(NEWS);u.lang='ar';speechSynthesis.speak(u)}}else if(window.speechSynthesis&&speechSynthesis.speaking&&(s<0.4||!on||!st||st.k!=='news'))speechSynthesis.cancel();}
+setInterval(()=>{if(!ac||!on||cur<0)return;const st=ST[cur];const m=MEL[st.k];if(!m)return;const n=m[0][Math.floor(Date.now()/m[1])%m[0].length];
+ if(st.k==='sport'){osc.type='square';osc.frequency.value=(Math.floor(Date.now()/700)%4===0)?2800:0.01}else{osc.type='triangle';osc.frequency.value=n||0.01}},50);
+function draw(){const f=fr();const [s,i]=sig(f);
+ g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H);
+ // radio body
+ g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(60,50,W-120,250,30);g.fill();
+ g.fillStyle='#f7ecd0';g.beginPath();g.roundRect(100,90,W-200,170,18);g.fill();
+ const fx=v=>100+40+(W-280)*(v-FMIN)/(FMAX-FMIN);
+ g.strokeStyle='#8a6a1e';g.lineWidth=2;g.fillStyle='#5a4a20';g.font='700 20px Alexandria';g.textAlign='center';
+ for(let v=400;v<=1600;v+=100){g.beginPath();g.moveTo(fx(v),210);g.lineTo(fx(v),v%200?225:235);g.stroke();if(v%200===0)g.fillText(v,fx(v),252)}
+ g.fillText('kHz',fx(1600)+0,120);
+ ST.forEach((st,j)=>{g.fillStyle=j===i&&s>0.5?'#0f7a5c':'#c8283f';g.beginPath();g.arc(fx(st.f),140,9,0,7);g.fill();g.font='700 18px Alexandria';g.fillText(st.n,fx(st.f),j%2?200:172)});
+ const nx=fx(Math.max(FMIN,Math.min(FMAX,f)));g.strokeStyle='#c8283f';g.lineWidth=6;g.beginPath();g.moveTo(nx,95);g.lineTo(nx,255);g.stroke();
+ // LC circuit
+ const cx=320,cy=520;g.strokeStyle='#23314f';g.lineWidth=7;g.beginPath();g.rect(cx-130,cy-130,320,260);g.stroke();
+ // coil
+ g.fillStyle='#fbfcff';g.fillRect(cx-150,cy-80,40,160);g.strokeStyle='#c8283f';g.lineWidth=7;g.beginPath();for(let k=0;k<6;k++){g.moveTo(cx-130,cy-80+k*27);g.bezierCurveTo(cx-95,cy-80+k*27,cx-95,cy-80+(k+1)*27,cx-130,cy-80+(k+1)*27)}g.stroke();
+ g.fillStyle='#c8283f';g.font='800 34px Alexandria';g.textAlign='center';g.fillText('L',cx-190,cy+10);
+ // capacitor
+ g.fillStyle='#fbfcff';g.fillRect(cx+170,cy-20,40,40);g.strokeStyle='#23314f';g.lineWidth=8;g.beginPath();g.moveTo(cx+150,cy-12);g.lineTo(cx+230,cy-12);g.moveTo(cx+150,cy+12);g.lineTo(cx+230,cy+12);g.stroke();
+ g.strokeStyle='#2459c9';g.lineWidth=5;g.beginPath();g.moveTo(cx+150,cy+50);g.lineTo(cx+232,cy-48);g.stroke();
+ g.fillStyle='#2459c9';g.fillText('C',cx+260,cy+12);
+ // oscillating current dots, amplitude ~ s
+ const n=14,amp=0.3+0.7*s;t2+=0.016*(0.6+f/700);for(let k=0;k<n;k++){const u=(k/n+Math.sin(t2*3)*0.04*amp)%1;let px,py;const per=2*(320+260),d=u*per;
+  if(d<320){px=cx-130+d;py=cy-130}else if(d<580){px=cx+190;py=cy-130+(d-320)}else if(d<900){px=cx+190-(d-580);py=cy+130}else{px=cx-130;py=cy+130-(d-900)}
+  g.fillStyle=`rgba(196,154,60,${0.3+0.7*s})`;g.beginPath();g.arc(px,py,7,0,7);g.fill();}
+ // readout
+ g.fillStyle='#0d1a3a';g.beginPath();g.roundRect(660,400,460,240,24);g.fill();
+ g.fillStyle='#e6c878';g.font='800 30px Alexandria';g.textAlign='center';g.fillText('التردد الرنيني',890,450);
+ g.fillStyle='#fff';g.font='900 64px Alexandria';g.direction='ltr';g.fillText(f.toFixed(0)+' kHz',890,530);g.direction='rtl';
+ g.fillStyle=s>0.5?'#7fe0b0':'#ffb3b3';g.font='800 28px Alexandria';g.fillText(s>0.5?('✔ رنين! '+ST[i].n):'وشوشة… كمّل التوليف',890,595);if(s>0.5&&ST[i].k==='quran'&&!EL[i]){g.fillStyle='#e6c878';g.font='700 18px Alexandria';g.fillText('حمّل تلاوة من جهازك بزر 🎵 صوت',890,625)}
+}
+upd();
+
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>
