@@ -2,14 +2,15 @@
 <title>استطارة الضوء: لماذا السماء زرقاء؟ · مختبر السادس</title>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lab6.css"></head><body>
-<header><div><h1>8) استطارة الضوء: لماذا السماء زرقاء؟</h1><div class="sub">شدة الاستطارة ∝ 1/λ⁴: السماء الزرقاء والغروب الأحمر وسماء القمر السوداء <span class="wz">تكرر 7 مرات</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<header><div><h1>8) استطارة الضوء: لماذا السماء زرقاء؟</h1><div class="sub">شدة الاستطارة ∝ 1/λ⁴: السماء الزرقاء، الغروب الأحمر، وسماء القمر السوداء <span class="wz">تكرر 7 مرات</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
 <main>
 <div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
 <div class="panel">
 <div class="card"><h3>التحكم</h3>
- <div class="ctl"><label>ارتفاع الشمس <b id="sv"></b></label><input id="s" type="range" min="0" max="90" value="60"></div>
+ <div class="ctl"><label>ارتفاع الشمس عن الأفق <b id="sv"></b></label><input id="s" type="range" min="-8" max="90" step="0.5" value="55"></div>
  <div class="btns" id="pb"><button class="alt on" data-k="0">🌍 على الأرض</button><button class="alt" data-k="1">🌕 على القمر</button></div>
- <div class="btns" style="margin-top:8px"><button class="alt" id="sun">🌅 غروب تلقائي</button></div></div>
+ <div class="btns" style="margin-top:8px"><button class="alt" id="day">🌅 يوم كامل تلقائي</button><button class="alt" id="noon">☀ الظهر</button><button class="alt" id="set">🌇 الغروب</button></div>
+ <div class="btns" style="margin-top:8px"><button id="pz">⏸ إيقاف</button></div></div>
 <div class="law"><div class="eq">I ∝ 1 / λ⁴</div><div id="calc" style="font-size:15px"></div></div>
 <div class="note" id="nt"></div>
 <div class="navx"><a class="nb" href="brewster.html">→ السابقة</a><a class="nb nx" href="index.html">القائمة</a></div>
@@ -35,32 +36,82 @@ function rgb(a){return `rgb(${Math.min(255,a[0]*255)|0},${Math.min(255,a[1]*255)
 function PAUSE(id){$(id).onclick=()=>{run=!run;$(id).textContent=run?'⏸ إيقاف':'▶ تشغيل'}}
 function BOX(x,y,w,h){g.fillStyle='rgba(255,255,255,.93)';g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.stroke()}
 
-let moon=0,auto=0;document.querySelectorAll('#pb button').forEach(b=>b.onclick=()=>{moon=+b.dataset.k;document.querySelectorAll('#pb button').forEach(x=>x.classList.toggle('on',x===b))});
-$('sun').onclick=()=>{auto^=1;$('sun').classList.toggle('on')};
-const BARS=[[400,'بنفسجي'],[450,'أزرق'],[530,'أخضر'],[580,'أصفر'],[700,'أحمر']];
-function draw(dt){if(auto&&run){let v=+$('s').value-dt*8;if(v<0)v=90;$('s').value=v}const alt=+$('s').value;$('sv').textContent=alt.toFixed(0)+'°';
- const am=Math.min(30,1/Math.max(Math.sin(alt*Math.PI/180),0.034));const tau=l=>0.11*Math.pow(550/l,4);
- const sunC=white(l=>Math.exp(-tau(l)*am)),skyC=white(l=>tau(l)*Math.exp(-tau(l)*am*0.5)*2.4);
- if(moon){g.fillStyle='#04060d';g.fillRect(0,0,W,H);for(let k=0;k<120;k++)C((k*977)%W,(k*613)%520,1.6+(k%3)*0.6,'#fff')}
- else{const nm=a=>{const mx=Math.max(...a);return a.map(v=>v/mx)};const br=0.3+0.7*Math.min(1,alt/25);const top=nm(skyC).map(v=>v*0.92*br);
- const sn=nm(sunC);const low=alt<20?sn.map((v,i)=>(v*0.9*(1-alt/20)+top[i]/br*(alt/20))*Math.max(br,0.6)):nm(skyC).map(v=>Math.min(1,v*0.9+0.12));
- const gr=g.createLinearGradient(0,0,0,560);gr.addColorStop(0,rgb(top));gr.addColorStop(1,rgb(low));g.fillStyle=gr;g.fillRect(0,0,W,H)}
- const sx=150+(90-alt)/90*0+600-Math.cos(alt*Math.PI/180)*480,sy=560-Math.sin(alt*Math.PI/180)*470;
- const sc=moon?[1,1,1]:sunC.map(v=>v/Math.max(...sunC));g.fillStyle=rgb(sc);g.beginPath();g.arc(sx,sy,44,0,7);g.fill();
- if(!moon){g.globalAlpha=.25;g.beginPath();g.arc(sx,sy,80,0,7);g.fill();g.globalAlpha=1}
- g.fillStyle=moon?'#9a9a9a':'#5f8f3a';g.fillRect(0,560,W,160);
+let moon=0,day=0;PAUSE('pz');
+document.querySelectorAll('#pb button').forEach(b=>b.onclick=()=>{moon=+b.dataset.k;document.querySelectorAll('#pb button').forEach(x=>x.classList.toggle('on',x===b))});
+$('day').onclick=()=>{day^=1;$('day').classList.toggle('on')};$('noon').onclick=()=>{day=0;$('day').classList.remove('on');$('s').value=70};$('set').onclick=()=>{day=0;$('day').classList.remove('on');$('s').value=3};
+const HZ=560,tau=l=>0.1*Math.pow(550/l,4);
+function airmass(h){h=Math.max(h,-1);return 1/(Math.sin(h*Math.PI/180)+0.50572*Math.pow(h+6.07995,-1.6364))}
+const nm=a=>{const m=Math.max(...a,1e-6);return a.map(v=>v/m)};const mix=(a,b,k)=>a.map((v,i)=>v*(1-k)+b[i]*k);
+const STARS=[];for(let k=0;k<160;k++)STARS.push([(k*977+31)%1200,(k*613+17)%540,0.6+(k%4)*0.45,(k*0.37)%6.28]);
+const SIL=(()=>{const p=[];for(let x=0;x<=1200;x+=20)p.push([x,HZ+18-14*Math.sin(x/170)-8*Math.sin(x/53)]);return p})();
+let PH=[];const PC=[400,440,470,520,570,610,660,700];
+function photons(dt,bx,by,bw,bh,on){const cx=bx+bw*0.55,cy=by+bh*0.55;
+ if(run&&Math.random()<dt*14)PH.push({x:bx+10,y:by+40+Math.random()*20,vx:1,vy:0.55,l:PC[Math.random()*PC.length|0],s:0});
+ PH.forEach(p=>{if(!run)return;const sp=160*dt;p.x+=p.vx*sp;p.y+=p.vy*sp;
+  if(!p.s&&on&&Math.hypot(p.x-cx,p.y-cy)<18){const pr=Math.min(1,Math.pow(430/p.l,4));p.s=1;if(Math.random()<pr){const a=Math.random()*6.28;p.vx=Math.cos(a);p.vy=Math.sin(a);p.sc=1}}});
+ PH=PH.filter(p=>p.x>bx&&p.x<bx+bw&&p.y>by&&p.y<by+bh);
+ g.save();g.beginPath();g.roundRect(bx,by,bw,bh,16);g.clip();g.fillStyle=moon?'rgba(8,10,18,.92)':'rgba(10,22,52,.9)';g.fillRect(bx,by,bw,bh);
+ if(on){const gr=g.createRadialGradient(cx,cy,2,cx,cy,22);gr.addColorStop(0,'#e8eefc');gr.addColorStop(1,'#6c86c9');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,16,0,7);g.fill();
+  T('جزيء هواء',cx,cy+40,'700 15px Alexandria','#cfe0ff')}else T('لا يوجد هواء',cx,cy+6,'800 18px Alexandria','#8a93a6');
+ PH.forEach(p=>{g.fillStyle=WC(p.l);g.shadowColor=WC(p.l);g.shadowBlur=8;g.beginPath();g.arc(p.x,p.y,p.sc?4.5:3.5,0,7);g.fill();g.shadowBlur=0});
+ g.restore();g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(bx,by,bw,bh,16);g.stroke();
+ T('🔬 تكبير: ضوء الشمس يصطدم بجزيئات الهواء',bx+bw/2,by+22,'800 15px Alexandria','#e6c878')}
+function draw(dt){
+ if(day&&run){let v=+$('s').value-dt*6;if(v<-8)v=90;$('s').value=v}const h=+$('s').value;$('sv').textContent=h.toFixed(0)+'°';
+ const am=airmass(h),light=moon?1:Math.max(0,Math.min(1,(h+6)/14));
+ const sunT=white(l=>Math.exp(-tau(l)*am)),sunC=nm(sunT);
+ // ----- sky
+ if(moon){g.fillStyle='#03050b';g.fillRect(0,0,W,H)}
+ else{const ref=white(l=>(1-Math.exp(-tau(l)*1.2)));const R0=Math.max(...ref);
+  for(let y=0;y<HZ+60;y+=4){const e=Math.max(0.5,(HZ-y)/HZ*90);const amv=Math.min(9,airmass(e));
+   let c=white(l=>(1-Math.exp(-tau(l)*amv))*Math.exp(-tau(l)*am*0.55));c=c.map(v=>v/R0*0.82*light);
+   if(h<12){const k=Math.max(0,1-(HZ-y)/260)*(1-Math.max(0,h)/12)*light;c=mix(c,sunC.map(v=>v*0.95),k*0.8)}
+   g.fillStyle=rgb(c);g.fillRect(0,y,W,4.5)}}
+ const sa=h*Math.PI/180,sx=600-Math.cos(sa)*490,sy=HZ-Math.sin(sa)*470;
+ const night=moon?1:Math.max(0,Math.min(1,(-h+1)/7));
+ if(night>0)STARS.forEach(([x,y,r,p])=>{g.globalAlpha=night*(0.55+0.45*Math.sin(t*2+p));C(x,y,r,'#fff')});g.globalAlpha=1;
+ if(moon){g.fillStyle='#2b6fd6';g.beginPath();g.arc(700,130,34,0,7);g.fill();g.fillStyle='#3fa34d';g.beginPath();g.ellipse(690,122,14,9,0.4,0,7);g.fill();T('الأرض',700,190,'700 16px Alexandria','#9fb7e8')}
+ // ----- sun + glow
+ if(sy<HZ+40){const sc=moon?[1,1,1]:sunC;const GR=moon?60:(h>25?140:210);const gr=g.createRadialGradient(sx,sy,10,sx,sy,GR);gr.addColorStop(0,rgb(sc.map(v=>v*1.0)).replace('rgb','rgba').replace(')',',.85)'));gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.save();g.globalCompositeOperation='lighter';g.fillStyle=gr;g.beginPath();g.arc(sx,sy,GR,0,7);g.fill();g.restore();
+  g.fillStyle=rgb(sc.map(v=>Math.min(1,v*0.2+0.85*v+0.05)));g.beginPath();g.arc(sx,sy,30,0,7);g.fill()}
+ // light path to observer
+ if(!moon&&h>0){g.setLineDash([8,8]);L(sx,sy,600,HZ-14,'rgba(255,245,200,.55)',2);g.setLineDash([])}
+ // ----- ground silhouette
+ const gc=moon?[0.42,0.42,0.44]:mix([0.06,0.1,0.07],[0.32,0.42,0.22],light);
+ g.fillStyle=rgb(gc);g.beginPath();g.moveTo(0,H);SIL.forEach(([x,y])=>g.lineTo(x,y));g.lineTo(W,H);g.fill();
+ if(!moon){g.fillStyle=rgb(gc.map(v=>v*0.55));
+  [[150,1],[215,0.8],[1040,1.1]].forEach(([x,k])=>{g.fillRect(x-4,HZ-80*k,8,95*k);for(let a=0;a<7;a++){const r=a/6*Math.PI+Math.PI;g.beginPath();g.ellipse(x+Math.cos(r)*26*k,HZ-80*k+Math.sin(r)*-2-4,30*k,7*k,r+Math.PI/2+0.3,0,7);g.fill()}});
+  g.fillRect(330,HZ-60,90,75);g.fillRect(430,HZ-40,70,55);g.fillRect(870,HZ-55,80,70);g.fillRect(905,HZ-150,16,150);g.beginPath();g.arc(913,HZ-152,13,Math.PI,0);g.fill();g.beginPath();g.moveTo(913,HZ-178);g.lineTo(906,HZ-162);g.lineTo(920,HZ-162);g.fill()}
+ else{g.fillStyle='rgba(0,0,0,.18)';[[300,640,60],[760,620,40],[1000,670,70]].forEach(([x,y,r])=>{g.beginPath();g.ellipse(x,y,r,r*0.3,0,0,7);g.fill()})}
  // observer
- C(600,548,10,'#16203a');L(600,558,600,600,'#16203a',5);T('الراصد',600,630,'800 20px Alexandria','#fff');
- if(!moon){ // scattered photons near observer
-  for(let k=0;k<14;k++){const a=k/14*6.28+t*0.6,px=600+Math.cos(a)*(120+((k*37)%60)),py=300+Math.sin(a)*90;const l=k%3?450:650;if(l==650&&k%2)continue;C(px,py,5,WC(l,.9))}
-  L(sx,sy,600,548,'rgba(255,240,180,.5)',3)}
- // bars
- BOX(820,20,360,230);T('نسبة الاستطارة (الأحمر = 1)',1000,50,'800 18px Alexandria');
- BARS.forEach(([l,nm],k)=>{const v=Math.pow(700/l,4),h=v/9.4*150;g.fillStyle=WC(l);g.fillRect(850+k*64,230-h,44,h);TL(v.toFixed(1)+'×',872+k*64,222-h,'700 15px Alexandria','#16203a');T(nm,872+k*64,246,'700 14px Alexandria','#4a5466')});
- $('calc').innerHTML='الأزرق (450nm) يُستطار أكثر من الأحمر (700nm) بنحو <span class="v ltr">(700/450)⁴ ≈ 5.9</span> مرة';
- $('nt').innerHTML=moon?'<b>على القمر:</b> ماكو غلاف جوي ولا جسيمات تسبب الاستطارة، فالسماء <b>سوداء</b> والنجوم واضحة حتى بالنهار.'
-  :alt<12?'<b>عند الشروق والغروب:</b> ضوء الشمس يقطع مساراً طويلاً بالجو فيُستطار الأزرق ويضيع، ويوصلنا <b>الأحمر</b> لأن استطارته قليلة.'
-  :'<b>نهاراً:</b> جزيئات الهواء أقطارها تقارب الطول الموجي (d ≤ λ)، فالأطوال القصيرة (الأزرق) تُستطار أكثر من الطويلة، فنشوف السماء <b>زرقاء</b> وبلا نجوم.'}
+ const oc=moon?'#e8e8e8':'#0d1a3a';C(600,HZ-36,8,oc);L(600,HZ-28,600,HZ,oc,5);L(600,HZ,592,HZ+16,oc,4);L(600,HZ,608,HZ+16,oc,4);L(600,HZ-20,612,HZ-30,oc,4);
+ // ----- inset 1: photons
+ photons(dt,830,20,350,240,!moon);
+ // ----- inset 2: path through atmosphere
+ const bx=20,by=572,bw=300,bh=138;BOX(bx,by,bw,bh);g.save();g.beginPath();g.roundRect(bx,by,bw,bh,14);g.clip();
+ const ex=bx+150,ey=by+360,er=280;g.fillStyle='rgba(61,139,217,.25)';g.beginPath();g.arc(ex,ey,er+40,0,7);g.fill();g.fillStyle='#7aa55a';g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
+ const ox=ex,oy=ey-er;C(ox,oy,5,'#0d1a3a');
+ if(!moon&&h>-1){const hh=Math.max(h,0.5)*Math.PI/180;const len=Math.min(260,40*Math.min(am,38)/1.0);const dx=-Math.cos(hh),dy=-Math.sin(hh);
+  // find exit from atmosphere: solve |o + s d - c| = er+40
+  const fx=ox-ex,fy=oy-ey,b2=fx*dx+fy*dy,c2=fx*fx+fy*fy-(er+40)*(er+40),s=-b2+Math.sqrt(b2*b2-c2);
+  L(ox,oy,ox+dx*s,oy+dy*s,rgb(sunC),6);L(ox+dx*s,oy+dy*s,ox+dx*(s+60),oy+dy*(s+60),'#ffd34d',3)}
+ g.restore();T('طول مسار الضوء داخل الجو',bx+bw/2,by+22,'800 15px Alexandria','#16203a');
+ T(moon?'—':'المسار ≈ '+Math.min(am,38).toFixed(1)+' مرة مسار الظهر',bx+bw/2,by+bh-12,'800 16px Alexandria',moon?'#8a93a6':'#c8283f');
+ // ----- inset 3: spectra
+ const qx=860,qy=572,qw=320,qh=138;BOX(qx,qy,qw,qh);const X0=qx+20,X1=qx+qw-16,Y1=qy+qh-26;
+ for(let x=X0;x<X1;x++){g.fillStyle=WC(400+(x-X0)/(X1-X0)*300);g.fillRect(x,Y1+4,1.5,8)}
+ const curve=(f,col)=>{g.beginPath();g.lineWidth=3;g.strokeStyle=col;let mx=0;for(let l=400;l<=700;l+=5)mx=Math.max(mx,f(l));for(let l=400;l<=700;l+=5){const x=X0+(l-400)/300*(X1-X0),y=Y1-f(l)/mx*(qh-60);l==400?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()};
+ if(!moon){curve(l=>tau(l)*Math.exp(-tau(l)*am*0.55),'#2459c9');curve(l=>Math.exp(-tau(l)*am),'#e08a1e')}else curve(l=>1,'#8a93a6');
+ T('الطيف',qx+qw/2,qy+20,'800 15px Alexandria','#16203a');T('ضوء السماء',qx+70,qy+42,'800 13px Alexandria','#2459c9');T('الشمس الواصلة',qx+qw-70,qy+42,'800 13px Alexandria','#e08a1e');
+ TL('400',X0,Y1+26,'700 12px Alexandria','#4a5466');TL('700 nm',X1-14,Y1+26,'700 12px Alexandria','#4a5466');
+ // ----- texts
+ const rb=Math.pow(700/450,4);
+ $('calc').innerHTML=`نسبة استطارة الأزرق (450nm) إلى الأحمر (700nm):<br><span class="v ltr">(700/450)⁴ ≈ ${rb.toFixed(1)}</span> مرة<br>`+(moon?'على القمر: <span class="v">لا استطارة</span>':h<0?'الشمس تحت الأفق':`مسار الضوء بالجو ≈ <span class="v ltr">${Math.min(am,38).toFixed(1)}×</span> مسار الظهر`);
+ $('nt').innerHTML=moon?'<b>على القمر:</b> لا يوجد غلاف جوي ولا جسيمات تسبب استطارة ضوء الشمس، فيرى رائد الفضاء السماء <b>سوداء</b> والنجوم واضحة حتى نهاراً.'
+  :h<-1?'<b>بعد الغروب:</b> ما يوصل ضوء مباشر، والسماء تظلم تدريجياً وتبين النجوم.'
+  :h<10?'<b>الشروق والغروب:</b> ضوء الشمس يقطع مساراً طويلاً جداً بالجو، فيُستطار الأزرق ويضيع بالطريق، ويوصل <b>الأحمر</b> لأن استطارته قليلة (I ∝ 1/λ⁴)، فيظهر قرص الشمس أحمر.'
+  :'<b>نهاراً:</b> جزيئات الهواء أقطارها تقارب الطول الموجي، فتستطير الأطوال القصيرة (<b>الأزرق</b>) أكثر بكثير من الطويلة، فيجينا الأزرق من كل اتجاهات السماء فنشوفها زرقاء وبلا نجوم.'}
 
 let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
 </script></body></html>
