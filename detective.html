@@ -72,10 +72,26 @@ input.nm{font-family:A;font-size:19px;font-weight:800;padding:12px;border-radius
 .nb li{margin-bottom:8px}
 .big{font-size:60px;color:#f2d27a;text-align:center;letter-spacing:4px}
 .dots{display:flex;gap:6px;justify-content:center;margin:2px 0 8px}.dots i{width:12px;height:12px;border-radius:50%;background:#d9c9a0}.dots i.on{background:#2a2416}.dots i.ok{background:#169a5e}
+#xp{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;background:linear-gradient(#0b0f18e6,#0b0f18f7);border-top:2px solid #f2d27a;padding:10px 14px 14px;max-height:48vh;overflow:auto;touch-action:pan-y}
+#xp .xh{display:flex;align-items:center;gap:10px;margin-bottom:6px}#xp .xh b{flex:1;color:#f2d27a;font-size:clamp(16px,4vw,21px)}
+#xp .xh button{background:#2b2f3d;color:#f3ead7;border-radius:12px;padding:7px 12px;font-weight:800}
+#xp .xi{font-size:clamp(13px,3.3vw,16px);line-height:1.8;color:#e8e1cf}
+#xp .xn{margin:6px 0;background:#ffffff12;border-radius:12px;padding:8px 12px;font-size:clamp(13px,3.3vw,16px);line-height:1.8;color:#fff;min-height:20px}
+#xp .xc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#xp .xc span{background:#ffffff14;border-radius:10px;padding:4px 10px;font-size:13px;color:#cbbf9f}#xp .xc span.ok{background:#169a5e;color:#fff}
+#xp .xr{font-size:13px;color:#9fd8ff;margin:4px 0;direction:rtl}
+#xp .xb{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+#xp .xb button{background:#f2d27a;color:#2a1d05;border-radius:14px;padding:11px 8px;font-weight:900;font-size:clamp(13px,3.4vw,16px);box-shadow:0 4px 0 #0008}
+#xp .xb button.on{background:#36d08a;color:#fff}#xp .xb button:disabled{background:#444;color:#888;box-shadow:none}
+#xp .win{background:#169a5e;color:#fff;border-radius:14px;padding:10px 12px;margin-top:8px;font-weight:800;line-height:1.8}
+#wchk{position:fixed;top:62px;right:10px;z-index:3;display:none;background:#000b;border:1px solid #f2d27a66;border-radius:14px;padding:8px 12px;max-width:min(330px,60vw);font-size:clamp(12px,2.9vw,14px);line-height:1.7;pointer-events:none}
+#wchk b{color:#f2d27a;display:block;font-size:clamp(13px,3.2vw,15px)}#wchk div{color:#cbbf9f}#wchk div.ok{color:#6dffb0}#wchk .mt{color:#9fd8ff;margin-top:4px}
+#wdrop{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:3;display:none;background:#2b2f3d;color:#f3ead7;border-radius:14px;padding:9px 16px;font-weight:800;font-size:15px;border:1px solid #f2d27a66}
+#cross.on{width:16px;height:16px;margin:-8px;background:transparent;border:3px solid #6dffb0;box-shadow:0 0 10px #6dffb0}
 </style></head><body>
 <canvas id="gl"></canvas><div id="cross"></div><div id="toast"></div>
 <div id="hud"><button class="p" onclick="openBook()">📒 <span id="nclues">0</span></button><div class="p" id="goal"></div><div class="p" id="mist">❌ 0</div><button class="p" onclick="pauseMenu()">☰</button></div>
 <button id="prompt" onclick="interact()"></button>
+<script>(function(){const b=document.getElementById('prompt');b.addEventListener('pointerdown',e=>{if(window.WING){e.preventDefault();wPress()}});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>{if(window.WING)wRelease()}))})()</script>
 <div id="joy"><div id="knob"></div></div><div id="lookhint">👆 اسحب هنا للنظر</div>
 <div id="help">🖱️ اضغط على الشاشة للتحكم بالماوس · ⌨️ W A S D للمشي · Shift للركض · E للفحص · Esc للماوس</div>
 
@@ -90,6 +106,7 @@ input.nm{font-family:A;font-size:19px;font-weight:800;padding:12px;border-radius
  <button class="b dark" onclick="location.href='index.html'">🧪 رجوع للمختبر الافتراضي</button>
  <div class="st" style="font-size:13px;margin-top:10px">إعداد الأستاذ بارق عبد السادة · ✈ @physbareq</div>
 </div>
+<div id="xp"></div><div id="wchk"></div><button id="wdrop" onclick="drop()">↩️ رجّع اللي بإيدك</button>
 <div class="ov" id="modal"><div class="card" id="mc"></div></div>
 
 <script>/**
@@ -398,6 +415,526 @@ const CH=[
   culName:'الجبل الحاجب ⛰️'}}
 ];
 </script>
+<script>// ===== تجارب الغرف (غرفة تجربة واحدة بكل بناية) =====
+function scr3(w,h,x,y,z,ry=0){const c=document.createElement('canvas');c.width=Math.round(w*400);c.height=Math.round(h*400);const t=new THREE.CanvasTexture(c);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);m.rotation.y=ry;scene.add(m);
+ return{m,set(lines,col='#39ff9a',bg='#0b0f14'){const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.strokeStyle='#555';g.lineWidth=8;g.strokeRect(4,4,c.width-8,c.height-8);
+  g.fillStyle=col;g.textAlign='center';g.direction='ltr';const n=lines.length,fs=Math.min(c.height/(n+.6)*.72,c.width/9);g.font=`900 ${fs}px A`;lines.forEach((l,i)=>g.fillText(l,c.width/2,c.height*(i+1)/(n+1)+fs*.35));t.needsUpdate=true}}}
+const lerp=(a,b,k)=>a+(b-a)*k;
+function grp(x,y,z){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);return g}
+function mesh(geo,mat,parent,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);(parent||scene).add(m);return m}
+const EXP=[
+/* 1: شحن الكشاف بالتماس */
+{room:2,title:'شحن الكشاف بالتماس',
+ intro:'اشحن الكشاف الكهربائي <b>بالتماس</b>: ادلك الساق، المس بيها القرص، وبعدين أبعدها وشوف شنو يصير بالورقتين.',
+ build(zc){desk(zc);const s={charged:false,pos:'rest',scope:false,rubT:0,seen:{}};
+  cyl(.32,.32,.6,.6,1.25,zc,M(0xcfe8ff,{transparent:true,opacity:.25,roughness:.05}));cyl(.33,.33,.06,.6,.93,zc,M(0x5a3b22));cyl(.02,.02,.75,.6,1.45,zc,M(0xd4af37,{metalness:.8,roughness:.3}));
+  cyl(.14,.14,.03,.6,1.83,zc,M(0xd4af37,{metalness:.8,roughness:.3}));
+  const lm=M(0xf2d27a,{metalness:.7,emissive:0x221100});const L1=box(.05,.28,.005,.6,1.0,zc,lm,false),L2=box(.05,.28,.005,.6,1.0,zc,lm,false);
+  box(.45,.05,.32,-.75,.94,zc+.3,M(0xd9cbb0,{roughness:1}),false);plane(.4,.14,-.75,.97,zc+.48,0,tex(['صوف'],200,80,'#efe6d8','#4a3a20',40,null)).rotation.x=-Math.PI/2.4;
+  const rod=grp(-.75,.99,zc+.25);mesh(new THREE.CylinderGeometry(.035,.035,.8,16),M(0x1d1d24,{roughness:.3}),rod).rotation.z=Math.PI/2;
+  const minus=[];for(let k=0;k<4;k++){const p=plane(.07,.07,0,0,0,0,tex(['−'],64,64,'#c2283a','#fff',60,null),.6);scene.remove(p);p.position.set(-.3+k*.2,.06,0);rod.add(p);p.visible=false;minus.push(p)}
+  let ang=0;s.rest=[-.75,.99,zc+.25];
+  ANIM.push(t=>{const dt=Math.min(.1,t-(s._t||t));s._t=t;const tg={rest:s.rest,near:[.22,2.02,zc],touch:[.22,1.88,zc]}[s.pos];const rub=s.rubT>0?Math.sin(t*30)*.12:0;if(s.rubT>0)s.rubT-=dt;
+   rod.position.x=lerp(rod.position.x,tg[0]+rub,.12);rod.position.y=lerp(rod.position.y,tg[1],.12);rod.position.z=lerp(rod.position.z,tg[2],.12);minus.forEach(p=>p.visible=s.charged);
+   const ta=s.scope?.6:(s.charged&&s.pos!=='rest'?.42:0);ang=lerp(ang,ta,.08);[[L1,1],[L2,-1]].forEach(([l,k])=>{l.rotation.z=k*ang;l.position.set(.6+k*Math.sin(ang)*.14,1.08-.14*Math.cos(ang),zc)})});
+  return s},
+ actions(s){return[
+  {l:'🧶 ادلك الساق بالصوف',dis:s.pos!=='rest',f(){s.rubT=.9;s.charged=true;s.seen.rub=1;snd('clue');s.note='الساق البلاستيكية <b>اكتسبت إلكترونات</b> من الصوف فصارت شحنتها <b>سالبة</b> (−).'}},
+  {l:'⬆️ قرّب الساق من القرص (بدون لمس)',dis:s.pos==='near',f(){s.pos='near';s.note=s.charged?'الورقتان انفرجتا! بس هذا <b>حث</b> مؤقت… جرّب تبعد الساق وشوف.':'ماكو شي صار… الساق مو مشحونة بعد.'}},
+  {l:'👇 المس القرص بالساق',dis:s.pos==='touch',f(){s.pos='touch';if(s.charged){s.scope=true;s.seen.touch=1;snd('ok');s.note='انتقلت شحنات من الساق للكشاف <b>بالتماس</b>.'}else s.note='الساق مو مشحونة، ما انتقلت شحنة. ادلكها أول.'}},
+  {l:'↩️ أبعد الساق',dis:s.pos==='rest',f(){const was=s.pos;s.pos='rest';if(s.scope&&was==='touch'){s.seen.away=1;s.note='الورقتان <b>بقتا منفرجتين</b> بعد إبعاد الساق ⇒ الكشاف صار <b>مشحوناً</b>!'}else if(s.scope)s.seen.away=1,s.note='الكشاف بعده مشحون والورقتان منفرجتان.';else s.note=s.charged?'رجعت الورقتان تنطبقان: الانفراج كان بالحث بس، والكشاف مو مشحون.':'تمام.'}},
+  {l:'✋ المس القرص بإصبعك (تأريض)',dis:!s.scope,f(){s.scope=false;s.seen.away=0;s.note='الشحنات تسربت للأرض عن طريق جسمك ⇒ الكشاف <b>تفرّغ</b> وانطبقت الورقتان.'}}]},
+ checks:[['ادلك الساق بالصوف',s=>s.seen.rub],['المس قرص الكشاف بالساق المشحونة',s=>s.seen.touch],['أبعد الساق: الورقتان تبقى منفرجة',s=>s.scope&&s.pos==='rest'&&s.seen.away]],
+ read(s){return `الساق: ${s.charged?'مشحونة (−)':'متعادلة'} · الكشاف: ${s.scope?'مشحون ✔':'غير مشحون'}`},
+ done:s=>s.scope&&s.pos==='rest'&&s.seen.touch&&s.seen.away,
+ win:'شحنت الكشاف <b>بالتماس</b>: الورقتان بقتا منفرجتين حتى بعد ما بعدت الساق.',
+ q:[mc('بعد ما شحنت الكشاف بالتماس بساق بلاستيك مدلوكة بالصوف (اكتسبت إلكترونات)، شحنة الكشاف:',['سالبة','موجبة','متعادلة'],0,'الساق سالبة، وبالتماس ينتقل جزء من شحنتها للكشاف ⇒ شحنة الكشاف <b>سالبة</b> من نفس نوع شحنة الساق.','بالتماس: الكشاف ياخذ نفس نوع شحنة الجسم.',{nosh:1})]},
+/* 2: مغنطة مسمار بالدلك */
+{room:3,title:'مغنطة المسمار بالدلك',
+ intro:'مغنط المسمار <b>بالدلك</b> بالمغناطيس باتجاه واحد، وارفع بيه الدبابيس، وبعدين سخّنه وشوف شنو يصير.',
+ build(zc){desk(zc);const s={strokes:0,mag:0,at:'rest',held:0,maxHeld:0,heatT:0,strokeT:0,seen:{}};
+  const nail=grp(-.2,.99,zc+.15);mesh(new THREE.CylinderGeometry(.025,.025,.9,12),M(0x9a9da3,{metalness:.8,roughness:.3}),nail).rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(.06,.06,.02,16),M(0x9a9da3,{metalness:.8}),nail,.45,0,0).rotation.z=Math.PI/2;
+  const mg=grp(.9,1.0,zc-.25);mesh(new THREE.BoxGeometry(.25,.1,.12),M(0xc2283a),mg,-.125);mesh(new THREE.BoxGeometry(.25,.1,.12),M(0x2a62c9),mg,.125);
+  box(.6,.04,.4,-1.0,.93,zc-.2,M(0x3a3f4a),false);const pins=[];for(let k=0;k<6;k++){const p=mesh(new THREE.CylinderGeometry(.006,.006,.12,6),M(0xdedede,{metalness:.9}));p.rotation.z=Math.PI/2;p.userData.home=[-1.15+k*.06,.96,zc-.2+(k%2)*.08];p.position.set(...p.userData.home);pins.push(p)}
+  const fl=mesh(new THREE.ConeGeometry(.09,.3,12),M(0xff7a1a,{emissive:0xff5500,transparent:true,opacity:.85}));fl.visible=false;
+  ANIM.push(t=>{const dt=Math.min(.1,t-(s._t||t));s._t=t;const tg=s.at==='pins'?[-1.0,1.1,zc-.2]:[-.2,.99,zc+.15];nail.position.x=lerp(nail.position.x,tg[0],.1);nail.position.y=lerp(nail.position.y,tg[1],.1);nail.position.z=lerp(nail.position.z,tg[2],.1);
+   if(s.strokeT>0){s.strokeT=Math.max(0,s.strokeT-dt/.6);const u=1-s.strokeT;mg.position.set(nail.position.x-.45+u*.9,nail.position.y+.09,nail.position.z)}else{mg.position.x=lerp(mg.position.x,.9,.08);mg.position.y=lerp(mg.position.y,1.0,.08);mg.position.z=lerp(mg.position.z,zc-.25,.08)}
+   fl.visible=s.heatT>0;if(s.heatT>0){s.heatT-=dt/1.2;fl.position.set(nail.position.x,nail.position.y-.2,nail.position.z);fl.scale.y=1+Math.sin(t*20)*.15}
+   pins.forEach((p,k)=>{if(k<s.held){p.position.x=lerp(p.position.x,nail.position.x-.45-.01,.2);p.position.y=lerp(p.position.y,nail.position.y-.07-k*.035,.2);p.position.z=lerp(p.position.z,nail.position.z+(k%2?.02:-.02),.2);p.rotation.z=lerp(p.rotation.z,0,.2)}
+    else{const h=p.userData.home;p.position.x=lerp(p.position.x,h[0],.15);p.position.y=lerp(p.position.y,h[1],.15);p.position.z=lerp(p.position.z,h[2],.15);p.rotation.z=lerp(p.rotation.z,Math.PI/2,.15)}})});
+  return s},
+ actions(s){return[
+  {l:'🧲 ادلك المسمار بالمغناطيس (باتجاه واحد)',dis:s.at!=='rest',f(){if(s.strokeT>0)return;s.strokeT=1;s.strokes++;s.mag=Math.min(1,s.strokes/5);s.seen.stroke=s.strokes>=5;snd('clue');s.note=`دلكة رقم <b>${s.strokes}</b>… كل دلكة ترتّب المناطق المغناطيسية أكثر.`+(s.strokes>=5?' المسمار صار مغناطيساً قوياً 💪':'')}},
+  {l:'📌 قرّب المسمار من الدبابيس',dis:s.at==='pins',f(){s.at='pins';s.held=Math.floor(s.mag*5);s.maxHeld=Math.max(s.maxHeld,s.held);if(s.held>=4)s.seen.pick=1;s.note=s.held?`المسمار رفع <b>${s.held}</b> دبابيس!`+(s.held<4?' ادلكه أكثر حتى يصير أقوى.':''):'ولا دبوس… المسمار مو ممغنط. ادلكه أول.'}},
+  {l:'↩️ رجّع المسمار',dis:s.at==='rest',f(){s.at='rest';s.held=0;s.note='رجّعت المسمار، والدبابيس نزلت بالصينية.'}},
+  {l:'🔥 سخّن المسمار بشدة',dis:s.mag===0,f(){s.heatT=1;const had=s.held;s.mag=0;s.strokes=0;s.held=0;if(had>=4||s.seen.pick)s.seen.heat=1;snd('no');s.note='التسخين الشديد خربط ترتيب المناطق المغناطيسية ⇒ المسمار <b>فقد مغناطيسيته</b>'+(had?' ووقعت الدبابيس!':'.')}}]},
+ checks:[['ادلك المسمار ٥ مرات على الأقل',s=>s.seen.stroke||s.seen.pick],['ارفع ٤ دبابيس أو أكثر',s=>s.seen.pick],['سخّن المسمار ولاحظ شنو يصير',s=>s.seen.heat]],
+ read(s){return `قوة المسمار المغناطيسية: ${'▮'.repeat(Math.round(s.mag*5))}${'▯'.repeat(5-Math.round(s.mag*5))} · الدبابيس المرفوعة: ${s.held}`},
+ done:s=>s.seen.pick&&s.seen.heat,
+ win:'مغنطت المسمار <b>بالدلك</b> ورفعت الدبابيس، وبالتسخين الشديد <b>فقد مغناطيسيته</b>.',
+ q:[mc('الطريقة اللي مغنطت بيها المسمار تسمى:',['التمغنط بالدلك','التمغنط بالحث (بالتقريب)','التمغنط بالتيار المستمر','التسخين'],0,'دلكت المسمار بقطب المغناطيس باتجاه واحد ⇒ <b>التمغنط بالدلك</b>.','شسويت بالمغناطيس؟')]},
+/* 3: ربط الأميتر والفولطميتر */
+{room:1,title:'ربط الأميتر والفولطميتر',
+ intro:'اربط <b>الأميتر</b> و<b>الفولطميتر</b> بالمكان الصحيح بالدائرة، وأغلق المفتاح حتى يضوي المصباح وتطلع القراءات.',
+ build(zc){desk(zc,3.4);const s={A:null,V:null,closed:false,res:'',seen:{}};
+  const board=scr3(1.7,1.05,-.35,1.5,zc-.25);s.board=board;const bulb=sph(.13,-.35,2.15,zc-.25,M(0xfff7d6,{emissive:0x000000,transparent:true,opacity:.9}));cyl(.02,.02,.12,-.35,2.03,zc-.25,M(0x555555));
+  box(.4,.3,.25,1.05,1.07,zc,M(0xeeeeee),false);box(.4,.3,.25,1.05,1.45,zc,M(0xeeeeee),false);const sa=scr3(.34,.2,1.05,1.07,zc+.13),sv=scr3(.34,.2,1.05,1.45,zc+.13);s.sa=sa;s.sv=sv;
+  const fx=sph(.2,1.05,1.07,zc+.2,M(0xff3322,{emissive:0xff2200,transparent:true,opacity:0}));
+  s.draw=()=>{const c=board.m.material.map.image,g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#fffaf0';g.fillRect(0,0,W,H);g.lineWidth=10;g.strokeStyle='#2a2416';g.lineCap='round';
+   const L=110,R=W-110,T=110,B=H-90;g.beginPath();g.moveTo(L,T);g.lineTo(R,T);g.lineTo(R,B);g.lineTo(L,B);g.closePath();g.stroke();
+   // battery left
+   g.fillStyle='#fffaf0';g.fillRect(L-30,H/2-60,60,120);g.lineWidth=12;g.beginPath();g.moveTo(L-40,H/2-30);g.lineTo(L+40,H/2-30);g.moveTo(L-22,H/2+5);g.lineTo(L+22,H/2+5);g.moveTo(L-40,H/2+40);g.lineTo(L+40,H/2+40);g.stroke();
+   // switch bottom
+   g.fillRect(W/2-70,B-20,140,40);g.beginPath();g.moveTo(W/2-60,B);s.closed?g.lineTo(W/2+60,B):g.lineTo(W/2+45,B-55);g.stroke();
+   // bulb top middle
+   const bx=W/2+120;g.fillStyle=s.res==='ok'?'#ffe27a':'#fff';g.beginPath();g.arc(bx,T,48,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(bx-30,T-30);g.lineTo(bx+30,T+30);g.moveTo(bx+30,T-30);g.lineTo(bx-30,T+30);g.stroke();
+   const meter=(x,y,ch,col)=>{g.fillStyle='#fff';g.beginPath();g.arc(x,y,46,0,7);g.fill();g.strokeStyle=col;g.lineWidth=9;g.stroke();g.fillStyle=col;g.font='900 56px A';g.textAlign='center';g.fillText(ch,x,y+20);g.strokeStyle='#2a2416';g.lineWidth=10};
+   // series slot on top wire (left of bulb); parallel slot above bulb
+   const sx=W/2-160,px=bx,py=T-120;g.setLineDash([16,14]);g.strokeStyle='#c99a2e';g.lineWidth=7;g.beginPath();g.moveTo(bx-80,T);g.lineTo(bx-80,py);g.lineTo(bx+80,py);g.lineTo(bx+80,T);g.stroke();g.setLineDash([]);g.strokeStyle='#2a2416';
+   g.font='800 30px A';g.fillStyle='#8a6a1a';g.textAlign='center';g.direction='rtl';g.fillText('مكان التوالي',sx,T+80);g.fillText('مكان التوازي',px,py-58);g.direction='ltr';
+   if(s.A==='s')meter(sx,T,'A','#1a3c8a');if(s.A==='p')meter(px,py,'A','#1a3c8a');if(s.V==='s')meter(s.A==='s'?sx-130:sx,T,'V','#b3261e');if(s.V==='p')meter(s.A==='p'?px+130:px,py,'V','#b3261e');
+   if(!s.A&&s.V!=='s'){g.strokeStyle='#bbb';g.setLineDash([10,10]);g.beginPath();g.arc(sx,T,46,0,7);g.stroke();g.setLineDash([])}
+   board.m.material.map.needsUpdate=true;
+   bulb.material.emissive.setHex(s.res==='ok'?0xffd27a:0x000000);
+   const on=s.closed;sa.set([on&&s.A?(s.res==='ok'?'0.50 A':s.res==='short'?'!!! A':'0.00 A'):'— A'],'#7fb2ff');sv.set([on&&s.V?(s.res==='short'?'0.0 V':'6.0 V'):'— V'],'#ff8a7a');
+   fx.material.opacity=s.res==='short'?.6:0};
+  setTimeout(s.draw,50);return s},
+ eval(s){if(!s.closed){s.res='';return}if(!s.A||!s.V){s.res='';s.note='ضع الجهازين بالدائرة أول.';return}
+  if(s.A==='p'){s.res='short';snd('no');s.note='⚠️ <b>دائرة قصيرة!</b> الأميتر مقاومته صغيرة جداً، لو ربطته توازي يمر بيه تيار كبير ويتلف. افتح المفتاح وصلّحه.';return}
+  if(s.V==='s'){s.res='open';snd('no');s.note='المصباح ما ضوى! الفولطميتر مقاومته كبيرة جداً، لو ربطته توالي <b>يوقف التيار</b>.';return}
+  s.res='ok';snd('ok');s.note='المصباح ضوى 💡 الأميتر (توالي) يقرأ التيار، والفولطميتر (توازي) يقرأ فرق الجهد.'},
+ actions(s){const up=()=>{EXP[2].eval(s);s.draw()};return[
+  {l:'Ⓐ الأميتر على التوالي',on:s.A==='s',f(){s.A='s';up()}},{l:'Ⓐ الأميتر على التوازي',on:s.A==='p',f(){s.A='p';up()}},
+  {l:'Ⓥ الفولطميتر على التوازي',on:s.V==='p',f(){s.V='p';up()}},{l:'Ⓥ الفولطميتر على التوالي',on:s.V==='s',f(){s.V='s';up()}},
+  {l:s.closed?'🔓 افتح المفتاح':'🔒 أغلق المفتاح',f(){s.closed=!s.closed;if(!s.closed)s.note='المفتاح مفتوح.';up()}}]},
+ checks:[['ضع الأميتر بالمكان الصحيح',s=>s.A==='s'],['ضع الفولطميتر بالمكان الصحيح',s=>s.V==='p'],['أغلق المفتاح وخذ القراءات',s=>s.res==='ok']],
+ read(s){return s.res==='ok'?'قراءة الأميتر I = 0.5A · قراءة الفولطميتر V = 6V':'القراءات تطلع بعد غلق الدائرة الصحيحة'},
+ done:s=>s.res==='ok',
+ win:'ربطت الأميتر <b>توالي</b> والفولطميتر <b>توازي</b> وضوى المصباح.',
+ q:[nm('من قراءات الأجهزة: '+L('V = 6V')+' و '+L('I = 0.5A')+'. احسب مقاومة المصباح.','Ω',12,L('R = V/I = 6/0.5 = 12Ω'),'R = V / I')]},
+/* 4: بطارية الليمون */
+{room:0,title:'بطارية الليمون',
+ intro:'سوّي بطارية من الليمون: اغرس القطبين، صِل المقياس، وحاول تشغّل <b>الدايود الضوئي</b> اللي يحتاج تقريباً 1.8V.',
+ build(zc){desk(zc,3.4);const s={cu:false,zn:false,wired:false,two:false,seen:{}};
+  const mkL=x=>{const l=sph(.26,x,1.12,zc,M(0xf2d21a,{roughness:.5}));l.scale.set(1.3,1,1);return l};const l1=mkL(-.7),l2=mkL(.05);l2.visible=false;
+  const cu=box(.05,.36,.01,-.25,.95,zc+.45,M(0xd27b3e,{metalness:.7,roughness:.3}),false);cu.rotation.x=Math.PI/2;const zn=cyl(.015,.015,.4,-1.1,.95,zc+.45,M(0x9a9da3,{metalness:.8}),Math.PI/2);
+  const cu2=box(.05,.36,.01,.15,1.3,zc,M(0xd27b3e,{metalness:.7,roughness:.3}),false),zn2=cyl(.015,.015,.4,-.05,1.3,zc,M(0x9a9da3,{metalness:.8}));cu2.visible=zn2.visible=false;
+  box(.42,.3,.2,1.05,1.07,zc,M(0x2b2f36),false);const sc=scr3(.34,.18,1.05,1.1,zc+.105);s.sc=sc;const led=sph(.06,1.05,1.33,zc,M(0xff3344,{emissive:0x000000}));cyl(.005,.005,.12,1.02,1.25,zc,M(0x888888));
+  const wm=M(0xc2283a),wb=M(0x111111);const w1=cyl(.012,.012,1,0,1.3,zc,wm),w2=cyl(.012,.012,1,0,1.3,zc,wb);w1.visible=w2.visible=false;
+  const wire=(w,a,b)=>{const d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);w.scale.y=d.length();w.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);w.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())};
+  s.up=()=>{if(s.cu){cu.rotation.x=0;cu.position.set(-.5,1.3,zc)}if(s.zn){zn.rotation.x=0;zn.position.set(-.88,1.3,zc)}cu2.visible=zn2.visible=l2.visible=s.two;
+   w1.visible=w2.visible=s.wired;if(s.wired){wire(w1,s.two?[.15,1.48,zc]:[-.5,1.48,zc],[1.0,1.22,zc]);wire(w2,[-.88,1.5,zc],[1.12,1.22,zc])}
+   const v=s.cu&&s.zn&&s.wired?.9*(s.two?2:1):0;s.v=v;sc.set([v.toFixed(1)+' V']);led.material.emissive.setHex(v>=1.8?0xff2233:0x000000)};
+  setTimeout(s.up,50);return s},
+ actions(s){return[
+  {l:'🟫 اغرس قطعة النحاس',dis:s.cu,f(){s.cu=true;s.note='النحاس صار <b>القطب الموجب</b> للخلية.';s.up()}},
+  {l:'🔩 اغرس المسمار المغلون',dis:s.zn,f(){s.zn=true;s.note='المسمار المغلون (الخارصين) صار <b>القطب السالب</b>.';s.up()}},
+  {l:'🔌 صِل الأسلاك بالمقياس والدايود',dis:s.wired,f(){s.wired=true;s.up();s.note=s.v?`المقياس يقرأ <b>${s.v.toFixed(1)}V</b>… بس الدايود ما ضوى! يحتاج تقريباً 1.8V.`:'المقياس صفر… لازم تغرس القطبين بالليمونة.'}},
+  {l:'🍋 أضف ليمونة ثانية على التوالي',dis:s.two||!(s.cu&&s.zn),f(){s.two=true;s.up();snd(s.v>=1.8?'ok':'clue');s.note=s.v>=1.8?`صارت الفولطية <b>${s.v.toFixed(1)}V</b> والدايود <b>ضوى</b> 🔴 لأن الخلايا على التوالي تنجمع فولطياتها.`:'انضافت الليمونة… صِل الأسلاك حتى تشوف القراءة.'}}]},
+ checks:[['اغرس القطبين (النحاس والمغلون)',s=>s.cu&&s.zn],['صِل المقياس واقرأ الفولطية',s=>s.wired&&s.v>0],['شغّل الدايود بليمونتين على التوالي',s=>s.v>=1.8]],
+ read(s){return `الفولطية: ${(s.v||0).toFixed(1)} V · الدايود: ${(s.v||0)>=1.8?'يضوي 🔴':'مطفي'}`},
+ done:s=>s.v>=1.8,
+ win:'سويت بطارية من الليمون، وبليمونتين على التوالي وصلت الفولطية <b>1.8V</b> وضوى الدايود.',
+ q:[mc('ليش زادت الفولطية لما ربطنا ليمونتين على التوالي؟',['على التوالي تنجمع فولطيات الخلايا','لأن الليمونة الثانية أكبر حجماً','لأن التيار صار صفراً','لأن النحاس صار قطباً سالباً'],0,'على <b>التوالي</b> تنجمع الفولطيات: '+L('0.9 + 0.9 = 1.8V'),'شنو يصير للفولطيات على التوالي؟')]},
+/* 5: قياس القدرة */
+{room:0,title:'قياس قدرة المصباح',
+ intro:'أغلق الدائرة واقرأ <b>الأميتر</b> و<b>الفولطميتر</b> للمصباح الأول، وبعدين بدّله بالمصباح الأقوى وقارن.',
+ build(zc){desk(zc,3.4);const s={closed:false,lamp:1,seen:{}};
+  box(.5,.35,.3,-1.1,1.1,zc,M(0x222222),false);plane(.4,.15,-1.1,1.1,zc+.155,0,tex(['6V'],200,80,'#f2d21a','#111',56,null),.1);
+  cyl(.03,.03,.5,0,1.15,zc,M(0x333333));const b=sph(.17,0,1.5,zc,M(0xfff7d6,{emissive:0x000000,transparent:true,opacity:.9}));s.b=b;
+  box(.4,.3,.25,.95,1.07,zc,M(0xeeeeee),false);box(.4,.3,.25,.95,1.45,zc,M(0xeeeeee),false);s.sa=scr3(.34,.2,.95,1.07,zc+.13);s.sv=scr3(.34,.2,.95,1.45,zc+.13);
+  const lb=plane(.6,.18,0,1.82,zc,0,tex(['مصباح ١'],300,90,'#fffaf0','#2a2416',50,null));s.lb=lb;
+  s.up=()=>{const I=s.closed?(s.lamp===1?.4:.8):0;s.I=I;s.sa.set([s.closed?I.toFixed(2)+' A':'— A'],'#7fb2ff');s.sv.set([s.closed?'6.0 V':'— V'],'#ff8a7a');b.material.emissive.setHex(!s.closed?0:s.lamp===1?0x8a6a20:0xffd27a);b.scale.setScalar(s.lamp===1?1:1.25);
+   lb.material.map=tex([s.lamp===1?'مصباح ١':'مصباح ٢ (أقوى)'],300,90,'#fffaf0','#2a2416',46,null);lb.material.needsUpdate=true;if(s.closed)s.seen['m'+s.lamp]=1};
+  setTimeout(s.up,50);return s},
+ actions(s){return[
+  {l:s.closed?'🔓 افتح المفتاح':'🔒 أغلق المفتاح',f(){s.closed=!s.closed;s.up();snd('clue');s.note=s.closed?`V = 6V و I = ${s.I.toFixed(1)}A ⇒ القدرة P = I × V`:'المفتاح مفتوح.'}},
+  {l:s.lamp===1?'💡 بدّل للمصباح الأقوى':'💡 رجّع المصباح الأول',f(){s.lamp=s.lamp===1?2:1;s.up();s.note=s.closed?(s.lamp===2?'المصباح الأقوى يسحب تيار أكبر (0.8A) ويضوي أكثر!':'المصباح الأول: 0.4A.'):'بدّلت المصباح، أغلق المفتاح حتى تقيس.'}}]},
+ checks:[['أغلق الدائرة واقرأ قراءات المصباح الأول',s=>s.seen.m1],['بدّل للمصباح الأقوى واقرأ قراءاته',s=>s.seen.m2]],
+ read(s){return s.closed?`V = 6.0V · I = ${s.I.toFixed(2)}A`:'الدائرة مفتوحة'},
+ done:s=>s.seen.m1&&s.seen.m2,
+ win:'قست التيار والفولطية للمصباحين: الأول 0.4A والثاني 0.8A على نفس الفولطية 6V.',
+ q:[nm('من قراءاتك للمصباح الأول: '+L('V = 6V')+' و '+L('I = 0.4A')+'. احسب قدرته.','W',2.4,L('P = I × V = 0.4 × 6 = 2.4W'),'P = I × V'),
+    nm('والمصباح الأقوى: '+L('V = 6V')+' و '+L('I = 0.8A')+'. احسب قدرته.','W',4.8,L('P = 0.8 × 6 = 4.8W')+' ⇒ قدرته أكبر لذلك إضاءته أكثر.','P = I × V')]},
+/* 6: الحث الكهرومغناطيسي */
+{room:2,title:'الحث الكهرومغناطيسي',
+ intro:'حرّك المغناطيس داخل الملف ولاحظ مؤشر <b>الكلفانوميتر</b>: متى ينحرف؟ ومتى يرجع للصفر؟',
+ build(zc){desk(zc,3.4);const s={x:1.0,tx:1.0,v:0,seen:{}};
+  for(let k=0;k<9;k++)tor(.17,.02,-.5+k*.07,1.15,zc,M(0xd27b3e,{metalness:.6,roughness:.3}),0,Math.PI/2);
+  const mg=grp(1.0,1.15,zc);mesh(new THREE.BoxGeometry(.3,.1,.1),M(0xc2283a),mg,-.15);mesh(new THREE.BoxGeometry(.3,.1,.1),M(0x2a62c9),mg,.15);
+  box(.5,.45,.12,-1.2,1.2,zc+.1,M(0xfffaf0),false);plane(.42,.12,-1.2,1.36,zc+.161,0,tex(['G'],200,60,'#fffaf0','#2a2416',50,null));const nd=grp(-1.2,1.05,zc+.17);mesh(new THREE.BoxGeometry(.012,.3,.01),M(0xc2283a),nd,0,.15,0);
+  const c1=cyl(.01,.01,1,0,1,zc,M(0x111111));c1.scale.y=.75;c1.rotation.z=Math.PI/2;c1.position.set(-.85,1.0,zc+.05);
+  ANIM.push(t=>{const dt=Math.max(.008,Math.min(.1,t-(s._t||t)));s._t=t;const px=s.x;s.x=lerp(s.x,s.tx,Math.min(1,dt*4));s.v=(s.x-px)/dt;mg.position.x=s.x;nd.rotation.z=lerp(nd.rotation.z,Math.max(-1,Math.min(1,s.v*.5)),.3)});
+  return s},
+ actions(s){return[
+  {l:'⬅️ أدخل المغناطيس بالملف',dis:s.tx<0,f(){s.tx=-.2;s.seen.in=1;snd('clue');s.note='أثناء <b>الإدخال</b> انحرف المؤشر لجهة!'}},
+  {l:'➡️ أخرج المغناطيس',dis:s.tx>0,f(){s.tx=1.0;s.seen.out=1;snd('clue');s.note='أثناء <b>الإخراج</b> انحرف المؤشر <b>للجهة المعاكسة</b>!'}},
+  {l:'⏸️ خلّي المغناطيس ساكن داخل الملف',dis:s.tx>0,f(){s.seen.still=1;s.note='المغناطيس ساكن ⇒ ماكو تغيّر بالمجال ⇒ المؤشر على <b>الصفر</b>.'}}]},
+ checks:[['أدخل المغناطيس ولاحظ المؤشر',s=>s.seen.in],['خلّه ساكن داخل الملف ولاحظ',s=>s.seen.still],['أخرجه ولاحظ اتجاه الانحراف',s=>s.seen.out]],
+ read(s){return 'المؤشر ينحرف بس أثناء الحركة'},
+ done:s=>s.seen.in&&s.seen.out&&s.seen.still,
+ win:'شفت <b>الحث الكهرومغناطيسي</b>: يتولد تيار محتث بس أثناء حركة المغناطيس، واتجاهه ينعكس بعكس الحركة.',
+ q:[mc('متى انحرف مؤشر الكلفانوميتر؟',['فقط أثناء حركة المغناطيس (تغيّر المجال عبر الملف)','عندما كان المغناطيس ساكناً داخل الملف','طول الوقت','أبداً'],0,'التيار المحتث يتولد فقط عند <b>تغيّر</b> المجال المغناطيسي عبر الملف، أي أثناء الحركة.','شوكت تحرك المؤشر؟')]},
+/* 7: المحولة */
+{room:2,title:'اختيار المحولة للمذياع',
+ intro:'المذياع يحتاج <b>11V</b> والمصدر <b dir="ltr">220V</b>. الملف الابتدائي <b dir="ltr">N₁ = 200</b> لفة. اختر نوع المصدر وعدد لفات الثانوي وشغّل المذياع.',
+ build(zc){desk(zc,3.4);const s={src:null,n2:null,state:'',seen:{}};
+  const ir=M(0x5a5e66,{metalness:.7,roughness:.4});box(1.0,.12,.18,-.6,1.0,zc,ir,false);box(1.0,.12,.18,-.6,1.66,zc,ir,false);box(.12,.66,.18,-1.04,1.33,zc,ir,false);box(.12,.66,.18,-.16,1.33,zc,ir,false);
+  for(let k=0;k<6;k++)tor(.14,.02,-1.04,1.12+k*.08,zc,M(0xd27b3e,{metalness:.6}),Math.PI/2);for(let k=0;k<6;k++)tor(.14,.02,-.16,1.12+k*.08,zc,M(0xc2283a,{metalness:.5}),Math.PI/2);
+  box(.6,.4,.3,.95,1.12,zc,M(0x8a5a2b),false);cyl(.12,.12,.02,.85,1.12,zc+.16,M(0x222222),Math.PI/2);const sc=scr3(.2,.1,1.12,1.2,zc+.155);s.sc=sc;
+  const smoke=sph(.25,.95,1.55,zc,M(0x555555,{transparent:true,opacity:0}));const notes=[];for(let k=0;k<3;k++){const n=plane(.16,.16,.95,1.4,zc,0,tex(['♪'],64,64,'#00000000','#f2d27a',56,null),.6);n.material.transparent=true;n.visible=false;notes.push(n)}
+  const board=scr3(1.0,.32,-.6,2.0,zc);s.board=board;
+  s.up=()=>{const v=s.src==='AC'&&s.n2?220*s.n2/200:0;s.v=v;board.set([`N₁ = 200   N₂ = ${s.n2||'?'}`,`V₂ = ${s.src?(s.src==='AC'?v+' V':'0 V (DC)'):'?'}`],'#f2d27a');sc.set([s.state==='ok'?'ON':'OFF'],s.state==='ok'?'#39ff9a':'#ff6a5a')};
+  ANIM.push(t=>{smoke.material.opacity=lerp(smoke.material.opacity,s.state==='burn'?.7:0,.05);smoke.position.y=1.55+(s.state==='burn'?Math.sin(t*2)*.05:0);notes.forEach((n,k)=>{n.visible=s.state==='ok';if(n.visible){n.position.set(.95+Math.sin(t*2+k*2)*.25,1.4+((t*.5+k/3)%1)*.6,zc)}})});
+  setTimeout(s.up,50);return s},
+ actions(s){const set=(k,v)=>()=>{s[k]=v;s.state='';s.note='';s.up()};return[
+  {l:'〰️ المصدر: متناوب AC',on:s.src==='AC',f:set('src','AC')},{l:'➖ المصدر: مستمر DC',on:s.src==='DC',f:set('src','DC')},
+  {l:'N₂ = 10 لفات',on:s.n2===10,f:set('n2',10)},{l:'N₂ = 100 لفة',on:s.n2===100,f:set('n2',100)},{l:'N₂ = 1000 لفة',on:s.n2===1000,f:set('n2',1000)},
+  {l:'▶️ شغّل المذياع',f(){if(!s.src||!s.n2){s.note='اختر نوع المصدر وعدد لفات الثانوي أول.';return}
+   if(s.src==='DC'){s.state='off';snd('no');s.note='ما اشتغل! المحولة <b>لا تعمل على التيار المستمر</b> لأن المجال داخل القلب ما يتغير.'}
+   else if(s.v===11){s.state='ok';snd('win');s.note='المذياع اشتغل 🎵 المحولة <b>خفضت</b> الفولطية من 220V إلى 11V.'}
+   else{s.state='burn';snd('no');s.note=`🔥 V₂ = ${s.v}V أكبر بكثير من 11V… المذياع احترق! راجع عدد اللفات: <b dir="ltr">V₂ = V₁ × N₂/N₁</b>`}s.up()}}]},
+ checks:[['اختر المصدر الصحيح للمحولة',s=>s.src==='AC'],['اختر عدد لفات الثانوي المناسب',s=>s.n2===10],['شغّل المذياع على 11V',s=>s.state==='ok']],
+ read(s){return `V₁ = 220V · N₁ = 200 · N₂ = ${s.n2||'?'} ⇒ V₂ = ${s.src==='AC'&&s.n2?s.v+'V':'?'}`},
+ done:s=>s.state==='ok',
+ win:'اخترت محولة <b>خافضة</b> (N₂ = 10) على مصدر <b>متناوب</b>، فاشتغل المذياع على 11V.',
+ q:[mc('المحولة اللي شغّلت بيها المذياع نوعها:',['خافضة','رافعة'],0,'N₂ (10) أقل من N₁ (200) ⇒ <b>خافضة</b>: خفضت '+L('220V')+' إلى '+L('11V'),'قارن N₂ بـ N₁.',{nosh:1})]},
+/* 8: الألواح الشمسية */
+{room:3,title:'ربط الألواح الشمسية',
+ intro:'مضخة الماء تحتاج <b>12V</b>. كل لوح يعطي <b>6V</b> و<b>1A</b> بضوء الشمس. شغّل الشمس، واختر عدد الألواح وطريقة الربط، وشغّل المضخة.',
+ build(zc){desk(zc,3.6);const s={sun:false,n:1,mode:'s',state:'',seen:{}};
+  const c=document.createElement('canvas');c.width=128;c.height=96;const g=c.getContext('2d');g.fillStyle='#14245a';g.fillRect(0,0,128,96);g.strokeStyle='#8fb0ff';g.lineWidth=3;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,96);g.stroke()}for(let j=0;j<=3;j++){g.beginPath();g.moveTo(0,j*32);g.lineTo(128,j*32);g.stroke()}
+  const pm=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:.2,metalness:.5});const P=[];for(let k=0;k<4;k++){const p=mesh(new THREE.BoxGeometry(.42,.02,.32),[M(0x999999),M(0x999999),pm,M(0x999999),M(0x999999),M(0x999999)],null,-1.25+k*.48,1.08,zc);p.rotation.x=.6;P.push(p)}
+  const sun=sph(.2,-.5,2.45,zc-.4,M(0xffd27a,{emissive:0x000000}));const sl=new THREE.PointLight(0xffe2a0,0,6,1.5);sl.position.set(-.5,2.3,zc);scene.add(sl);
+  box(.4,.4,.35,1.2,1.12,zc,M(0x2a62c9),false);const fan=grp(1.2,1.12,zc+.18);for(let k=0;k<3;k++){const b=mesh(new THREE.BoxGeometry(.03,.14,.01),M(0xffffff),null);b.position.y=.07;const h=new THREE.Group();h.add(b);h.rotation.z=k*2.094;fan.add(h)}
+  const sc=scr3(.5,.22,1.2,1.5,zc);s.sc=sc;
+  s.up=()=>{P.forEach((p,k)=>p.visible=k<s.n);const V=s.sun?(s.mode==='s'?6*s.n:6):0,I=s.sun?(s.mode==='s'?1:s.n):0;s.V=V;s.I=I;sun.material.emissive.setHex(s.sun?0xffb030:0);sl.intensity=s.sun?2:0;sc.set([V+' V   '+I+' A'],'#39ff9a')};
+  ANIM.push(t=>{if(s.state==='ok')fan.rotation.z=t*12});setTimeout(s.up,50);return s},
+ actions(s){const ch=f=>()=>{f();s.state='';s.up()};return[
+  {l:s.sun?'☁️ غطّي الشمس':'☀️ شغّل ضوء الشمس',f:ch(()=>{s.sun=!s.sun;s.note=s.sun?'الخلايا صارت تحوّل ضوء الشمس إلى <b>تيار مستمر</b>.':'بدون ضوء ماكو تيار!'})},
+  {l:'➕ لوح',dis:s.n>=4,f:ch(()=>{s.n++})},{l:'➖ لوح',dis:s.n<=1,f:ch(()=>{s.n--})},
+  {l:'🔗 الربط: توالي',on:s.mode==='s',f:ch(()=>{s.mode='s';s.note='على <b>التوالي</b> تنجمع الفولطيات.'})},{l:'🔀 الربط: توازي',on:s.mode==='p',f:ch(()=>{s.mode='p';s.note='على <b>التوازي</b> يبقى نفس الفولطية ويزيد التيار.'})},
+  {l:'💧 شغّل المضخة',f(){if(s.V===12){s.state='ok';snd('win');s.note='المضخة اشتغلت 💧 لوحين على <b>التوالي</b> = 12V.'}else{s.state='no';snd('no');s.note=s.V===0?'ماكو فولطية… الشمس مطفية؟':s.V<12?`الفولطية ${s.V}V قليلة على المضخة.`:`الفولطية ${s.V}V أكبر من اللازم!`}s.up()}}]},
+ checks:[['شغّل ضوء الشمس',s=>s.sun],['خلّي الفولطية 12V',s=>s.V===12],['شغّل المضخة',s=>s.state==='ok']],
+ read(s){return `عدد الألواح: ${s.n} · الربط: ${s.mode==='s'?'توالي':'توازي'} · V = ${s.V||0}V · I = ${s.I||0}A`},
+ done:s=>s.state==='ok',
+ win:'ربطت <b>لوحين على التوالي</b> بضوء الشمس فصارت الفولطية 12V واشتغلت المضخة.',
+ q:[mc('ربطنا الألواح الشمسية على التوالي لغرض:',['زيادة الفولطية','زيادة التيار','تقليل الفولطية','حماية الألواح'],0,'التوالي ⇒ <b>زيادة الفولطية</b>، والتوازي ⇒ زيادة التيار.','شنو تغيّر لما ربطت توالي؟')]},
+/* 9: الليف البصري */
+{room:3,title:'الليزر داخل الليف البصري',
+ intro:'شغّل الليزر وغيّر <b>زاوية سقوط</b> الضوء داخل الليف حتى يوصل للمستقبل بالطرف الثاني بدون ما يطلع من الليف.',
+ build(zc){desk(zc,3.6);const s={on:false,ang:30,seen:{}};const y0=1.3,r=.12,x0=-1.15,x1=1.15;
+  const tube=cyl(r,r,x1-x0,0,y0,zc,M(0xbfe8ff,{transparent:true,opacity:.22,roughness:.05}),0,Math.PI/2);[x0,x1].forEach(x=>cyl(.03,.03,.38,x,1.05,zc,M(0x333333)));
+  box(.3,.2,.2,x0-.22,y0,zc,M(0x2b2f36),false);const rx=box(.2,.25,.25,x1+.15,y0,zc,M(0x2b2f36),false);const led=sph(.05,x1+.15,y0+.18,zc,M(0x39ff9a,{emissive:0x000000}));
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3*40),3));const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xff2a2a}));scene.add(line);
+  const sc=scr3(.8,.25,0,1.85,zc);s.sc=sc;
+  s.up=()=>{const pts=[];let x=x0+.02,y=y0,a=s.ang*Math.PI/180,dx=Math.sin(a),dy=Math.cos(a),ok=false;pts.push([x,y]);
+   if(s.on){for(let i=0;i<38;i++){const ty=dy>0?y0+r*.92:y0-r*.92,t=(ty-y)/dy,nx=x+dx*t;if(nx>=x1){const t2=(x1-x)/dx;pts.push([x1,y+dy*t2]);ok=true;break}x=nx;y=ty;pts.push([x,y]);if(s.ang<42){pts.push([x+dx*.35,y+(dy>0?.4:-.4)]);break}dy=-dy}}
+   const arr=geo.attributes.position.array;arr.fill(0);pts.forEach((p,i)=>{arr[i*3]=p[0];arr[i*3+1]=p[1];arr[i*3+2]=zc});geo.setDrawRange(0,s.on?pts.length:0);geo.attributes.position.needsUpdate=true;
+   s.ok=s.on&&ok;led.material.emissive.setHex(s.ok?0x39ff9a:0);sc.set([`θ = ${s.ang}°`,s.ok?'📶 SIGNAL':'NO SIGNAL'],s.ok?'#39ff9a':'#ff6a5a')};
+  setTimeout(s.up,50);return s},
+ actions(s){const ch=f=>()=>{f();s.up();if(s.on){if(s.ok){s.seen.ok=1;snd('ok');s.note='الضوء انعكس <b>انعكاساً كلياً</b> على جدار الليف مرة بعد مرة لحد ما وصل للمستقبل 📶'}else{s.seen.fail=1;s.note=`بزاوية ${s.ang}° الضوء <b>ينكسر ويطلع</b> من الليف لأنها أصغر من الزاوية الحرجة (تقريباً 42°).`}}};return[
+  {l:s.on?'⏹️ أطفئ الليزر':'🔴 شغّل الليزر',f:ch(()=>{s.on=!s.on;if(!s.on)s.note='الليزر مطفي.'})},
+  {l:'↗️ زيّد الزاوية 10°',dis:s.ang>=70,f:ch(()=>{s.ang+=10})},{l:'↘️ قلّل الزاوية 10°',dis:s.ang<=20,f:ch(()=>{s.ang-=10})}]},
+ checks:[['شغّل الليزر ولاحظ الضوء يطلع من الليف',s=>s.seen.fail],['غيّر الزاوية حتى توصل الإشارة للمستقبل',s=>s.ok]],
+ read(s){return `زاوية السقوط داخل الليف: ${s.ang}° · الزاوية الحرجة للزجاج ≈ 42°`},
+ done:s=>s.ok&&s.seen.fail,
+ win:'لما صارت زاوية السقوط <b>أكبر من الزاوية الحرجة</b>، حصل <b>انعكاس كلي داخلي</b> ووصل الضوء لنهاية الليف.',
+ q:[mc('الظاهرة اللي خلّت الضوء يمشي داخل الليف لحد نهايته:',['الانعكاس الكلي الداخلي','الانكسار','الحيود','الاستقطاب'],0,'الضوء يسير في الليف البصري حسب ظاهرة <b>الانعكاس الكلي الداخلي</b>.','شنو صار للضوء عند جدار الليف؟')]}
+];
+</script>
+<script>// ===== مختبر التجارب الكبير: القاعة المركزية + أجنحة الفصول (يد اللاعب) =====
+let WING=null;               // {mode:'hub'|'wing', ch, rooms, cur, t0, held, holding, aim}
+const PICK=[];
+const _ray=new THREE.Raycaster(),_v=new THREE.Vector3(),_c=new THREE.Vector2(0,0);
+const WCOL=['#43a047','#7e57c2','#c62f45','#2f63b8','#b08a3e','#2f8c7c','#9b5e3c','#a8438f','#1f8a99'];
+// ---------- hand
+let HAND=null;
+function buildHand(){if(HAND)return HAND;const g=new THREE.Group(),skin=M(0xe2b48a,{roughness:.7}),sl=M(0x24324d,{roughness:.8});
+ const palm=new THREE.Mesh(new THREE.BoxGeometry(.075,.026,.09),skin);g.add(palm);
+ const fingers=[];for(let k=0;k<4;k++){const f=new THREE.Group();f.position.set(-.027+k*.018,0,-.045);const m=new THREE.Mesh(new THREE.BoxGeometry(.015,.016,.062),skin);m.position.z=-.031;f.add(m);g.add(f);fingers.push(f)}
+ const th=new THREE.Group();th.position.set(.04,0,-.005);const tm=new THREE.Mesh(new THREE.BoxGeometry(.016,.017,.05),skin);tm.position.set(.012,0,-.02);tm.rotation.y=-.6;th.add(tm);g.add(th);
+ const arm=new THREE.Mesh(new THREE.CylinderGeometry(.034,.04,.34,12),sl);arm.rotation.x=Math.PI/2;arm.position.set(0,-.004,.2);g.add(arm);
+ const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.036,.036,.03,12),M(0xf2d27a));cuff.rotation.x=Math.PI/2;cuff.position.set(0,-.004,.045);g.add(cuff);
+ const hold=new THREE.Group();hold.position.set(0,.03,-.11);g.add(hold);
+ g.position.set(.2,-.2,-.42);g.rotation.set(.25,.12,0);cam.add(g);g.visible=false;
+ HAND={g,fingers,th,hold,reach:0,rub:0,curl:0};return HAND}
+function handAnim(dt,t){if(!HAND)return;const H=HAND;H.reach=Math.max(0,H.reach-dt*3);const r=Math.sin(Math.min(1,H.reach)*Math.PI);
+ const rubbing=WING&&WING.holding?1:0;H.rub=lerp(H.rub,rubbing,.2);const curl=WING&&WING.held?1:.15;H.curl=lerp(H.curl,curl,.2);
+ H.g.position.set(.2+Math.sin(t*18)*.04*H.rub,-.2+Math.sin(P.bob*2)*.006,-.42-r*.16-H.rub*.06);H.fingers.forEach(f=>f.rotation.x=-H.curl*1.1);H.th.rotation.y=H.curl*.5}
+// ---------- hotspots & grabbing
+function hit(w,h,d,x,y,z,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));m.position.set(x,y,z);(parent||scene).add(m);return m}
+function hs(m,o){m.userData.hs=o;PICK.push(m);return m}
+function grab(obj,id,rot,off){const W=WING;if(W.held)return;W.held={obj,id,home:{parent:obj.parent,pos:obj.position.clone(),rot:obj.rotation.clone()}};
+ HAND.hold.add(obj);obj.position.set(...(off||[0,0,0]));obj.rotation.set(...(rot||[0,0,0]));HAND.reach=1;snd('clue')}
+function drop(){const W=WING;if(!W||!W.held)return;const h=W.held;if(h.home.parent){h.home.parent.add(h.obj);h.obj.position.copy(h.home.pos);h.obj.rotation.copy(h.home.rot)}else if(h.obj.parent)h.obj.parent.remove(h.obj);W.held=null;W.holding=null;$('wdrop').style.display='none'}
+function heldIs(id){return WING&&WING.held&&WING.held.id===id}
+function heldPos(){if(!WING||!WING.held)return null;const d=cam.getWorldDirection(new THREE.Vector3());return cam.getWorldPosition(new THREE.Vector3()).addScaledVector(d,1.25)}
+function tAim(x,y,z){const dx=x-P.x,dy=y-1.62,dz=z-P.z;P.ty=P.yaw=Math.atan2(-dx,-dz);P.tp=P.pitch=Math.atan2(dy,Math.hypot(dx,dz))}
+function tFind(t){let best=null,bd=1e9;for(const m of PICK){const o=m.userData.hs;const l=o.label?o.label(WING):o.l;if(!l||l.indexOf(t)<0)continue;const p=m.getWorldPosition(new THREE.Vector3());const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<bd){bd=d;best=p}}return best}
+function distTo(p,x,y,z){return p?Math.hypot(p.x-x,p.y-y,p.z-z):9}
+function wPress(){const W=WING;if(!W||paused)return;ac();const a=W.aim;if(!a)return;const o=a.userData.hs;if(o.hold){W.holding=a;return}HAND.reach=1;o.act&&o.act();wHud()}
+function wRelease(){if(WING)WING.holding=null}
+// ---------- HUD
+function wHud(){const W=WING;if(!W)return;const el=$('wchk');if(W.mode!=='wing'){el.style.display='none';return}
+ const R=W.rooms[W.cur];if(!R){el.style.display='none';return}const s=R.s;el.style.display='block';
+ el.innerHTML=`<b>🔬 ${W.cur+1}/${W.rooms.length} · ${R.d.title}</b>`+R.d.checks.map(([t,f])=>`<div class="${f(s)?'ok':''}">${f(s)?'✔':'○'} ${t}</div>`).join('')+(R.d.meter?`<div class="mt">${R.d.meter(s)}</div>`:'')}
+// ---------- per-frame
+function wUpdate(dt,t){const W=WING;_ray.setFromCamera(_c,cam);const hitsR=_ray.intersectObjects(PICK,false);let aim=null,label=null;
+ let hint=null;for(const h of hitsR){if(h.distance>3.2)break;const o=h.object.userData.hs;const l=o.label?o.label(W):o.l;if(!l)continue;if(l[0]==='❌'||l.indexOf('امسك شي')>=0){if(!hint)hint=[h.object,l];continue}aim=h.object;label=l;break}
+ if(!aim&&hint){aim=hint[0];label=hint[1]}
+ if(W.holding&&W.holding!==aim)W.holding=null;W.aim=aim;
+ if(W.holding){const o=W.holding.userData.hs;o.act&&o.act(dt);label=o.label?o.label(W):label}
+ const pr=$('prompt');if(label){pr.style.display='block';pr.textContent=label+(isTouch?'':(aim&&aim.userData.hs.hold?'  (اضغط مطوّل)':'  (اضغط)'))}else pr.style.display='none';
+ $('cross').classList.toggle('on',!!aim);
+ if(W.mode==='wing'){const R=W.rooms[W.cur];if(R){R.d.update&&R.d.update(R.s,dt,t);if(!R.won&&R.d.done(R.s)){R.won=true;wWin(W.cur)}}
+  if(Math.random()<.1)wHud();
+  if(marker){const R2=W.rooms[W.cur];if(R2&&!R2.solved){marker.visible=true;marker.position.set(0,2.55+Math.sin(t*3)*.1,R2.zc)}else if(R2){marker.visible=true;marker.position.set(0,2.55+Math.sin(t*3)*.1,R2.zw+.6)}else marker.visible=false;marker.rotation.y=t*2}
+  // which room am I in
+  const k=Math.floor((-P.z)/RD)-1;if(k>=0&&k<W.rooms.length&&k!==W.cur&&W.rooms[k].s&&(k===0||W.rooms[k-1].solved)){W.cur=k;wHud()}}
+ else if(marker)marker.visible=false}
+function wWin(k){const W=WING,R=W.rooms[k];snd('win');litRoom(k+1,1);toast('✅ '+(R.d.win||'التجربة نجحت!'),4200);wHud();
+ setTimeout(()=>{if(R.d.q&&R.d.q.length)runSteps(R.d.title,'🔬 سؤال التجربة',R.d.q,()=>{closeM();wSolve(k)},'افتح الباب 🚪');else wSolve(k)},1400)}
+function wSolve(k){const W=WING,R=W.rooms[k];if(R.solved)return;R.solved=true;openDoor(k+1);litRoom(k+2,1);if(!(W.held&&W.held.id==='el'))drop();
+ toast(k<W.rooms.length-1?'🚪 انفتح باب التجربة الجاية':'🚪 انفتح باب قاعة الكأس 🏆',2600);
+ if(k<W.rooms.length-1){W.cur=k+1}wHud()}
+// ---------- shared room shell
+function shellRooms(n,colHex,names,fin){const col=new THREE.Color(colHex),wall=M(new THREE.Color(0x3b3428).lerp(col,.22)),L=NR*RD;
+ box(RW*2,.2,L,0,-.1,-L/2,M(0x2a2620),false);box(RW*2,.2,L,0,H+.1,-L/2,M(0x1a1814),false);
+ for(let z=0;z>-L;z-=2){const s=new THREE.Mesh(new THREE.PlaneGeometry(RW*2,.03),M(0x1a1712));s.rotation.x=-Math.PI/2;s.position.set(0,.005,z);scene.add(s)}
+ box(.3,H,L,-RW,H/2,-L/2,wall);box(.3,H,L,RW,H/2,-L/2,wall);box(RW*2,H,.3,0,H/2,.15,wall);box(RW*2,H,.3,0,H/2,-L,wall);
+ [-RW+.16,RW-.16].forEach(x=>box(.02,.12,L,x,.3,-L/2,M(col,{emissive:col,emissiveIntensity:.25}),false));
+ for(let i=0;i<NR;i++){const z0=-i*RD;const pl=new THREE.PointLight(0xffd9a0,0,15,1.6);pl.position.set(0,H-.4,z0-RD/2);scene.add(pl);roomLights.push(pl);
+  const lamp=cyl(.35,.5,.25,0,H-.15,z0-RD/2,M(0x222222,{emissive:0x000000}));pl.userData.lamp=lamp;
+  if(i<NR-1){const zw=z0-RD;box(RW-1.6,H,.3,-(RW+1.6)/2,H/2,zw,wall);box(RW-1.6,H,.3,(RW+1.6)/2,H/2,zw,wall);box(3.2,H-2.9,.3,0,2.9+(H-2.9)/2,zw,wall,false);
+   const d=box(3.2,2.9,.18,0,1.45,zw,M(0x5a3b22,{roughness:.6}));d.userData.zw=zw;doors.push(d);
+   const hd=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.12,16),M(0xd4af37,{metalness:.8,roughness:.3}));hd.rotation.x=Math.PI/2;hd.position.set(1.1,-.15,.12);d.add(hd);
+   plane(2.9,.62,0,3.42,zw+.17,0,tex(['#'+names[i+1]],1024,220,'#1a1510','#f2d27a',54,colHex),.25);
+   box(.5,.7,.12,2.25,1.5,zw+.2,M(0x222831),false);d.userData.led=sph(.05,2.25,1.75,zw+.27,M(0xff3322,{emissive:0xff2200}))}}
+ roomLights[0].intensity=.9;roomLights[0].userData.target=3}
+// ---------- HUB
+function startHub(){WING={mode:'hub',rooms:[],cur:0,held:null,holding:null,aim:null};buildHand().g.visible=true;
+ const col=0xd49a1a,wall=M(0x2f2a22),HW=14,HD=22;
+ box(HW*2,.2,HD,0,-.1,-HD/2,M(0x26231e),false);box(HW*2,.2,HD,0,5.1,-HD/2,M(0x15130f),false);
+ for(let x=-HW;x<=HW;x+=2){const s=new THREE.Mesh(new THREE.PlaneGeometry(.03,HD),M(0x1a1712));s.rotation.x=-Math.PI/2;s.position.set(x,.006,-HD/2);scene.add(s)}
+ box(.3,5,HD,-HW,2.5,-HD/2,wall);box(.3,5,HD,HW,2.5,-HD/2,wall);box(HW*2,5,.3,0,2.5,.15,wall);box(HW*2,5,.3,0,2.5,-HD,wall);
+ const lt=[[-7,-6],[7,-6],[-7,-16],[7,-16],[0,-11]];lt.forEach(([x,z])=>{const l=new THREE.PointLight(0xffe2b0,2.2,18,1.4);l.position.set(x,4.6,z);scene.add(l);cyl(.4,.6,.2,x,4.9,z,M(0x222222,{emissive:0x553311}))});
+ hemi.intensity=.8;
+ // center sculpture
+ cyl(2.2,2.4,.3,0,.15,-11,M(0x3a3326));cyl(.3,.4,1.4,0,1,-11,M(0x4a4030));const at=grp(0,2.4,-11);const nu=mesh(new THREE.SphereGeometry(.3,24,18),M(0xd84a3a,{emissive:0x401008}),at);
+ for(let k=0;k<3;k++){const r=mesh(new THREE.TorusGeometry(1.0,.03,8,60),M(0xf2d27a,{emissive:0x664400}),at);r.rotation.set(Math.PI/2+k*.9,k*1.1,0);const e=mesh(new THREE.SphereGeometry(.09,12,10),M(0x6aa8ff,{emissive:0x2255cc}),r);e.userData.k=k;ANIM.push(t=>{const a=t*1.5+k*2;e.position.set(Math.cos(a),Math.sin(a),0)})}
+ ANIM.push(t=>at.rotation.y=t*.3);colBox(-2.3,2.3,-13.3,-8.7);
+ plane(8,1.1,0,4.2,-HD+.17,0,tex(['#🔬 مختبر التجارب الكبير','اختر باب الفصل وسوّ تجاربه بإيدك'],1600,220,'#1a1510','#f2d27a',58,'#d49a1a'),.35);
+ // 9 doors: 3 left, 3 front, 3 right
+ const spots=[];[-5,-11,-17].forEach(z=>spots.push({x:-HW+.2,z,ry:Math.PI/2}));[-8,0,8].forEach(x=>spots.push({x,z:-HD+.2,ry:0}));[-17,-11,-5].forEach(z=>spots.push({x:HW-.2,z,ry:-Math.PI/2}));
+ const order=[0,1,2,3,4,5,6,7,8];
+ order.forEach((ch,i)=>{const sp=spots[i],c=CH[ch],w=S.wing&&S.wing[ch];const g=grp(sp.x,0,sp.z);g.rotation.y=sp.ry;
+  const fr=new THREE.Color(c.col);mesh(new THREE.BoxGeometry(2.6,3.3,.2),M(fr,{emissive:fr,emissiveIntensity:.25}),g,0,1.65,0);mesh(new THREE.BoxGeometry(2.1,2.9,.22),M(0x3a2a18,{roughness:.6}),g,0,1.45,.02);
+  mesh(new THREE.CylinderGeometry(.06,.06,.12,12),M(0xd4af37,{metalness:.8}),g,.75,1.4,.16).rotation.x=Math.PI/2;
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.9),new THREE.MeshStandardMaterial({map:tex(['#'+c.ic+' الفصل '+ORD[ch],c.n,w?'✔ أفضل وقت '+fmtT(w.best):'🔬 '+WINGS[ch].length+(WINGS[ch].length>1?' تجارب':' تجربة')],800,280,'#1a1510','#fff',52,c.col),emissive:0xffffff,emissiveMap:null,emissiveIntensity:0}));
+  sg.material.emissiveMap=sg.material.map;sg.material.emissiveIntensity=.3;sg.position.set(0,3.85,.12);g.add(sg);
+  const hb=hit(2.2,3,.6,0,1.5,.3,g);hs(hb,{l:'🚪 ادخل جناح الفصل '+ORD[ch]+': '+c.n,act(){goWing(ch)}})});
+ // exit + grand
+ const ex=grp(0,0,-.1);mesh(new THREE.BoxGeometry(2.2,3,.2),M(0x5a3b22),ex,0,1.5,0);const es=plane(2.2,.5,0,3.3,-.05,Math.PI,tex(['🏙️ رجوع للمدينة'],600,140,'#1a1510','#f2d27a',56,null),.3);es.rotation.y=Math.PI;es.position.set(0,3.3,-.05);
+ hs(hit(2.2,3,.6,0,1.5,-.4),{l:'🏙️ رجوع للمدينة',act(){goCity()}});
+ const done=Object.keys(S.wing||{}).length;const pd=box(.9,1.1,.9,4,.55,-11,M(0x2b2f3d));const cupG=grp(4,1.1,-11);const gm=M(done>=9?0xf2c84a:0x777777,{metalness:.9,roughness:.25,emissive:done>=9?0x553a00:0});mesh(new THREE.CylinderGeometry(.22,.08,.32,20),gm,cupG,0,.35,0);mesh(new THREE.CylinderGeometry(.04,.04,.2,10),gm,cupG,0,.12,0);mesh(new THREE.CylinderGeometry(.15,.15,.04,20),gm,cupG,0,.02,0);ANIM.push(t=>cupG.rotation.y=t);
+ hs(hit(1,1.8,1,4,1,-11),{label:()=>done>=9?'🏆 استلم الشهادة الكبرى للتجارب':`🏆 الشهادة الكبرى (${done}/9 أجنحة)`,act(){if(done>=9)showGrandLab();else toast(`كمّل الأجنحة التسع حتى تفتح الشهادة الكبرى · خلصت ${done}/9`,3000)}});
+ marker=new THREE.Mesh(new THREE.OctahedronGeometry(.16),M(0xf2d27a,{emissive:0xf2a020}));scene.add(marker);marker.visible=false;
+ built=true;P.x=0;P.z=-2.5;P.ty=P.yaw=0;P.tp=P.pitch=0;
+ st={clues:{},mist:0,room:[],began:true,finDone:false,culDone:false};$('goal').textContent='🎯 اختر باب فصل وادخل جناحه';enterPlay();toast('🔬 القاعة المركزية: ٩ أبواب، كل باب جناح فصل',3200)}
+// ---------- WING
+function startWing(ch){hemi.intensity=.62;const defs=WINGS[ch];NR=defs.length+2;WING={mode:'wing',ch,rooms:[],cur:0,held:null,holding:null,aim:null,t0:Date.now()};buildHand().g.visible=true;C=CH[ch];
+ const names=['المدخل',...defs.map((d,k)=>(k+1)+' · '+d.title),'🏆 قاعة الكأس'];shellRooms(NR,CH[ch].col,names);
+ // lobby
+ plane(4.2,2.2,-RW+.17,2.2,-6,Math.PI/2,tex(['#'+CH[ch].ic+' جناح الفصل '+ORD[ch],CH[ch].n,'#'+defs.length+(defs.length>1?' تجارب':' تجربة')+' بالتسلسل','الباب ينفتح بعد ما تنجح التجربة'],1200,640,'#2b3d2b','#eef5e6',52,CH[ch].col),.15);
+ plane(3.6,2.2,RW-.17,2.2,-6,-Math.PI/2,tex(['#شلون تشتغل اليد؟','🎯 وجّه النقطة على الشي','✋ اضغط حتى تمسكه أو تستعمله','🖐️ اضغط مطوّل حتى تدلك','↩️ زر «رجّع» يحط اللي بإيدك'],1100,640,'#fffaf0','#2a2416',46),.1);
+ if(defs.length===1)plane(3.4,.8,0,2.6,-10.5,0,tex(['🛠️ باقي تجارب هذا الفصل تنضاف قريباً'],1100,240,'#1a1510','#f2d27a',46,null),.2);
+ const back=grp(0,0,-.1);mesh(new THREE.BoxGeometry(2.2,3,.2),M(0x5a3b22),back,0,1.5,0);const bs=plane(2.4,.5,0,3.3,-.05,Math.PI,tex(['🔙 رجوع للقاعة المركزية'],700,140,'#1a1510','#f2d27a',50,null),.3);bs.rotation.y=Math.PI;
+ hs(hit(2.2,3,.6,0,1.5,-.4),{l:'🔙 رجوع للقاعة المركزية',act(){goHub()}});
+ openDoor(0);
+ defs.forEach((d,k)=>{const z0=-(k+1)*RD,zc=z0-5.4;const s=d.build(zc,z0);WING.rooms.push({d,s,zc,zw:z0-RD,solved:false,won:false});
+  if(d.steps)plane(3.2,2.2,-RW+.17,2.1,z0-5.2,Math.PI/2,tex(['#📘 '+d.title,...d.steps],1100,760,'#fffaf0','#2a2416',42,CH[ch].col),.1)});
+ // trophy hall
+ const zf=-(NR-1)*RD,zt=zf-6;PROPS.trophy(zt);hs(hit(1.4,2.2,1.4,0,1.2,zt),{label:()=>WING.rooms.every(r=>r.solved)?'🏆 استلم كأس الجناح وشهادتك':null,act(){wingFinish()}});
+ marker=new THREE.Mesh(new THREE.OctahedronGeometry(.16),M(0xf2d27a,{emissive:0xf2a020}));scene.add(marker);
+ built=true;P.x=0;P.z=-3;P.ty=P.yaw=0;P.tp=P.pitch=0;st={clues:{},mist:0,room:[],began:true,finDone:false,culDone:false};
+ $('goal').textContent='🎯 '+CH[ch].ic+' جناح الفصل '+ORD[ch]+' · سوّ التجارب بالتسلسل';enterPlay();wHud();toast(CH[ch].ic+' جناح الفصل '+ORD[ch]+' · '+defs.length+(defs.length>1?' تجارب':' تجربة'),3000)}
+function enterPlay(){$('menu').classList.remove('on');$('hud').style.display='flex';$('cross').style.display='block';
+ if(isTouch){jb.style.display='block';jb.style.opacity=.55;$('lookhint').style.display='block'}else $('help').style.display='block';paused=false;snd('clue')}
+function fmtT(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function wingFinish(){const W=WING,secs=(Date.now()-W.t0)/1000,m=st.mist,stars=m<=1?3:m<=4?2:1;S.wing=S.wing||{};const pr=S.wing[W.ch];
+ S.wing[W.ch]={stars:Math.max(stars,pr?pr.stars:0),best:pr?Math.min(pr.best,secs):secs,last:secs};save();snd('win');
+ const newRec=!pr||secs<pr.best;
+ modal(`<div style="text-align:center"><div style="font-size:56px">🏆</div><h2>خلّصت جناح الفصل ${ORD[W.ch]}!</h2><div class="big" style="direction:ltr">${'★'.repeat(stars)}<span style="color:#ccc">${'★'.repeat(3-stars)}</span></div>
+ <p>⏱️ وقتك: <b>${fmtT(secs)}</b>${newRec?' 🎉 رقم قياسي جديد!':' · أفضل وقت: '+fmtT(S.wing[W.ch].best)} · الأخطاء: ${m}</p>
+ <canvas id="cert" width="1600" height="1130" style="width:100%;border-radius:12px;border:2px solid #c99a2e"></canvas><button class="b grn" onclick="dlCert('شهادة_جناح_الفصل_${ORD[W.ch]}')">⬇️ حفظ الشهادة</button>
+ <button class="b gold" onclick="goHub()">🔙 رجوع للقاعة المركزية</button></div>`);
+ drawCert($('cert'),W.ch,stars,secs,{wing:1})}
+function showGrandLab(){document.fonts.load('900 40px A').finally(()=>{modal(`<div style="text-align:center"><h2>🏆 الشهادة الكبرى للتجارب</h2><canvas id="cert" width="1600" height="1130" style="width:100%;border-radius:12px;border:3px solid #f2d27a"></canvas><button class="b gold" onclick="dlCert('الشهادة_الكبرى_للتجارب')">⬇️ حفظ الشهادة</button><button class="b dark" onclick="closeM()">رجوع</button></div>`);drawGrand($('cert'),'lab');snd('win')})}
+// ---------- console room (for wings 2..9 until their full set is built)
+function consoleRoom(X){return{title:X.title,steps:null,
+ build(zc){const s=X.build(zc);X.st=s;const pg=grp(2.6,0,zc+.3);pg.rotation.y=-.5;mesh(new THREE.BoxGeometry(.12,1.1,.12),M(0x333333),pg,0,.55,0);const pan=mesh(new THREE.BoxGeometry(1.3,1.0,.08),M(0x1d2433),pg,0,1.35,0);pan.rotation.x=-.35;
+  const scr=scr3(1.2,.22,0,0,0);pg.add(scr.m);scr.m.position.set(0,1.95,.06);scr.m.rotation.x=-.35;s._scr=scr;
+  const btns=[];for(let i=0;i<6;i++){const b=mesh(new THREE.BoxGeometry(.56,.17,.06),M(0xf2d27a,{emissive:0x332200}),pan,-.3+(i%2)*.6,.3-Math.floor(i/2)*.24,.06);const lp=new THREE.Mesh(new THREE.PlaneGeometry(.54,.15),new THREE.MeshBasicMaterial({transparent:true}));lp.position.z=.032;b.add(lp);btns.push({b,lp})}
+  s._draw=()=>{const acts=X.actions(s);btns.forEach((o,i)=>{const a=acts[i];o.b.visible=!!a;if(!a)return;o.b.material.color.setHex(a.dis?0x555555:a.on?0x36d08a:0xf2d27a);o.lp.material.map=tex([a.l],540,150,'#00000000',a.dis?'#999':'#1b1200',40,null);o.lp.material.needsUpdate=true;
+    o.b.userData.hs={label:()=>{const a2=X.actions(s)[i];return a2?(a2.dis?'🚫 '+a2.l:'👆 اضغط: '+a2.l):null},act(){const a2=X.actions(s)[i];if(!a2||a2.dis){snd('no');return}a2.f();s._draw();if(s.note)toast(s.note.replace(/<[^>]+>/g,''),3800)}};if(!PICK.includes(o.b))PICK.push(o.b)});
+   scr.set([X.read(s).slice(0,46)],'#39ff9a')};setTimeout(s._draw,60);return s},
+ checks:X.checks,done:X.done,win:X.win.replace(/<[^>]+>/g,''),q:X.q,meter:s=>X.read(s)}}
+
+function resetWorld(){closeM&&$('modal').classList.remove('on');for(const o of [...scene.children])if(o!==cam&&o!==hemi)scene.remove(o);
+ COL.length=0;INTER.length=0;doors.length=0;roomLights.length=0;ANIM.length=0;PICK.length=0;fanLights.length=0;marker=null;built=false;XP=null;
+ if(WING&&WING.held)WING.held=null;WING=null;if(HAND){HAND.hold.clear();HAND.g.visible=false}$('wchk').style.display='none';$('wdrop').style.display='none';$('xp').style.display='none';$('prompt').style.display='none';
+ cam.clearViewOffset();hemi.intensity=.62;P.vx=P.vz=0}
+function goHub(){resetWorld();CI=9;try{history.replaceState(null,'','#lab')}catch(e){}startHub()}
+function goWing(ch){resetWorld();CI=10+ch;try{history.replaceState(null,'','#w'+ch)}catch(e){}startWing(ch)}
+</script>
+<script>// ===== جناح الفصل الأول: الكهربائية الساكنة (يد اللاعب) =====
+const NAMES={comb:'المشط',balloon:'البالون',glass:'ساق الزجاج',plastic:'ساق البلاستيك',copper:'ساق النحاس',copperH:'ساق النحاس بالمقبض',test:'شحنة الاختبار',el:'الإلكترون'};
+const RUBS={comb:{hair:-1},balloon:{wool:-1,hair:-1},glass:{silk:1},plastic:{wool:-1},copper:{wool:0},copperH:{wool:-1}};
+function signs(parent,n,len){const a=[];for(let k=0;k<n;k++){const p=new THREE.Mesh(new THREE.PlaneGeometry(.06,.06),new THREE.MeshBasicMaterial({map:null,transparent:true}));p.position.set(0,-len/2+len*(k+.5)/n,.045);p.visible=false;parent.add(p);a.push(p)}return a}
+const _sgT={};function sgTex(sg){if(!_sgT[sg])_sgT[sg]=tex([sg>0?'+':'−'],64,64,sg>0?'#c2283a':'#1a3c8a','#fff',58,null);return _sgT[sg]}
+function setSigns(a,sg){a.forEach(p=>{p.visible=!!sg;if(sg)p.material.map=sgTex(sg),p.material.needsUpdate=true})}
+// rod / comb / balloon items
+function mkItem(s,id,x,y,z,kind){const g=grp(x,y,z);let m,len=.7,rot=[-Math.PI/2,0,0],off=[0,0,-.2];
+ if(kind==='comb'){m=mesh(new THREE.BoxGeometry(.05,.24,.012),M(0x2a1d14,{roughness:.4}),g);for(let k=0;k<8;k++)mesh(new THREE.BoxGeometry(.03,.006,.01),M(0x2a1d14),g,.035,-.1+k*.028,0);len=.24;off=[0,0,-.12];g.rotation.z=Math.PI/2}
+ else if(kind==='balloon'){m=mesh(new THREE.SphereGeometry(.15,20,16),M(0xd8344a,{roughness:.3}),g);m.scale.set(1,1.2,1);mesh(new THREE.ConeGeometry(.03,.05,8),M(0xd8344a),g,0,-.19,0).rotation.x=Math.PI;len=.3;rot=[0,0,0];off=[0,.06,-.15]}
+ else{const col={glass:[0xdff3ff,{transparent:true,opacity:.55,roughness:.05}],plastic:[0x1d1d24,{roughness:.3}],copper:[0xd27b3e,{metalness:.7,roughness:.3}],copperH:[0xd27b3e,{metalness:.7,roughness:.3}]}[kind];
+  m=mesh(new THREE.CylinderGeometry(.03,.03,.7,14),M(col[0],col[1]),g);g.rotation.z=Math.PI/2;if(kind==='copperH'){mesh(new THREE.CylinderGeometry(.045,.045,.22,14),M(0x111111,{roughness:.9}),g,0,.3,0)}}
+ const sg=signs(g,kind==='balloon'?3:4,len*.9);const hb=hit(kind==='balloon'?.34:.2,kind==='balloon'?.4:len+.05,.2,0,0,0,g);
+ hs(hb,{label:()=>WING.held?null:'✋ امسك '+NAMES[id],act(){grab(g,id,rot,off);$('wdrop').style.display='block'}});
+ s.items=s.items||{};s.items[id]={g,sg,home:[x,y,z]};s.q=s.q||{};s.q[id]=0;s.r=s.r||{};return g}
+function mkPatch(s,id,label,x,z,col){box(.42,.05,.32,x,.94,z,M(col,{roughness:1}),false);plane(.4,.13,x,.975,z+.2,0,tex([label],220,70,'#fffaf0','#2a2416',38,null)).rotation.x=-Math.PI/2.3;rubSpot(s,id,label,hit(.5,.3,.4,x,1.0,z))}
+function rubSpot(s,id,label,h){hs(h,{hold:true,label:W=>{const it=W.held&&W.held.id;if(!it)return '🖐️ '+label+' · امسك شي حتى تدلكه';const r=RUBS[it]&&RUBS[it][id];if(r===undefined)return '❌ '+NAMES[it]+' ما ينفع ويه '+label;return `🖐️ ادلك ${NAMES[it]} ب${label} (${Math.round(Math.min(1,s.r[it]||0)*100)}%)`},
+ act(dt){if(!dt)return;const it=WING.held&&WING.held.id;if(!it)return;const r=RUBS[it]&&RUBS[it][id];if(r===undefined)return;s.r[it]=(s.r[it]||0)+dt*.9;if(s.r[it]>=1&&!s.q[it]&&r!==0){s.q[it]=r;snd('ok');toast(NAMES[it]+(r<0?' اكتسب إلكترونات ⇒ شحنته سالبة (−)':' فقد إلكترونات ⇒ شحنته موجبة (+)'),3200);s.seen=s.seen||{};s.seen.rub=1}
+  if(s.r[it]>=1&&r===0&&!s.leak){s.leak=1;s.r[it]=0;toast('⚠️ الشحنات تسربت للأرض عن طريق يدك وجسمك! النحاس موصل',3500)}}})}
+function itemSigns(s){for(const id in s.items){setSigns(s.items[id].sg,s.q[id])}}
+function mkHead(x,z,long){const g=grp(x,.9,z);mesh(new THREE.CylinderGeometry(.06,.08,.18,12),M(0xe2b48a),g,0,.09,0);mesh(new THREE.SphereGeometry(.16,20,16),M(0xe2b48a),g,0,.33,0);
+ mesh(new THREE.SphereGeometry(.163,20,12,0,Math.PI*2,0,Math.PI/2.2),M(0x2a1a10,{roughness:1}),g,0,.34,0);const st=[];
+ for(let k=0;k<18;k++){const a=k/18*Math.PI*2,piv=new THREE.Group();piv.position.set(Math.cos(a)*.11,.44,Math.sin(a)*.11);const h=new THREE.Mesh(new THREE.CylinderGeometry(.006,.004,long?.2:.08,4),M(0x2a1a10));h.position.y=(long?.2:.08)/2;piv.add(h);piv.userData.a=a;piv.rotation.set(Math.sin(a)*1.3,0,-Math.cos(a)*1.3);g.add(piv);st.push(piv)}
+ return{g,st,pos:new THREE.Vector3(x,1.35,z)}}
+function mkBits(x,z,n=9){const b=[];for(let k=0;k<n;k++){const p=new THREE.Mesh(new THREE.PlaneGeometry(.05,.04),M(0xffffff,{side:THREE.DoubleSide}));p.rotation.x=-Math.PI/2;const h=[x+(Math.random()-.5)*.35,.912,z+(Math.random()-.5)*.25];p.position.set(...h);p.userData.h=h;p.userData.o=[(Math.random()-.5)*.08,-.05-Math.random()*.05,(Math.random()-.5)*.05];scene.add(p);b.push(p)}return b}
+function bitsFollow(b,tp,on){b.forEach(p=>{const h=p.userData.h,o=p.userData.o;if(on&&tp){p.position.lerp(_v.set(tp.x+o[0],tp.y+o[1],tp.z+o[2]),.25);p.rotation.z+=.1}else{p.position.lerp(_v.set(...h),.2)}})}
+function mkScope(x,z){cyl(.3,.3,.58,x,1.24,z,M(0xcfe8ff,{transparent:true,opacity:.22,roughness:.05}));cyl(.31,.31,.06,x,.93,z,M(0x5a3b22));cyl(.018,.018,.75,x,1.45,z,M(0xd4af37,{metalness:.8,roughness:.3}));
+ const disk=cyl(.14,.14,.03,x,1.83,z,M(0xd4af37,{metalness:.8,roughness:.3}));const lm=M(0xf2d27a,{metalness:.7,emissive:0x221100});const L1=box(.05,.28,.005,x,1.0,z,lm,false),L2=box(.05,.28,.005,x,1.0,z,lm,false);
+ const o={x,z,ang:0,disk,dpos:new THREE.Vector3(x,1.86,z),step(ta){o.ang=lerp(o.ang,ta,.1);[[L1,1],[L2,-1]].forEach(([l,k])=>{l.rotation.z=k*o.ang;l.position.set(x+k*Math.sin(o.ang)*.14,1.08-.14*Math.cos(o.ang),z)})}};return o}
+const mcN=(q,o,e,h)=>mc(q,o,0,e,h);
+// ---------------- experiments ----------------
+const W1=[
+{title:'المشط وقصاصات الورق',steps:['١ امسك المشط','٢ ادلك بيه الشعر','٣ قرّبه من قصاصات الورق','لاحظ: القصاصات تنجذب للمشط'],
+ build(zc){desk(zc,3.2);const s={seen:{}};mkItem(s,'comb',0,.93,zc+.3,'comb');const hd=mkHead(-1,zc,false);rubSpot(s,'hair','الشعر',hit(.4,.3,.4,-1,1.3,zc));s.bits=mkBits(.9,zc);return s},
+ update(s){itemSigns(s);const p=heldIs('comb')?heldPos():null;const on=s.q.comb&&distTo(p,.9,.95,s.bits[0].userData.h[2])<.55;if(on)s.seen.bits=1;bitsFollow(s.bits,p,on)},
+ checks:[['امسك المشط وادلك بيه الشعر',s=>s.q.comb],['قرّب المشط من القصاصات',s=>s.seen.bits]],done:s=>s.seen.bits,win:'المشط اكتسب شحنة بالدلك فجذب قصاصات الورق!',
+ q:[mcN('ليش انجذبت قصاصات الورق للمشط بعد ما دلكناه بالشعر؟',['لأن المشط اكتسب شحنة كهربائية بالدلك','لأن المشط صار مغناطيساً','لأن القصاصات مشحونة من الأصل','بسبب تيار الهواء'],'المشط <b>اكتسب شحنة</b> بالدلك (الدلك يشحن الأجسام) فجذب القصاصات الخفيفة.','شنو سوّى الدلك بالمشط؟')]},
+{title:'البالون والجدار',steps:['١ امسك البالون','٢ ادلكه بالصوف','٣ وجّه على الجدار وألصقه','جرّب: بالون غير مدلوك يطيح'],
+ build(zc){desk(zc,3.2);const s={seen:{},stuck:false};const b=mkItem(s,'balloon',-.4,1.12,zc+.1,'balloon');mkPatch(s,'wool','الصوف',.6,zc+.15,0xd9cbb0);
+  const wx=RW-.2;const spot=plane(.8,.8,wx,1.9,zc,-Math.PI/2,tex(['ألصق','هنا'],256,256,'#3a3326','#f2d27a',60,'#f2d27a'),.2);s.spot=spot;
+  hs(hit(.3,1.2,1.2,wx-.1,1.9,zc),{label:W=>heldIs('balloon')?'🎈 ألصق البالون بالجدار':null,act(){const it=s.items.balloon;drop();$('wdrop').style.display='none';const g=it.g;scene.attach(g);g.position.set(wx-.18,1.9,zc);
+   if(s.q.balloon){s.stuck=true;snd('ok');toast('البالون التصق بالجدار! شحنته السالبة حثّت شحنة موجبة على سطح الجدار القريب فتجاذبا',4200)}else{s.fall=1;snd('no');toast('البالون طاح! لأنه مو مشحون… ادلكه بالصوف أول',3000)}}});return s},
+ update(s){itemSigns(s);const g=s.items.balloon.g;if(s.fall){g.position.y-=.03;if(g.position.y<.15){s.fall=0;g.position.set(...s.items.balloon.home)}}},
+ checks:[['ادلك البالون بالصوف',s=>s.q.balloon],['ألصق البالون بالجدار',s=>s.stuck]],done:s=>s.stuck,win:'البالون المشحون التصق بالجدار!',
+ q:[mcN('البالون المدلوك يلتصق بالجدار لأن:',['شحنته تحث على سطح الجدار شحنة مخالفة فيتجاذبان','الجدار مغناطيس','البالون بيه صمغ','الجاذبية الأرضية'],'البالون السالب يحث شحنة <b>موجبة</b> على سطح الجدار القريب منه فيحصل <b>تجاذب</b>.','الشحنة المخالفة…')]},
+{title:'البالون والشعر',steps:['١ امسك البالون','٢ ادلكه بالصوف','٣ قرّبه من شعر الرأس (بدون لمس)','لاحظ: الشعر يرتفع نحو البالون'],
+ build(zc){desk(zc,3.2);const s={seen:{}};mkItem(s,'balloon',.2,1.12,zc+.15,'balloon');mkPatch(s,'wool','الصوف',.9,zc+.2,0xd9cbb0);s.hd=mkHead(-.8,zc,true);return s},
+ update(s){itemSigns(s);const p=heldIs('balloon')?heldPos():null;const d=distTo(p,-.8,1.4,0+s.hd.g.position.z);const on=s.q.balloon&&d<.6;if(on)s.seen.hair=1;
+  s.hd.st.forEach(pv=>{const a=pv.userData.a;const up=on?.15:1.3;pv.rotation.x=lerp(pv.rotation.x,Math.sin(a)*up,.15);pv.rotation.z=lerp(pv.rotation.z,-Math.cos(a)*up,.15)})},
+ checks:[['ادلك البالون بالصوف',s=>s.q.balloon],['قرّبه من الشعر',s=>s.seen.hair]],done:s=>s.seen.hair,win:'الشعر ارتفع وانجذب للبالون المشحون!',
+ q:[mcN('ارتفاع الشعر نحو البالون المدلوك يدل على:',['حصول تجاذب بين البالون المشحون والشعر','حصول تنافر','إن البالون مغناطيس','إن الشعر موصل جيد'],'البالون المشحون <b>جذب</b> الشعر نحوه.','الشعر انجذب لو ابتعد؟')]},
+{title:'المشط وماء الحنفية',steps:['١ افتح الحنفية (خيط ماء رفيع)','٢ امسك المشط وادلك بيه الشعر','٣ قرّبه من خيط الماء','لاحظ: خيط الماء ينحني نحو المشط'],
+ build(zc){desk(zc,3.2);const s={seen:{},open:false,bend:0};mkItem(s,'comb',-.2,.93,zc+.35,'comb');mkHead(-1.1,zc,false);rubSpot(s,'hair','الشعر',hit(.4,.3,.4,-1.1,1.3,zc));
+  box(.12,.6,.12,.75,2.25,zc-.1,M(0x9aa0a8,{metalness:.8}),false);box(.3,.08,.08,.75,1.98,zc,M(0x9aa0a8,{metalness:.8}),false);box(.5,.12,.5,.75,.96,zc,M(0x8a8f99,{metalness:.5}),false);
+  const dr=[];for(let k=0;k<26;k++){const d=sph(.018,.75,1.9-k*.036,zc+.12,M(0x7fc8ff,{transparent:true,opacity:.85,emissive:0x1a4a8a}));d.visible=false;dr.push(d)}s.dr=dr;
+  const knob=cyl(.05,.05,.05,.75,2.05,zc+.04,M(0xc2283a),Math.PI/2);hs(hit(.25,.25,.25,.75,2.05,zc+.05),{label:()=>s.open?'🚰 سدّ الحنفية':'🚰 افتح الحنفية',act(){s.open=!s.open}});return s},
+ update(s,dt,t){itemSigns(s);const p=heldIs('comb')?heldPos():null;const d=distTo(p,.75,1.45,s.dr[0].position.z);const on=s.open&&s.q.comb&&d<.6;if(on)s.seen.bend=1;s.bend=lerp(s.bend,on?Math.max(-1,Math.min(1,(p.x-.75)*3)):0,.1);
+  s.dr.forEach((d,k)=>{d.visible=s.open;const u=k/25;d.position.x=.75+s.bend*.25*u*u})},
+ checks:[['افتح الحنفية',s=>s.open],['ادلك المشط بالشعر',s=>s.q.comb],['قرّب المشط من خيط الماء',s=>s.seen.bend]],done:s=>s.seen.bend,win:'خيط الماء انحنى نحو المشط المشحون!',
+ q:[mcN('انحناء خيط الماء نحو المشط المدلوك يدل على:',['انجذاب الماء للمشط المشحون','تنافر الماء مع المشط','إن الماء مغناطيس','إن المشط بارد'],'المشط المشحون <b>جذب</b> خيط الماء.','انحنى نحوه لو بعيد عنه؟')]},
+{title:'السجادة والباب',steps:['١ امشِ على السجادة الصوف رايح جاي','٢ راقب شحنة جسمك','٣ المس مقبض الباب المعدني','لاحظ: صعقة خفيفة (تفريغ كهربائي)'],
+ build(zc,z0){const s={seen:{},q:0,lp:null};const t=plane(4,3,0,.02,zc+1.2,0,(()=>{const c=document.createElement('canvas');c.width=512;c.height=384;const x=c.getContext('2d');x.fillStyle='#7a1f22';x.fillRect(0,0,512,384);x.strokeStyle='#e8c873';x.lineWidth=10;x.strokeRect(20,20,472,344);for(let i=0;i<7;i++){x.beginPath();x.arc(256,192,20+i*22,0,7);x.stroke()}return new THREE.CanvasTexture(c)})());t.rotation.x=-Math.PI/2;
+  const dg=grp(-3.2,0,zc-1.5);mesh(new THREE.BoxGeometry(1.3,2.6,.12),M(0x5a3b22),dg,0,1.3,0);const hd=mesh(new THREE.CylinderGeometry(.05,.05,.18,12),M(0xc9ccd2,{metalness:.95,roughness:.15}),dg,.45,1.2,.12);hd.rotation.x=Math.PI/2;colBox(-3.9,-2.5,zc-1.6,zc-1.4);
+  const sp=new THREE.PointLight(0x9fd8ff,0,3,2);sp.position.set(-2.75,1.2,zc-1.2);scene.add(sp);s.sp=sp;
+  hs(hit(.4,.4,.5,-2.75,1.2,zc-1.3),{label:()=>WING.held?null:'✋ المس مقبض الباب',act(){if(s.q>=1){s.spark=1;s.seen.zap=1;s.q=0;snd('no');toast('⚡ طق! صعقة خفيفة: الشحنات اللي جمعها جسمك بالاحتكاك تفرّغت بالمقبض المعدني',4000)}else toast(s.q>0?'شحنة جسمك قليلة… امشِ أكثر على السجادة':'ماكو شي… جسمك مو مشحون، امشِ على السجادة أول',2600)}});return s},
+ update(s,dt){const on=Math.abs(P.x)<2&&Math.abs(P.z-(WING.rooms.find(r=>r.s===s).zc+1.2))<1.5;const sp=Math.hypot(P.vx,P.vz);if(on&&sp>.5)s.q=Math.min(1,s.q+dt*.38);if(s.q>=1)s.seen.walk=1;
+  if(s.spark){s.sp.intensity=8;s.spark=0;s.fl=.25}else if(s.fl>0){s.fl-=dt;s.sp.intensity=s.fl>0?8:0}},
+ meter:s=>'⚡ شحنة جسمك: '+'▮'.repeat(Math.round(s.q*10))+'▯'.repeat(10-Math.round(s.q*10)),
+ checks:[['امشِ على السجادة حتى يتشحن جسمك',s=>s.seen.walk],['المس المقبض المعدني',s=>s.seen.zap]],done:s=>s.seen.zap,win:'شفت التفريغ الكهربائي: صعقة خفيفة!',
+ q:[mcN('الصعقة اللي حسّيت بيها عند لمس المقبض سببها:',['التفريغ الكهربائي للشحنات المكتسبة بالاحتكاك','تيار متناوب بالمقبض','مغناطيس بالباب','حرارة السجادة'],'المشي على السجادة شحن جسمك <b>بالاحتكاك</b>، وعند لمس المعدن حصل <b>تفريغ كهربائي</b>.','شنو صار لشحنات جسمك؟')]},
+{title:'الذرة والأيونات',steps:['الذرة المتعادلة: إلكتروناتها = بروتوناتها','١ انزع إلكتروناً من الذرة ⇒ أيون موجب','٢ رجّعه وأضف إلكتروناً إضافياً ⇒ أيون سالب','الصينية بيها إلكترونات إضافية'],
+ build(zc){desk(zc,3.2);const s={seen:{},n:3};const g=grp(-.2,1.55,zc);for(let k=0;k<6;k++)mesh(new THREE.SphereGeometry(.06,12,10),M(k%2?0x888888:0xd84a3a,{emissive:k%2?0:0x300000}),g,Math.cos(k*1.05)*.07,Math.sin(k*1.7)*.06,Math.sin(k*1.05)*.07);
+  const rings=[0,1,2].map(k=>{const r=mesh(new THREE.TorusGeometry(.45+k*.0,.008,8,48),M(0x9fb8ff,{emissive:0x223366}),g);r.rotation.set(k*1.05,k*.6,0);return r});
+  const es=[0,1,2,3].map(k=>mesh(new THREE.SphereGeometry(.05,12,10),M(0x3a7fff,{emissive:0x1a44aa}),rings[k%3]));s.es=es;s.g=g;
+  box(.5,.04,.35,1.0,.93,zc+.1,M(0x3a3f4a),false);const tr=[0,1,2].map(k=>sph(.045,.85+k*.15,.98,zc+.1,M(0x3a7fff,{emissive:0x1a44aa})));s.tr=tr;s.tn=3;
+  const sc=scr3(1.0,.35,-.2,2.35,zc);s.sc=sc;
+  const eg=grp(0,0,0);s.held=sph(.05,0,0,0,M(0x3a7fff,{emissive:0x1a44aa}));scene.remove(s.held);
+  hs(hit(1,1,1,-.2,1.55,zc),{label:W=>heldIs('el')?'➕ أضف الإلكترون للذرة':W.held?null:(s.n>0?'✋ انزع إلكتروناً من الذرة':null),act(){if(heldIs('el')){drop();s.n++;s.held.visible=false;snd('ok');s.upd()}else if(s.n>0){s.n--;grab(s.held,'el');s.held.visible=true;$('wdrop').style.display='none';s.upd()}}});
+  hs(hit(.6,.3,.5,1.0,1.0,zc+.1),{label:W=>heldIs('el')?'↩️ حط الإلكترون بالصينية':W.held?null:(s.tn>0?'✋ خذ إلكتروناً من الصينية':null),act(){if(heldIs('el')){drop();s.tn++;s.held.visible=false}else if(s.tn>0){s.tn--;grab(s.held,'el');s.held.visible=true;$('wdrop').style.display='none'}s.upd()}});
+  s.upd=()=>{const ion=s.n<3?'أيون موجب (+)':s.n>3?'أيون سالب (−)':'ذرة متعادلة';if(s.n<3)s.seen.pos=1;if(s.n>3)s.seen.neg=1;sc.set([`p⁺ = 3   e⁻ = ${s.n}`,ion==='ذرة متعادلة'?'NEUTRAL':s.n<3?'+ ION':'− ION'],s.n===3?'#39ff9a':s.n<3?'#ff7a7a':'#7fb2ff');s.tr.forEach((t,k)=>t.visible=k<s.tn);if(ion!=='ذرة متعادلة')toast('صار عندك: '+ion,2200)};setTimeout(s.upd,50);return s},
+ update(s,dt,t){s.g.rotation.y=t*.25;s.es.forEach((e,k)=>{e.visible=k<s.n;const a=t*1.6+k*2.1+(k>2?Math.PI:0);e.position.set(Math.cos(a)*.45,Math.sin(a)*.45,0)})},
+ checks:[['اصنع أيوناً موجباً (انزع إلكتروناً)',s=>s.seen.pos],['اصنع أيوناً سالباً (أضف إلكتروناً)',s=>s.seen.neg]],done:s=>s.seen.pos&&s.seen.neg,win:'صنعت أيوناً موجباً وأيوناً سالباً!',
+ q:[mcN('ذرة متعادلة فقدت إلكتروناً تصبح:',['أيوناً موجباً','أيوناً سالباً','ذرة متعادلة','نيوتروناً'],'عدد البروتونات صار أكبر ⇒ <b>أيون موجب</b>.','شنو صار أكثر: البروتونات لو الإلكترونات؟')]},
+{title:'التجاذب والتنافر',steps:['ساق زجاج مشحون (+) معلّق بخيط','١ ادلك ساق زجاج ثاني بالحرير وقرّبه','٢ ادلك ساق البلاستيك بالصوف وقرّبه','لاحظ: المتشابهة تتنافر والمختلفة تتجاذب'],
+ build(zc){desk(zc,3.6);const s={seen:{},rot:0};cyl(.03,.03,1.3,-1.3,1.55,zc-.2,M(0x333333));box(.9,.04,.04,-.9,2.2,zc-.2,M(0x333333),false);cyl(.003,.003,.5,-.5,1.95,zc-.2,M(0xffffff));
+  const hg=grp(-.5,1.7,zc-.2);mesh(new THREE.CylinderGeometry(.028,.028,.7,14),M(0xdff3ff,{transparent:true,opacity:.6}),hg).rotation.z=Math.PI/2;const hsg=signs(hg,4,.6);hsg.forEach(p=>{p.parent.remove(p);p.position.set(-.27+hsg.indexOf(p)*.18,0,.04);hg.add(p)});setSigns(hsg,1);s.hg=hg;
+  mkItem(s,'glass',.4,.95,zc+.35,'glass');mkItem(s,'plastic',.4,.95,zc+.05,'plastic');mkPatch(s,'silk','الحرير',1.25,zc+.35,0xf3d6e6);mkPatch(s,'wool','الصوف',1.25,zc-.1,0xd9cbb0);return s},
+ update(s){itemSigns(s);const p=heldPos();const id=WING.held&&WING.held.id;const end=new THREE.Vector3(-.5+Math.cos(s.rot)*.35,1.7,s.hg.position.z-Math.sin(s.rot)*.35);let tr=0;
+  if(p&&s.q[id]&&distTo(p,end.x,end.y,end.z)<.5){tr=s.q[id]>0?-.7:.6;if(s.q[id]>0)s.seen.rep=1;else s.seen.att=1}s.rot=lerp(s.rot,tr,.08);s.hg.rotation.y=s.rot},
+ checks:[['قرّب زجاج مشحون ⇒ تنافر',s=>s.seen.rep],['قرّب بلاستيك مشحون ⇒ تجاذب',s=>s.seen.att]],done:s=>s.seen.rep&&s.seen.att,win:'شفت التنافر مع الشحنة المشابهة والتجاذب مع المخالفة!',
+ q:[mcN('ساق زجاج مدلوك بالحرير قرّبناه من ساق زجاج مشحون معلّق، الساق المعلّق:',['ابتعد (تنافر)','اقترب (تجاذب)','ما تحرك'],'كلاهما موجب ⇒ <b>تنافر</b>.','الشحنات المتشابهة…')]},
+{title:'الشحن بالحث',steps:['١ ادلك ساق البلاستيك بالصوف (−)','٢ قرّبه من الكرة المعدنية بدون لمس','٣ والساق قريبة: المس الكرة بإصبعك (تأريض)','٤ أبعد الساق ⇒ الكرة تبقى مشحونة (+)'],
+ build(zc){desk(zc,3.2);const s={seen:{},ball:0,pend:false};cyl(.04,.04,.6,-.4,1.2,zc,M(0x1d1d24));cyl(.12,.12,.04,-.4,.92,zc,M(0x1d1d24));const b=sph(.2,-.4,1.65,zc,M(0xc9ccd2,{metalness:.85,roughness:.2}));
+  const mk=[];for(let k=0;k<8;k++){const a=k/8*Math.PI*2,p=new THREE.Mesh(new THREE.PlaneGeometry(.07,.07),new THREE.MeshBasicMaterial({transparent:true}));p.position.set(-.4+Math.cos(a)*.215,1.65+Math.sin(a)*.215,zc+.06);p.visible=false;scene.add(p);mk.push([p,a])}s.mk=mk;
+  mkItem(s,'plastic',.6,.95,zc+.35,'plastic');mkPatch(s,'wool','الصوف',1.2,zc+.2,0xd9cbb0);
+  hs(hit(.5,.5,.5,-.4,1.65,zc),{label:W=>heldIs('plastic')&&s.near?'👆 المس الكرة بإصبعك (تأريض) والساق قريبة':W.held?null:'👆 المس الكرة بإصبعك',act(){if(s.near&&s.q.plastic<0){s.pend=true;s.seen.gr=1;snd('clue');toast('الإلكترونات السالبة بالكرة تنافرت مع الساق وهربت للأرض عن طريق إصبعك',3800)}else{s.ball=0;s.pend=false;toast(s.ball?'الكرة تفرّغت':'المست الكرة… ماكو تغيير',2000)}}});return s},
+ update(s){itemSigns(s);const p=heldIs('plastic')?heldPos():null;s.near=!!(p&&s.q.plastic&&distTo(p,-.4,1.65,s.mk[0][0].position.z)<.6);if(s.near)s.seen.near=1;
+  if(!s.near&&s.pend){s.pend=false;s.ball=1;snd('ok');toast('الكرة صارت مشحونة بشحنة موجبة (+) مخالفة لشحنة الساق!',3500)}
+  s.mk.forEach(([m,a])=>{let sg=0;if(s.ball)sg=1;else if(s.near){sg=Math.cos(a)>0?1:(s.pend?0:-1)}m.visible=!!sg;if(sg){m.material.map=sgTex(sg);m.material.needsUpdate=true}})},
+ checks:[['ادلك الساق وقرّبه من الكرة',s=>s.seen.near],['المس الكرة بإصبعك والساق قريبة',s=>s.seen.gr],['أبعد الساق: الكرة مشحونة (+)',s=>s.ball]],done:s=>s.ball,win:'شحنت الكرة بالحث: صارت موجبة بدون ما الساق يلمسها!',
+ q:[mcN('بالشحن بالحث، الكرة اكتسبت شحنة:',['مخالفة لشحنة الساق (موجبة)','مشابهة لشحنة الساق (سالبة)','متعادلة'],'بالحث الجسم يكتسب شحنة <b>مخالفة</b> لشحنة الجسم المؤثر.','الإلكترونات هربت للأرض…')]},
+{title:'الكشاف الكهربائي',steps:['الكشاف مشحون بشحنة سالبة (−)','١ ادلك ساق البلاستيك (−) وقرّبه ⇒ يزداد الانفراج','٢ ادلك ساق الزجاج (+) وقرّبه ⇒ يقلّ الانفراج','الزيادة تعني نفس نوع الشحنة'],
+ build(zc){desk(zc,3.6);const s={seen:{}};s.sc=mkScope(-.6,zc);mkItem(s,'plastic',.3,.95,zc+.4,'plastic');mkItem(s,'glass',.3,.95,zc+.1,'glass');mkPatch(s,'wool','الصوف',1.2,zc+.4,0xd9cbb0);mkPatch(s,'silk','الحرير',1.2,zc-.05,0xf3d6e6);return s},
+ update(s){itemSigns(s);const p=heldPos(),id=WING.held&&WING.held.id;let ta=.4;if(p&&s.q[id]&&distTo(p,s.sc.dpos.x,s.sc.dpos.y,s.sc.dpos.z)<.6){if(s.q[id]<0){ta=.75;s.seen.same=1}else{ta=.12;s.seen.opp=1}}s.sc.step(ta)},
+ checks:[['قرّب ساقاً سالباً ⇒ زاد الانفراج',s=>s.seen.same],['قرّب ساقاً موجباً ⇒ قلّ الانفراج',s=>s.seen.opp]],done:s=>s.seen.same&&s.seen.opp,win:'عرفت نوع الشحنة بالكشاف!',
+ q:[mcN('كشاف مشحون بشحنة سالبة، قرّبنا من قرصه ساقاً فقلّ انفراج ورقتيه، شحنة الساق:',['موجبة','سالبة'],'قلّ الانفراج ⇒ شحنة <b>مخالفة</b> ⇒ موجبة.','زاد لو قلّ؟',)]},
+{title:'شحن الكشاف بالتماس',steps:['١ ادلك ساق البلاستيك بالصوف','٢ المس قرص الكشاف بالساق','٣ أبعد الساق','لاحظ: الورقتان تبقى منفرجة'],
+ build(zc){desk(zc,3.2);const s={seen:{},ch:0};s.sc=mkScope(-.6,zc);mkItem(s,'plastic',.4,.95,zc+.35,'plastic');mkPatch(s,'wool','الصوف',1.2,zc+.2,0xd9cbb0);
+  hs(hit(.35,.2,.35,-.6,1.86,zc),{label:W=>heldIs('plastic')?(s.q.plastic?'👇 المس القرص بالساق':'👇 المس القرص (الساق مو مشحون)'):W.held?null:(s.ch?'👆 المس القرص بإصبعك (تأريض)':null),act(){if(heldIs('plastic')){if(s.q.plastic){s.ch=-1;s.seen.t=1;snd('ok');toast('انتقلت شحنات سالبة من الساق للكشاف بالتماس',3000)}else toast('الساق مو مشحون، ادلكه أول',2000)}else{s.ch=0;toast('الكشاف تفرّغ (تأريض)',2000)}}});return s},
+ update(s){itemSigns(s);const p=heldIs('plastic')?heldPos():null;const near=p&&s.q.plastic&&distTo(p,s.sc.dpos.x,s.sc.dpos.y,s.sc.dpos.z)<.55;if(s.ch&&!near&&s.seen.t)s.seen.away=1;s.sc.step(s.ch?.6:(near?.4:0))},
+ checks:[['ادلك الساق بالصوف',s=>s.q.plastic],['المس القرص بالساق',s=>s.seen.t],['أبعد الساق: الكشاف مشحون',s=>s.ch&&s.seen.away]],done:s=>s.ch&&s.seen.away,win:'شحنت الكشاف بالتماس!',
+ q:[mcN('بالشحن بالتماس، شحنة الكشاف تكون:',['مشابهة لشحنة الساق','مخالفة لشحنة الساق','صفراً'],'بالتماس تنتقل الشحنة نفسها ⇒ <b>مشابهة</b>.','بالتماس شنو ينتقل؟')]},
+{title:'شحن الكشاف بالحث',steps:['١ ادلك ساق البلاستيك (−) وقرّبه من القرص','٢ والساق قريبة: المس القرص بإصبعك','٣ أبعد الساق','لاحظ: الكشاف صار مشحوناً بشحنة موجبة'],
+ build(zc){desk(zc,3.2);const s={seen:{},ch:0,pend:false};s.sc=mkScope(-.6,zc);mkItem(s,'plastic',.4,.95,zc+.35,'plastic');mkPatch(s,'wool','الصوف',1.2,zc+.2,0xd9cbb0);
+  hs(hit(.35,.2,.35,-.6,1.86,zc),{label:W=>(s.near?'👆 المس القرص بإصبعك (تأريض)':heldIs('plastic')?null:(W.held?null:'👆 المس القرص بإصبعك')),act(){if(s.near){s.pend=true;s.seen.gr=1;snd('clue');toast('الإلكترونات تنافرت مع الساق وهربت للأرض عن طريق إصبعك',3500)}else{s.ch=0;toast('ماكو تغيير',1500)}}});return s},
+ update(s){itemSigns(s);const p=heldIs('plastic')?heldPos():null;s.near=!!(p&&s.q.plastic&&distTo(p,s.sc.dpos.x,s.sc.dpos.y,s.sc.dpos.z)<.65);if(s.near)s.seen.near=1;
+  if(!s.near&&s.pend){s.pend=false;s.ch=1;snd('ok');toast('الكشاف صار مشحوناً بشحنة موجبة (+) والورقتان منفرجتان!',3500)}s.sc.step(s.ch?.6:(s.near&&!s.pend?.45:0))},
+ checks:[['قرّب الساق المشحون من القرص',s=>s.seen.near],['المس القرص بإصبعك والساق قريبة',s=>s.seen.gr],['أبعد الساق: الكشاف مشحون',s=>s.ch]],done:s=>s.ch,win:'شحنت الكشاف بالحث!',
+ q:[mcN('بالشحن بالحث، شحنة الكشاف تكون:',['مخالفة لشحنة الساق','مشابهة لشحنة الساق'],'بالحث: شحنة <b>مخالفة</b> لشحنة الجسم المؤثر.','الإلكترونات راحت وين؟')]},
+{title:'الموصلات والعوازل',steps:['١ امسك ساق النحاس بإيدك وادلكه بالصوف وقرّبه من القصاصات','٢ جرّب ساق النحاس اللي بيه مقبض عازل','لاحظ الفرق!'],
+ build(zc){desk(zc,3.6);const s={seen:{}};mkItem(s,'copper',.3,.95,zc+.4,'copper');mkItem(s,'copperH',.3,.95,zc+.05,'copperH');mkPatch(s,'wool','الصوف',1.25,zc+.25,0xd9cbb0);s.bits=mkBits(-.9,zc);return s},
+ update(s){itemSigns(s);if(s.leak)s.seen.leak=1;const p=heldIs('copperH')?heldPos():null;const on=s.q.copperH&&distTo(p,-.9,.95,s.bits[0].userData.h[2])<.55;if(on)s.seen.att=1;bitsFollow(s.bits,p,on)},
+ checks:[['ادلك ساق النحاس وهو بإيدك مباشرة',s=>s.seen.leak],['اشحن ساق النحاس ذو المقبض العازل واجذب القصاصات',s=>s.seen.att]],done:s=>s.seen.leak&&s.seen.att,win:'النحاس موصل: يحتاج مقبضاً عازلاً حتى تبقى الشحنة!',
+ q:[mcN('ليش ساق النحاس اللي مسكناه بإيدنا مباشرة ما جذب القصاصات؟',['لأن الشحنات تسربت للأرض عن طريق اليد والجسم','لأن النحاس مادة عازلة','لأن الصوف رطب','لأن القصاصات ثقيلة'],'النحاس <b>موصل</b>، فالشحنات <b>تسربت</b> عبر يدك وجسمك للأرض.','النحاس موصل لو عازل؟')]},
+{title:'قانون كولوم',steps:['F = k q₁ q₂ / r²','١ لاحظ القوة عند r = 0.1m','٢ بعّد الكرة إلى 0.2m','٣ ضاعف الشحنة q₁ ولاحظ'],
+ build(zc){desk(zc,3.6);const s={seen:{},r:1,q1:1};box(2.4,.04,.08,0,.96,zc,M(0x8a6a3a),false);const a=sph(.13,-.9,1.12,zc,M(0x2a62c9,{metalness:.5}));const b=sph(.13,-.6,1.12,zc,M(0xc2283a,{metalness:.5}));s.b=b;s.a=a;
+  const sc=scr3(1.2,.35,0,1.75,zc-.3);s.sc=sc;const tick=k=>plane(.25,.1,-.9+.3*k,.985,zc+.1,0,tex([(k/10).toFixed(1)+'m'],120,50,'#fffaf0','#2a2416',34,null)).rotation.x=-Math.PI/2;[1,2,3].forEach(tick);
+  const btn=(x,lb,f)=>{const m=box(.3,.12,.2,x,1.0,zc+.35,M(0xf2d27a),false);plane(.28,.1,x,1.065,zc+.35,0,tex([lb],200,70,'#f2d27a','#1b1200',36,null)).rotation.x=-Math.PI/2;hs(m,{label:()=>WING.held?null:'👆 '+lb,act(){f();s.upd();snd('clue')}})};
+  btn(-.4,'قرّب ⬅',()=>{s.r=Math.max(1,s.r-1)});btn(.0,'بعّد ➡',()=>{s.r=Math.min(3,s.r+1)});btn(.45,'q₁ × 2',()=>{s.q1=s.q1===1?2:1});
+  s.upd=()=>{const r=s.r/10,F=9e9*s.q1*1e-6*1e-6/(r*r);s.F=F;s.b.position.x=-.9+.3*s.r;s.a.scale.setScalar(s.q1===2?1.25:1);sc.set([`q₁=${s.q1}µC  q₂=1µC  r=${r.toFixed(1)}m`,`F = ${F.toFixed(3)} N`],'#39ff9a');
+   if(s.r===1&&s.q1===1)s.seen.r1=1;if(s.r===2&&s.q1===1)s.seen.r2=1;if(s.q1===2)s.seen.q2=1};setTimeout(s.upd,50);return s},
+ checks:[['اقرأ القوة عند 0.1m',s=>s.seen.r1],['بعّد الكرة إلى 0.2m واقرأ',s=>s.seen.r2],['ضاعف q₁ ولاحظ القوة',s=>s.seen.q2]],done:s=>s.seen.r1&&s.seen.r2&&s.seen.q2,win:'شفت: البعد ضعف ⇒ القوة ربع، والشحنة ضعف ⇒ القوة ضعف!',
+ meter:s=>'F = '+(s.F||0).toFixed(3)+' N',
+ q:[nm('من التجربة: القوة عند '+L('r = 0.1m')+' كانت '+L('0.9N')+'. كم تصير عند '+L('r = 0.2m')+'؟','N',0.225,L('F = 0.9 / 4 = 0.225N')+' لأن القوة تتناسب عكسياً مع مربع البعد.','البعد صار ضعف ⇒ القوة ÷ 4')]},
+{title:'المجال الكهربائي',steps:['حول الكرة شحنة موجبة كبيرة','١ امسك شحنة الاختبار (+)','٢ حطها بالأماكن الأربعة حول الكرة','لاحظ اتجاه القوة: خارج من الشحنة الموجبة'],
+ build(zc){desk(zc,3.2);const s={seen:{},placed:new Set()};const C0=new THREE.Vector3(0,1.4,zc);sph(.22,0,1.4,zc,M(0xc2283a,{emissive:0x400000}));cyl(.03,.03,.45,0,1.12,zc,M(0x333333));
+  const tc=grp(1.0,1.0,zc+.4);mesh(new THREE.SphereGeometry(.05,12,10),M(0xff7a7a,{emissive:0x551111}),tc);const th=hit(.2,.2,.2,0,0,0,tc);hs(th,{label:()=>WING.held?null:'✋ امسك شحنة الاختبار (+)',act(){grab(tc,'test',[0,0,0],[0,.02,-.1]);$('wdrop').style.display='block'}});s.tc=tc;
+  const lines=[];for(let k=0;k<12;k++){const a=k/12*Math.PI*2;const l=cyl(.006,.006,.6,0,1.4,zc,M(0xf2d27a,{emissive:0x886600}));l.position.set(Math.cos(a)*.55,1.4+Math.sin(a)*.55,zc);l.rotation.z=a-Math.PI/2;l.visible=false;lines.push(l)}s.lines=lines;
+  [[.7,0],[-.7,0],[0,.6],[0,-.38]].forEach(([dx,dy],i)=>{const rp=new THREE.Mesh(new THREE.TorusGeometry(.07,.01,8,20),M(0x39ff9a,{emissive:0x116633}));rp.position.set(dx,1.4+dy,zc);scene.add(rp);const ar=new THREE.Group();const sh=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.22,8),M(0xff3322,{emissive:0x551100}));sh.position.y=.11;const hd=new THREE.Mesh(new THREE.ConeGeometry(.035,.08,10),M(0xff3322,{emissive:0x551100}));hd.position.y=.26;ar.add(sh,hd);ar.position.copy(rp.position);ar.rotation.z=Math.atan2(dy,dx)-Math.PI/2;ar.visible=false;scene.add(ar);
+   hs(hit(.22,.22,.22,dx,1.4+dy,zc),{label:()=>heldIs('test')&&!s.placed.has(i)?'📍 حط شحنة الاختبار هنا':null,act(){s.placed.add(i);ar.visible=true;rp.material.color.setHex(0x888888);snd('ok');toast('القوة على شحنة الاختبار باتجاه السهم: مبتعدة عن الشحنة الموجبة',2600);if(s.placed.size===4){lines.forEach(l=>l.visible=true);toast('هذي خطوط المجال: خارجة من الشحنة الموجبة',3000)}}})});return s},
+ checks:[['امسك شحنة الاختبار',s=>s.placed.size>0||heldIs('test')],['حطها بالأماكن الأربعة',s=>s.placed.size===4]],done:s=>s.placed.size===4,win:'رسمت خطوط المجال الكهربائي حول الشحنة الموجبة!',
+ meter:s=>'📍 '+s.placed.size+' / 4',
+ q:[mcN('اتجاه المجال الكهربائي حول شحنة موجبة يكون:',['خارجاً منها (مبتعداً عنها)','داخلاً إليها','دائرياً حولها'],'خطوط المجال <b>تخرج</b> من الشحنة الموجبة.','السهم كان يأشر وين؟')]}
+];
+const WINGS=[W1,...[1,2,3,4,5,6,7,8].map(i=>[consoleRoom(EXP[i])])];
+</script>
 <script>
 const $=id=>document.getElementById(id);
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'];
@@ -410,8 +947,10 @@ function toast(t,ms=2200){const e=$('toast');e.innerHTML=t;e.style.opacity=1;cle
 function renderCity(){
  const n=Object.keys(S.done).length,tot=Object.values(S.done).reduce((a,d)=>a+d.stars,0);
  $('grand').innerHTML=`<div style="font-size:46px">🏆</div><div class="t"><b>الشهادة الكبرى · وسام المحقق الأول</b><span>حل قضايا البنايات التسع كلها حتى تفتح الشهادة الذهبية · ${n} من 9 بنايات · ⭐ ${tot} من 27</span><div class="pg"><i style="width:${n/9*100}%"></i></div></div><button ${n<9?'disabled':''} onclick="showGrand()">${n<9?'🔒':'🎓'} الشهادة</button>`;
- $('city').innerHTML=CH.map((c,i)=>{const d=S.done[i];return `<div class="bd ${d?'done':''}" style="--c:${c.col}"><div class="ic">${c.ic}</div><div class="k">🏢 بناية الفصل ${ORD[i]}</div><b>${c.n}</b><div class="cs">🗂️ ${c.title}</div>
- <div class="rw"><div class="sr">${d?'★'.repeat(d.stars)+'<i>'+'★'.repeat(3-d.stars)+'</i>':'<i>★★★</i>'}</div></div>
+ const lb=S.lab;$('city').innerHTML=`<div class="bd ${lb?'done':''}" style="--c:#d49a1a;grid-column:1/-1"><div class="ic">🔬</div><div class="k">🏢 بناية تجارب المنهج</div><b>مختبر التجارب الكبير</b><div class="cs">🧪 قاعة مركزية بـ ٩ أبواب · كل باب جناح تجارب فصل تسويها بإيدك</div>
+ <div class="rw"><div style="font-size:14px;color:#fff">🚪 أجنحة منجزة: ${Object.keys(S.wing||{}).length} من 9</div></div>
+ <div class="rw"><button class="go" onclick="enter(9)">🔬 ادخل المختبر</button></div></div>`+CH.map((c,i)=>{const d=S.done[i];return `<div class="bd ${d?'done':''}" style="--c:${c.col}"><div class="ic">${c.ic}</div><div class="k">🏢 بناية الفصل ${ORD[i]}</div><b>${c.n}</b><div class="cs">🗂️ ${c.title}</div>
+ <div class="rw"><div class="sr">${d?'★'.repeat(d.stars)+'<i>'+'★'.repeat(3-d.stars)+'</i>':'<i>★★★</i>'}</div>${d&&d.best?`<div style="font-size:13px;color:#fff">⏱️ أفضل وقت ${fmtT(d.best)}</div>`:''}</div>
  <div class="rw"><button class="go" onclick="enter(${i})">${d?'🔁 العب مرة ثانية':'🔦 ادخل البناية'}</button>${d?`<button class="ct" onclick="showCert(${i})">🎓 شهادتي</button>`:''}</div></div>`}).join('')}
 renderCity();
 function needName(){const n=$('pname').value.trim();if(n.length<3){$('pname').focus();$('pname').placeholder='اكتب اسمك أولاً ✍️';$('pname').scrollIntoView({block:'center'});toast('✍️ اكتب اسمك أولاً حتى يطلع على الشهادة');return null}S.name=n;save();return n}
@@ -445,8 +984,15 @@ function plane(w,h,x,y,z,ry,t,emis=0){const m=new THREE.Mesh(new THREE.PlaneGeom
 function gauge(lbl,col='#1a3c8a'){const c=document.createElement('canvas');c.width=256;c.height=200;const x=c.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,256,200);x.strokeStyle='#333';x.lineWidth=6;x.strokeRect(3,3,250,194);
  x.beginPath();x.arc(128,150,95,Math.PI*1.15,Math.PI*1.85);x.stroke();for(let i=0;i<=10;i++){const a=Math.PI*(1.15+.07*i);x.beginPath();x.moveTo(128+Math.cos(a)*95,150+Math.sin(a)*95);x.lineTo(128+Math.cos(a)*80,150+Math.sin(a)*80);x.stroke()}
  x.strokeStyle='#c2283a';x.lineWidth=5;x.beginPath();x.moveTo(128,150);x.lineTo(128+Math.cos(Math.PI*1.4)*88,150+Math.sin(Math.PI*1.4)*88);x.stroke();x.fillStyle=col;x.font='900 46px A';x.textAlign='center';x.fillText(lbl,128,190);return new THREE.CanvasTexture(c)}
+// ---------- lab stage
+const LABC={lab:1,n:'تجارب المنهج',ic:'🔬',col:'#d49a1a',title:'مختبر التجارب الكبير',
+ story:'بهالبناية <b>تجارب المنهج كلها</b>: تسع غرف، بكل غرفة تجربة من فصل. اقرأ الأدلة، سوّ التجربة بإيدك، وجاوب سؤالها حتى ينفتح الباب.<br>بالقاعة الأخيرة ينتظرك <b>كأس المختبر</b> 🏆',
+ rooms:EXP.map((X,i)=>({sign:X.title,exp:X,chap:i,clues:CH[i].rooms[X.room].clues,steps:X.q})),
+ fin:{sign:'قاعة التتويج',prop:'trophy',lab:'🏆 استلم كأس المختبر',culName:'٩ تجارب منجزة 🔬'}};
+function xOf(k){const r=C.rooms[k];return r.exp||(!C.lab&&EXP[CI]&&EXP[CI].room===k?EXP[CI]:null)}
+function bname(ci){ci=ci==null?CI:ci;return ci===9?'بناية تجارب المنهج':'بناية الفصل '+ORD[ci]}
 // ---------- world
-const RW=6,RD=12,H=4,NR=6;
+const RW=6,RD=12,H=4;let NR=6;
 let C,CI=-1;const doors=[],roomLights=[],INTER=[],ANIM=[];let built=false,marker,fanLights=[];
 function desk(z,w=3,col=0x4a3220){return box(w,.9,1.2,0,.45,z,M(col))}
 // ----- PROPS (z = center of desk/prop)
@@ -522,6 +1068,7 @@ const PROPS={
   rods.forEach(([n,c,m],k)=>{const r=cyl(.05,.05,.7,-1.6+k*.64,.95,z,M(c,{metalness:m,roughness:.35,transparent:n==='زجاج',opacity:n==='زجاج'?.6:1}),0,Math.PI/2);r.rotation.y=Math.PI/2;const t=plane(.5,.2,-1.6+k*.64,.92,z+.45,0,tex([n],256,100,'#fffaf0','#2a2416',44,null));t.rotation.x=-Math.PI/2.4});
   cyl(.16,.16,.5,1.75,1.15,z-.3,M(0xc2283a));sph(.16,-1.7,1.25,z-.35,M(0xffffff,{emissive:0x000000,transparent:true,opacity:.85}))},
  meters(z){desk(z,4);box(.5,.4,.3,-.8,1.1,z,M(0xeeeeee),false);plane(.4,.3,-.8,1.1,z+.16,0,tex(['#A','أميتر'],256,200,'#fff','#1a3c8a',60));box(.5,.4,.3,.8,1.1,z,M(0xeeeeee),false);plane(.4,.3,.8,1.1,z+.16,0,tex(['#V','فولطميتر'],256,200,'#fff','#b3261e',60))},
+ trophy(z){box(1.2,1.0,1.2,0,.5,z,M(0x2b2f3d));const g=grp(0,1.0,z);const gm=M(0xf2c84a,{metalness:.9,roughness:.25,emissive:0x553a00});mesh(new THREE.CylinderGeometry(.35,.12,.5,24),gm,g,0,.55,0);mesh(new THREE.CylinderGeometry(.06,.06,.3,12),gm,g,0,.2,0);mesh(new THREE.CylinderGeometry(.25,.25,.06,24),gm,g,0,.05,0);[-1,1].forEach(k=>{const h=mesh(new THREE.TorusGeometry(.14,.03,8,20,Math.PI),gm,g,k*.38,.6,0);h.rotation.z=k*-Math.PI/2});const l=new THREE.PointLight(0xffd27a,1.5,5,2);l.position.set(0,2.2,z+.8);scene.add(l);ANIM.push(t=>g.rotation.y=t*.8)},
  safe(z){box(1.2,1.4,1,0,.7,z-1.5,M(0x2d3238,{metalness:.6,roughness:.4}));cyl(.25,.25,.08,0,.85,z-.98,M(0xb0b4bb,{metalness:.9,roughness:.2}),Math.PI/2);plane(1.1,.5,0,1.65,z-1,0,tex(['#الرمز = فرق الجهد (V)'],600,240,'#fffaf0','#b3261e',46))}
 };
 const PROP_FLOOR={generator:1,tower:1,barrels:1,windmill:1,solar:1,safe:1};
@@ -533,7 +1080,7 @@ function build(){
  box(.3,H,L,-RW,H/2,-L/2,wall);box(.3,H,L,RW,H/2,-L/2,wall);box(RW*2,H,.3,0,H/2,.15,wall);box(RW*2,H,.3,0,H/2,-L,wall);
  // skirting strip in chapter color
  [-RW+.16,RW-.16].forEach(x=>box(.02,.12,L,x,.3,-L/2,M(col,{emissive:col,emissiveIntensity:.25}),false));
- const names=['المدخل',...C.rooms.map(r=>r.sign),C.fin.sign];
+ const names=['المدخل',...C.rooms.map((r,k)=>r.sign+(xOf(k)?' 🔬':'')),C.fin.sign];
  for(let i=0;i<NR;i++){const z0=-i*RD;
   const pl=new THREE.PointLight(0xffd9a0,0,15,1.6);pl.position.set(0,H-.4,z0-RD/2);scene.add(pl);roomLights.push(pl);
   const lamp=cyl(.35,.5,.25,0,H-.15,z0-RD/2,M(0x222222,{emissive:0x000000}));pl.userData.lamp=lamp;
@@ -546,18 +1093,19 @@ function build(){
  roomLights[0].intensity=.6;
  // lobby
  desk(-6,2.4);const folder=plane(.7,.5,0,.92,-5.9,0,tex(['#ملف القضية','📁 سري'],512,360,'#e8c873','#3a2508',44),0);folder.rotation.x=-Math.PI/2;
- plane(3.4,2.1,-RW+.17,2.2,-6,Math.PI/2,tex(['#لوحة التحقيق','بناية الفصل '+ORD[CI]+': '+C.n,'#'+C.title,'المشتبه به: ؟؟؟'],1024,640,'#2b3d2b','#eef5e6',50,C.col),.15);
+ plane(3.4,2.1,-RW+.17,2.2,-6,Math.PI/2,tex(['#لوحة التحقيق',bname()+': '+C.n,'#'+C.title,C.lab?'المهمة: ٩ تجارب':'المشتبه به: ؟؟؟'],1024,640,'#2b3d2b','#eef5e6',50,C.col),.15);
  plane(2.8,1.7,RW-.17,2.2,-6,-Math.PI/2,tex(['#قواعد المحقق','🔍 اقرأ كل الأدلة بالغرفة','🧩 حل اللغز يفتح الباب','📒 كل دليل ينحفظ بدفترك'],900,560,'#fffaf0','#2a2416',48),.1);
  INTER.push({p:[0,-5.2],r:2.3,lab:'📁 افتح ملف القضية',act:caseFile,id:'case'});
  // puzzle rooms
  C.rooms.forEach((rm,k)=>{const i=k+1,z0=-i*RD,zc=z0-5.4;
-  (PROPS[rm.prop]||PROPS.meter)(zc);
-  INTER.push({p:[0,zc+1.2],r:2.3,lab:rm.lab,act:()=>roomPuzzle(k),id:'lock'+k});
+  const X=xOf(k);if(X)X.st=X.build(zc);else (PROPS[rm.prop]||PROPS.meter)(zc);
+  INTER.push({p:[0,zc+1.2],r:2.3,lab:X?'🔬 سوّ التجربة: '+X.title:rm.lab,act:()=>roomPuzzle(k),id:'lock'+k,zc});
   const spots=[[RW-.17,z0-4,-Math.PI/2,1],[-RW+.17,z0-4.6,Math.PI/2,-1],[RW-.17,z0-8.4,-Math.PI/2,1]];
   rm.clues.forEach((c,j)=>{const [x,z,ry,s]=spots[j];plane(2.8,1.8,x,2.1,z,ry,tex(['#'+c.t,...c.s],1000,640,'#fffaf0','#2a2416',46,C.col),.08);
    INTER.push({p:[x-s*1.25,z],r:2.1,lab:'📜 اقرأ: '+c.t,act:()=>readClue(k,j),id:'c'+k+'_'+j})})});
  // final room
  const zf=-(NR-1)*RD,zc=zf-6.2;(PROPS[C.fin.prop]||PROPS.meter)(zc);
+ if(C.lab){INTER.push({p:[0,zc+1.5],r:2.4,lab:C.fin.lab,act:()=>{st.finDone=st.culDone=true;INTER.find(x=>x.id==='fin').done=1;roomLights.forEach((l,i)=>litRoom(i,1));closeCase()},id:'fin'});marker=new THREE.Mesh(new THREE.OctahedronGeometry(.16),M(0xf2d27a,{emissive:0xf2a020,emissiveIntensity:.9}));scene.add(marker);built=true;return}
  INTER.push({p:[0,zc+(PROP_FLOOR[C.fin.prop]?1.6:1.2)],r:2.4,lab:C.fin.lab,act:finPuzzle,id:'fin'});
  box(.9,.8,.9,-4,.4,zf-4.5,M(0x4a3220));const q=plane(.7,.7,-4,.81,zf-4.5,0,tex(['#🔍','دليل'],256,256,'#f2d27a','#2a1d05',60,null),.3);q.rotation.x=-Math.PI/2;
  const ql=new THREE.PointLight(0xf2d27a,0,4,2);ql.position.set(-4,1.6,zf-4.5);scene.add(ql);fanLights.push(ql);
@@ -566,37 +1114,37 @@ function build(){
  built=true}
 // ---------- player & input
 const P={x:0,z:-2,yaw:0,pitch:0,ty:0,tp:0,vx:0,vz:0,bob:0,lastStep:0};const keys={};let joy={x:0,y:0},paused=true;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(e.key==='Shift')keys.shift=1;if(k==='e'&&!paused)interact();if(e.key==='Escape'&&!paused&&!document.pointerLockElement)pauseMenu()});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0;if(e.key==='Shift')keys.shift=0});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(e.key==='Shift')keys.shift=1;if(k==='e'&&!paused){if(WING){if(!e.repeat)wPress()}else interact()}if(k==='q'&&WING)drop();if(e.key==='Escape'&&!paused&&!document.pointerLockElement)pauseMenu()});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0;if(e.key.toLowerCase()==='e')wRelease();if(e.key==='Shift')keys.shift=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const gl=$('gl'),jb=$('joy'),kn=$('knob');let jid=null,lid=null,jx=0,jy=0,lx=0,ly=0;
 function look(dx,dy,s){P.ty-=dx*s;P.tp=Math.max(-1.15,Math.min(1.15,P.tp-dy*s))}
 gl.addEventListener('pointerdown',e=>{if(paused)return;ac();
- if(e.pointerType==='mouse'){if(gl.requestPointerLock&&!document.pointerLockElement){try{gl.requestPointerLock()}catch(_){}}lid=e.pointerId;lx=e.clientX;ly=e.clientY;return}
+ if(e.pointerType==='mouse'){if(WING&&document.pointerLockElement===gl){wPress();return}if(gl.requestPointerLock&&!document.pointerLockElement){try{gl.requestPointerLock()}catch(_){}}lid=e.pointerId;lx=e.clientX;ly=e.clientY;return}
  if(e.clientX<innerWidth*.45&&jid===null){jid=e.pointerId;jx=e.clientX;jy=e.clientY;jb.style.left=(jx-70)+'px';jb.style.top=(jy-70)+'px';jb.style.bottom='auto';jb.style.opacity=1;kn.style.left='45px';kn.style.top='45px'}
  else if(lid===null){lid=e.pointerId;lx=e.clientX;ly=e.clientY;$('lookhint').style.display='none'}});
 addEventListener('pointermove',e=>{if(e.pointerId===jid){let x=(e.clientX-jx)/55,y=(e.clientY-jy)/55;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy={x,y};kn.style.left=45+x*45+'px';kn.style.top=45+y*45+'px'}
  else if(e.pointerId===lid&&!document.pointerLockElement){look(e.clientX-lx,e.clientY-ly,e.pointerType==='mouse'?.004:.0065);lx=e.clientX;ly=e.clientY}});
 const pend=e=>{if(e.pointerId===jid){jid=null;joy={x:0,y:0};jb.style.left='30px';jb.style.top='auto';jb.style.bottom='30px';jb.style.opacity=.55;kn.style.left='45px';kn.style.top='45px'}if(e.pointerId===lid)lid=null};
-addEventListener('pointerup',pend);addEventListener('pointercancel',pend);
+addEventListener('pointerup',e=>{pend(e);if(e.pointerType==='mouse')wRelease()});addEventListener('pointercancel',pend);
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===gl&&!paused)look(e.movementX,e.movementY,.0024)});
 function hits(x,z){const r=.3;for(const c of COL)if(!c.off&&x+r>c.x1&&x-r<c.x2&&z+r>c.z1&&z-r<c.z2)return true;return false}
 // ---------- game state
 let st=null,near=null,last=performance.now(),t0,mTarget=null;
-function startCase(ci){CI=ci;C=CH[ci];document.fonts.load('900 40px A').then(()=>document.fonts.load('700 40px A')).finally(()=>{
+function startCase(ci){if(ci===9){CI=9;document.fonts.load('900 40px A').finally(startHub);return}CI=ci;C=CH[ci];NR=C.rooms.length+2;document.fonts.load('900 40px A').then(()=>document.fonts.load('700 40px A')).finally(()=>{
  build();st={clues:{},mist:0,room:C.rooms.map(()=>({read:new Set(),solved:false})),began:false,finDone:false,culDone:false};t0=Date.now();
  P.x=0;P.z=-2;P.yaw=P.ty=0;P.pitch=P.tp=0;scene.fog.color.set(0x05070d);
  $('menu').classList.remove('on');$('hud').style.display='flex';$('cross').style.display='block';
  if(isTouch){jb.style.display='block';jb.style.opacity=.55;$('lookhint').style.display='block'}else $('help').style.display='block';
- paused=false;refresh();snd('clue');toast(C.ic+' بناية الفصل '+ORD[ci]+' · '+C.title,3000)})}
+ paused=false;refresh();snd('clue');toast(C.ic+' '+bname(ci)+' · '+C.title,3000)})}
 function curStage(){if(!st.began)return{t:'case'};for(let k=0;k<C.rooms.length;k++){const r=st.room[k];if(!r.solved)return{t:'room',k}}if(!st.finDone)return{t:'fin'};if(!st.culDone)return{t:'cul'};return{t:'done'}}
-function refresh(){const s=curStage();let g='',tg=null;
+function refresh(){if(WING)return;const s=curStage();let g='',tg=null;
  if(s.t==='case'){g='افتح ملف القضية على الميز';tg='case'}
- else if(s.t==='room'){const rm=C.rooms[s.k],r=st.room[s.k],n=rm.clues.length;if(r.read.size<n){g=`${rm.sign}: اقرأ الأدلة (${r.read.size}/${n})`;let best=null,bd=1e9;rm.clues.forEach((c,j)=>{if(r.read.has(j))return;const it=INTER.find(x=>x.id==='c'+s.k+'_'+j);const d=Math.hypot(P.x-it.p[0],P.z-it.p[1]);if(d<bd){bd=d;best=it.id}});tg=best}else{g=`${rm.sign}: حل اللغز 🧩`;tg='lock'+s.k}}
+ else if(s.t==='room'){const rm=C.rooms[s.k],r=st.room[s.k],n=rm.clues.length;if(r.read.size<n){g=`${rm.sign}: اقرأ الأدلة (${r.read.size}/${n})`;let best=null,bd=1e9;rm.clues.forEach((c,j)=>{if(r.read.has(j))return;const it=INTER.find(x=>x.id==='c'+s.k+'_'+j);const d=Math.hypot(P.x-it.p[0],P.z-it.p[1]);if(d<bd){bd=d;best=it.id}});tg=best}else{g=xOf(s.k)?`${rm.sign}: سوّ التجربة 🔬`:`${rm.sign}: حل اللغز 🧩`;tg='lock'+s.k}}
  else if(s.t==='fin'){g=C.fin.sign+': '+C.fin.lab.replace(/^\S+\s/,'');tg='fin'}
  else if(s.t==='cul'){g='اكشف السر: '+C.fin.culLab.replace(/^\S+\s/,'');tg='cul'}else g='القضية مغلقة 🎉';
  $('goal').textContent='🎯 '+g;mTarget=tg?INTER.find(x=>x.id===tg):null}
-function interact(){if(!near||paused)return;near.act()}
+function interact(){if(WING)return;if(!near||paused)return;near.act()}
 let lastRefresh=0;
 function loop(now){const dt=Math.min(.08,(now-last)/1000);last=now;const t=now/1000;
  if(!paused&&built){
@@ -609,16 +1157,16 @@ function loop(now){const dt=Math.min(.08,(now-last)/1000);last=now;const t=now/1
   if(!hits(nx,P.z))P.x=nx;else P.vx*=.2;
   if(!hits(P.x,nz))P.z=nz;else{let slid=false;for(const d of doors){if(d.userData.opening&&Math.abs(P.z-d.userData.zw)<1.3&&Math.abs(P.x)<2.6){P.x+=Math.sign(-P.x)*Math.min(Math.abs(P.x),2.5*dt);slid=true}}if(!slid)P.vz*=.2}
   const sp=Math.hypot(P.vx,P.vz);P.bob+=sp*dt*2.1;const ph=Math.floor(P.bob/Math.PI);if(ph!==P.lastStep&&sp>.8){P.lastStep=ph;step(run)}
-  near=null;let bd=9;const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);
+  if(WING){wUpdate(dt,t)}else{near=null;let bd=9;const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);
   for(const it of INTER){if(it.done||(it.need&&!(st.finDone)))continue;const dx=it.p[0]-P.x,dz=it.p[1]-P.z,d=Math.hypot(dx,dz);if(d>it.r)continue;const dot=(dx*fx+dz*fz)/(d||1);if(d>1.1&&dot<.25)continue;const sc=d-dot*.6;if(sc<bd){bd=sc;near=it}}
-  const pr=$('prompt');if(near){pr.style.display='block';pr.textContent=near.lab+(isTouch?'':'  (E)')}else pr.style.display='none';
+  const pr=$('prompt');if(near){pr.style.display='block';pr.textContent=near.lab+(isTouch?'':'  (E)')}else pr.style.display='none';}
   if(now-lastRefresh>500){lastRefresh=now;refresh()}
  }
  const k=1-Math.exp(-dt*18);P.yaw+=(P.ty-P.yaw)*k;P.pitch+=(P.tp-P.pitch)*k;
  doors.forEach(d=>{if(d.userData.opening&&d.visible){d.position.y+=dt*2.2;if(d.position.y>4.4)d.visible=false}});
  roomLights.forEach(l=>{if(l.userData.target!=null)l.intensity+=(l.userData.target-l.intensity)*Math.min(1,dt*2)});
- ANIM.forEach(a=>a(t));
- if(marker){if(mTarget&&!paused){marker.visible=true;marker.position.set(mTarget.p[0],2.5+Math.sin(t*3)*.12,mTarget.p[1]-(mTarget.id.startsWith('c')&&mTarget.id!=='case'&&mTarget.id!=='cul'?0:.9));marker.rotation.y=t*2}else marker.visible=false}
+ ANIM.forEach(a=>a(t));handAnim(dt,t);
+ if(marker&&!WING){if(mTarget&&!paused){marker.visible=true;marker.position.set(mTarget.p[0],2.5+Math.sin(t*3)*.12,mTarget.p[1]-(mTarget.id.startsWith('c')&&mTarget.id!=='case'&&mTarget.id!=='cul'?0:.9));marker.rotation.y=t*2}else marker.visible=false}
  fanLights.forEach(l=>l.intensity=st&&st.finDone&&!st.culDone?1.5+Math.sin(t*5):0);
  const sp=Math.hypot(P.vx,P.vz),amp=Math.min(1,sp/3.3);
  cam.position.set(P.x,1.62+(paused?0:Math.sin(P.bob*2)*.04*amp),P.z);cam.rotation.set(P.pitch,P.yaw,paused?0:Math.sin(P.bob)*.006*amp);
@@ -629,17 +1177,17 @@ function openDoor(i){const d=doors[i];if(!d||d.userData.opening)return;d.userDat
 function litRoom(i,v){const l=roomLights[i];if(!l)return;l.userData.target=v*3;l.userData.lamp.material.emissive.setHex(v>.5?0xffd9a0:0x553311)}
 function clue(k,txt){if(!st.clues[k]){st.clues[k]=txt;$('nclues').textContent=Object.keys(st.clues).length;snd('clue')}}
 // ---------- modal & puzzles
-function modal(html){paused=true;if(document.pointerLockElement)document.exitPointerLock();$('mc').innerHTML='<button class="x" onclick="closeM()">✕</button>'+html;$('modal').classList.add('on');$('prompt').style.display='none';for(const k in keys)keys[k]=0;joy={x:0,y:0};P.vx=P.vz=0}
+function modal(html){paused=true;if(WING)WING.holding=null;if(document.pointerLockElement)document.exitPointerLock();$('mc').innerHTML='<button class="x" onclick="closeM()">✕</button>'+html;$('modal').classList.add('on');$('prompt').style.display='none';for(const k in keys)keys[k]=0;joy={x:0,y:0};P.vx=P.vz=0}
 function closeM(){$('modal').classList.remove('on');if(st&&!$('menu').classList.contains('on'))paused=false;last=performance.now();if(st&&built)refresh()}
 function wrong(msg){if(st){st.mist++;$('mist').textContent='❌ '+st.mist}snd('no');const m=$('mc').querySelector('.msg');m.className='msg no';m.innerHTML='🧐 '+msg}
 function right(msg,btnTxt,f){snd('ok');const m=$('mc').querySelector('.msg');m.className='msg ok';m.innerHTML='✅ '+msg+`<button class="b grn" style="margin-top:10px;width:100%">${btnTxt||'تمام'}</button>`;m.querySelector('button').onclick=f||closeM;m.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function readClue(k,j){const c=C.rooms[k].clues[j];st.room[k].read.add(j);clue('c'+k+'_'+j,`<b>${c.t}:</b> ${c.h}`);
  modal(`<span class="tag">🔍 دليل · ${C.rooms[k].sign}</span><h2>${c.t}</h2><div class="paper">${c.h}</div><button class="b grn" style="margin-top:12px;width:100%" onclick="closeM()">انحفظ بالدفتر 📒</button>`)}
-function openBook(){if(paused)return;const c=Object.values(st.clues);modal(`<span class="tag">📒</span><h2>دفتر المحقق</h2>${c.length?'<ol class="nb paper">'+c.map(x=>`<li>${x}</li>`).join('')+'</ol>':'<p>بعدك ما لقيت أدلة… دوّر بالغرف 🔦</p>'}`)}
-function pauseMenu(){if(paused)return;modal(`<h2>⏸ استراحة</h2><p style="font-size:15px">${C.ic} بناية الفصل ${ORD[CI]} · ${C.title}</p><button class="b gold" onclick="closeM()">▶ كمّل</button><button class="b dark" onclick="goCity()">🏙️ رجوع للمدينة</button><button class="b dark" onclick="location.hash='c${CI}';location.reload()">🔁 أعد القضية من البداية</button>`)}
-function goCity(){location.hash='';location.reload()}
-function caseFile(){modal(`<span class="tag">📁 سري · بناية الفصل ${ORD[CI]}</span><h2>${C.ic} ${C.title}</h2><div class="paper">${C.story}<br>🔦 مصباحك بيدك، والأدلة على الحيطان. كل دليل ينحفظ بدفترك 📒، و⭐ النجوم تقل كلما كثرت الأخطاء.</div><button class="b gold" style="margin-top:12px;width:100%" onclick="beginCase()">🕵️ قبلت القضية</button>`)}
-function beginCase(){INTER.find(x=>x.id==='case').done=1;st.began=true;clue('c0',`<b>القضية:</b> ${C.title} (بناية الفصل ${ORD[CI]}: ${C.n})`);closeM();openDoor(0);toast('🚪 انفتح باب '+C.rooms[0].sign)}
+function openBook(){if(paused||XP)return;const c=Object.values(st.clues);modal(`<span class="tag">📒</span><h2>دفتر المحقق</h2>${c.length?'<ol class="nb paper">'+c.map(x=>`<li>${x}</li>`).join('')+'</ol>':'<p>بعدك ما لقيت أدلة… دوّر بالغرف 🔦</p>'}`)}
+function pauseMenu(){if(paused||XP)return;if(WING){modal(`<h2>⏸ استراحة</h2><button class="b gold" onclick="closeM()">▶ كمّل</button>${WING.mode==='wing'?'<button class="b dark" onclick="goHub()">🔙 القاعة المركزية</button><button class="b dark" onclick="goWing(WING.ch)">🔁 أعد الجناح من البداية</button>':''}<button class="b dark" onclick="goCity()">🏙️ رجوع للمدينة</button>`);return}modal(`<h2>⏸ استراحة</h2><p style="font-size:15px">${C.ic} ${bname()} · ${C.title}</p><button class="b gold" onclick="closeM()">▶ كمّل</button><button class="b dark" onclick="goCity()">🏙️ رجوع للمدينة</button><button class="b dark" onclick="resetWorld();startCase(${CI})">🔁 أعد القضية من البداية</button>`)}
+function goCity(){resetWorld();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}st=null;C=null;paused=true;$('hud').style.display='none';$('cross').style.display='none';jb.style.display='none';$('help').style.display='none';$('lookhint').style.display='none';$('menu').classList.add('on');renderCity();$('menu').scrollTop=0}
+function caseFile(){modal(`<span class="tag">📁 ${bname()}</span><h2>${C.ic} ${C.title}</h2><div class="paper">${C.story}<br>🔦 مصباحك بيدك، والأدلة على الحيطان. كل دليل ينحفظ بدفترك 📒، و⭐ النجوم تقل كلما كثرت الأخطاء.</div><button class="b gold" style="margin-top:12px;width:100%" onclick="beginCase()">🕵️ قبلت القضية</button>`)}
+function beginCase(){INTER.find(x=>x.id==='case').done=1;st.began=true;clue('c0',`<b>القضية:</b> ${C.title} (${bname()}: ${C.n})`);closeM();openDoor(0);toast('🚪 انفتح باب '+C.rooms[0].sign)}
 function circ(dev){return `<svg viewBox="0 0 520 300"><rect x="70" y="50" width="380" height="200" rx="14" fill="none" stroke="#3b4256" stroke-width="8"/><rect x="40" y="118" width="60" height="64" fill="#f7efdc"/><line x1="50" y1="128" x2="90" y2="128" stroke="#c2283a" stroke-width="8"/><line x1="60" y1="144" x2="80" y2="144" stroke="#3b4256" stroke-width="8"/><line x1="50" y1="160" x2="90" y2="160" stroke="#c2283a" stroke-width="8"/><line x1="60" y1="176" x2="80" y2="176" stroke="#3b4256" stroke-width="8"/>
  <path d="M250 50 V130 H270 M350 50 V130 H330" stroke="#c99a2e" stroke-width="5" fill="none" stroke-dasharray="9 7"/><circle cx="300" cy="50" r="30" fill="#fff4c2" stroke="#3b4256" stroke-width="6"/>
  <circle cx="300" cy="250" r="34" fill="#fff" stroke="#1a3c8a" stroke-width="5" stroke-dasharray="7 6"/><text x="300" y="262" text-anchor="middle" font-size="24" font-weight="900" fill="#1a3c8a">توالي</text>
@@ -662,55 +1210,73 @@ function runSteps(title,tag,steps,onDone,finalBtn){let i=0;
  show()}
 function roomPuzzle(k){const rm=C.rooms[k],r=st.room[k],n=rm.clues.length;
  if(r.read.size<n){modal(`<h2>🔒 ${rm.sign}</h2><p>اللغز يحتاج معلومات… لقيت <b>${r.read.size}</b> من <b>${n}</b> أدلة بهالغرفة.<br>دوّر على اللوحات بالحيطان 🔦 (تابع الماسة الذهبية 💎)</p><button class="b gold" style="width:100%" onclick="closeM()">🔦 أدوّر</button>`);return}
- runSteps(rm.sign,'🧩 لغز الغرفة '+(k+1)+'/4',rm.steps,()=>{r.solved=true;INTER.find(x=>x.id==='lock'+k).done=1;closeM();openDoor(k+1);litRoom(k+1,1);
-  toast(k<3?'🚪 انفتح باب '+C.rooms[k+1].sign:'🚪 انفتح باب '+C.fin.sign);clue('s'+k,`<b>✔ ${rm.sign}:</b> انحلّ اللغز.`);refresh()})}
+ const X=xOf(k);
+ if(X&&!X.st.won){startExp(k);return}
+ runSteps(rm.sign,X?'🔬 سؤال التجربة':'🧩 لغز الغرفة '+(k+1)+'/'+C.rooms.length,X?X.q:rm.steps,()=>finishRoom(k))}
+function finishRoom(k){const rm=C.rooms[k];st.room[k].solved=true;INTER.find(x=>x.id==='lock'+k).done=1;closeM();openDoor(k+1);litRoom(k+1,1);
+  toast(k<C.rooms.length-1?'🚪 انفتح باب '+C.rooms[k+1].sign:'🚪 انفتح باب '+C.fin.sign);clue('s'+k,`<b>✔ ${rm.sign}:</b> انحلّ اللغز.`);refresh()}
+// ---------- experiment mode
+let XP=null;
+function startExp(k){const X=xOf(k),it=INTER.find(x=>x.id==='lock'+k);XP={X,s:X.st,k};paused=true;if(document.pointerLockElement)document.exitPointerLock();for(const q in keys)keys[q]=0;joy={x:0,y:0};P.vx=P.vz=0;
+ P.x=0;P.z=it.zc+2.35;P.ty=0;P.tp=-.1;$('prompt').style.display='none';jb.style.display='none';$('lookhint').style.display='none';litRoom(k+1,1);
+ xpOffset();$('xp').style.display='block';X.st.note=X.st.note||'';renderXP()}
+function xpOffset(){if(!XP)return;const w=innerWidth,h=innerHeight,ph=Math.min($('xp').offsetHeight||h*.42,h*.48);cam.setViewOffset(w,h,0,ph*.5,w,h);cam.updateProjectionMatrix()}
+addEventListener('resize',()=>{if(XP)xpOffset()});
+function exitExp(){$('xp').style.display='none';cam.clearViewOffset();cam.updateProjectionMatrix();XP=null;if(isTouch)jb.style.display='block';paused=false;last=performance.now();refresh()}
+function renderXP(){const {X,s}=XP;const acts=X.actions(s);const ck=X.checks.map(([t,f])=>`<span class="${f(s)?'ok':''}">${f(s)?'✔':'○'} ${t}</span>`).join('');
+ const won=X.done(s);if(won&&!s.won){s.won=true;snd('win')}
+ $('xp').innerHTML=`<div class="xh"><b>🔬 ${X.title}</b><button onclick="exitExp()">✕ خروج</button></div><div class="xi">${X.intro}</div><div class="xc">${ck}</div><div class="xn">${s.note||'👇 ابدأ بالأزرار'}</div><div class="xr">📟 ${X.read(s)}</div>`+
+  (s.won?`<div class="win">✅ التجربة نجحت! ${X.win}<button class="b grn" style="margin:10px auto 0;width:100%" onclick="expQuestion()">📝 جاوب سؤال التجربة وافتح الباب ⬅</button></div>`:'')+
+  `<div class="xb">${acts.map((a,i)=>`<button data-i="${i}" class="${a.on?'on':''}" ${a.dis?'disabled':''}>${a.l}</button>`).join('')}</div>`;
+ $('xp').querySelectorAll('.xb button').forEach(b=>b.onclick=()=>{acts[+b.dataset.i].f();renderXP()});xpOffset()}
+function expQuestion(){const k=XP.k;exitExp();roomPuzzle(k)}
 function finPuzzle(){runSteps(C.fin.sign,'⚙️ لغز الغرفة الأخيرة',C.fin.steps,()=>{st.finDone=true;INTER.find(x=>x.id==='fin').done=1;roomLights.forEach((l,i)=>litRoom(i,1));hemi.intensity=.75;snd('win');refresh();
   modal(`<h2>✨ أحسنت يا محقق!</h2><p>حلّيت كل الألغاز… بس <b>السر</b> بعده ما انكشف 🤔<br>دوّر بالغرفة: ${C.fin.culLab}</p><button class="b gold" style="width:100%" onclick="closeM()">🔍 أدوّر</button>`)},'✔ تم')}
 function culprit(){const q=C.fin.cul;const ord=shuffle(q.o.map((x,j)=>j));
  modal(`<span class="tag">🕵️ الكشف</span><h2>${C.fin.culLab.replace(/^\S+\s/,'')}</h2><div class="paper">${C.fin.culSet}</div><p><b>${q.q}</b></p><div class="ops one">${ord.map(j=>`<button class="op" data-i="${j}">${q.o[j]}</button>`).join('')}</div><div class="msg"></div>`);
  let solved=false;$('mc').querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(solved)return;if(+b.dataset.i===q.a){solved=true;b.classList.add('ok');st.culDone=true;INTER.find(x=>x.id==='cul').done=1;right('كشفت السر! 🎉 '+q.e,'📁 أغلق القضية',closeCase)}else{b.classList.add('no');b.disabled=true;wrong(q.h)}})}
-function closeCase(){const secs=Math.round((Date.now()-t0)/1000),m=st.mist,stars=m<=1?3:m<=4?2:1;const prev=S.done[CI];S.done[CI]={stars:Math.max(stars,prev?prev.stars:0),date:Date.now()};save();snd('win');refresh();
- const all=Object.keys(S.done).length===9;
- modal(`<div style="text-align:center"><div style="font-size:56px">🕵️‍♂️</div><h2>القضية مغلقة!</h2><div class="big" style="direction:ltr">${'★'.repeat(stars)}<span style="color:#ccc">${'★'.repeat(3-stars)}</span></div><p>الأخطاء: ${m} · الوقت: ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
+function closeCase(){const secs=Math.round((Date.now()-t0)/1000),m=st.mist,stars=m<=1?3:m<=4?2:1;const prev=C.lab?S.lab:S.done[CI];const rec={stars:Math.max(stars,prev?prev.stars:0),date:Date.now(),best:prev&&prev.best?Math.min(prev.best,secs):secs};if(C.lab)S.lab=rec;else S.done[CI]=rec;save();snd('win');refresh();
+ const all=!C.lab&&Object.keys(S.done).length===9;
+ modal(`<div style="text-align:center"><div style="font-size:56px">🕵️‍♂️</div><h2>${C.lab?'أنجزت كل التجارب! 🔬':'القضية مغلقة!'}</h2><div class="big" style="direction:ltr">${'★'.repeat(stars)}<span style="color:#ccc">${'★'.repeat(3-stars)}</span></div><p>الأخطاء: ${m} · الوقت: ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
  <canvas id="cert" width="1600" height="1130" style="width:100%;border-radius:12px;border:2px solid #c99a2e"></canvas><button class="b grn" onclick="dlCert('شهادة_${C.n.replace(/\s/g,'_')}')">⬇️ حفظ الشهادة</button>
  ${all?'<button class="b gold" onclick="showGrand()">🏆 افتح الشهادة الكبرى!</button>':''}<button class="b dark" onclick="goCity()">🏙️ رجوع للمدينة (${Object.keys(S.done).length}/9)</button></div>`);
- drawCert($('cert'),CI,stars)}
+ drawCert($('cert'),CI,stars,secs)}
 // ---------- certificates
 function rr(x,X,Y,W,Hh,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+Hh,r);x.arcTo(X+W,Y+Hh,X,Y+Hh,r);x.arcTo(X,Y+Hh,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
-function drawCert(c,ci,stars){const ch=CH[ci],x=c.getContext('2d'),W=1600,Hh=1130;x.fillStyle='#fbf5e6';x.fillRect(0,0,W,Hh);
+function drawCert(c,ci,stars,secs,opt){opt=opt||{};const ch=ci===9?LABC:CH[ci],x=c.getContext('2d'),W=1600,Hh=1130;x.fillStyle='#fbf5e6';x.fillRect(0,0,W,Hh);
  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,ch.col);g.addColorStop(1,'#2a2416');x.fillStyle=g;x.fillRect(0,0,W,150);x.fillRect(0,Hh-60,W,60);
  x.strokeStyle=ch.col;x.lineWidth=14;x.strokeRect(40,170,W-80,Hh-250);x.strokeStyle='#c99a2e';x.lineWidth=3;x.strokeRect(62,192,W-124,Hh-294);
- x.textAlign='center';x.direction='rtl';x.fillStyle='#fff';x.font='900 58px A';x.fillText('شهادة محقق فيزيائي',W/2,82);x.font='700 28px A';x.fillText(ch.ic+'  بناية الفصل '+ORD[ci]+' · '+ch.n,W/2,132);
+ x.textAlign='center';x.direction='rtl';x.fillStyle='#fff';x.font='900 58px A';x.fillText(opt.wing?'شهادة المجرّب الفيزيائي':ch.lab?'شهادة المجرّب الفيزيائي':'شهادة محقق فيزيائي',W/2,82);x.font='700 28px A';x.fillText(ch.ic+'  '+(opt.wing?'جناح تجارب الفصل '+ORD[ci]:bname(ci))+' · '+ch.n,W/2,132);
  x.fillStyle='#5a4a2a';x.font='600 40px A';x.fillText('تشهد إدارة التحقيقات في مدينة الفيزياء بأن المحقق/ة',W/2,300);
- x.font='900 92px A';x.fillStyle=ch.col;x.fillText(S.name,W/2,420);x.fillStyle='#5a4a2a';x.font='600 40px A';x.fillText('حلّ/ت «'+ch.title+'» وكشف/ت السر:',W/2,520);
- x.font='900 64px A';x.fillStyle='#b3261e';x.fillText(ch.fin.culName,W/2,610);x.direction='ltr';x.font='900 84px A';x.fillStyle='#c99a2e';x.fillText('★'.repeat(stars)+'☆'.repeat(3-stars),W/2,725);x.direction='rtl';
- x.font='600 30px A';x.fillStyle='#777';x.fillText('منهج الفيزياء · الثالث المتوسط · '+new Date().toLocaleDateString('ar-IQ'),W/2,800);
+ x.font='900 92px A';x.fillStyle=ch.col;x.fillText(S.name,W/2,420);x.fillStyle='#5a4a2a';x.font='600 40px A';x.fillText(opt.wing?'أنجز/ت بيده/ا كل تجارب جناح «'+ch.n+'»:':ch.lab?'أنجز/ت «'+ch.title+'» بكل تجاربه:':'حلّ/ت «'+ch.title+'» وكشف/ت السر:',W/2,520);
+ x.font='900 64px A';x.fillStyle='#b3261e';x.fillText(opt.wing?WINGS[ci].length+(WINGS[ci].length>1?' تجارب منجزة 🔬':' تجربة منجزة 🔬'):ch.fin.culName,W/2,610);x.direction='ltr';x.font='900 84px A';x.fillStyle='#c99a2e';x.fillText('★'.repeat(stars)+'☆'.repeat(3-stars),W/2,725);x.direction='rtl';
+ if(secs){x.font='900 44px A';x.fillStyle='#2a2416';x.fillText('⏱️ الوقت: '+fmtT(secs),W/2,800)}x.font='600 28px A';x.fillStyle='#777';x.fillText('منهج الفيزياء · الثالث المتوسط · '+new Date().toLocaleDateString('ar-IQ'),W/2,secs?850:800);
  // seal
  x.save();x.translate(250,880);x.fillStyle=ch.col;x.beginPath();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?78:92;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(0,0,62,0,7);x.fill();x.font='70px A';x.textAlign='center';x.fillText(ch.ic,0,24);x.restore();
  x.font='800 34px A';x.fillStyle='#2a2416';x.fillText('الأستاذ بارق عبد السادة · ✈ @physbareq',W/2+120,930);x.fillStyle='#fff';x.font='700 26px A';x.fillText('المحقق الفيزيائي 🕵️',W/2,Hh-20)}
-function drawGrand(c){const x=c.getContext('2d'),W=1600,Hh=1130;const g=x.createRadialGradient(W/2,Hh/2,100,W/2,Hh/2,900);g.addColorStop(0,'#1d2b5c');g.addColorStop(1,'#070b1c');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+function drawGrand(c,mode){const LAB=mode==='lab';const x=c.getContext('2d'),W=1600,Hh=1130;const g=x.createRadialGradient(W/2,Hh/2,100,W/2,Hh/2,900);g.addColorStop(0,'#1d2b5c');g.addColorStop(1,'#070b1c');x.fillStyle=g;x.fillRect(0,0,W,Hh);
  for(let i=0;i<140;i++){x.fillStyle=`rgba(255,233,168,${Math.random()*.5})`;x.beginPath();x.arc(Math.random()*W,Math.random()*Hh,Math.random()*2.2,0,7);x.fill()}
  x.strokeStyle='#f2d27a';x.lineWidth=12;x.strokeRect(30,30,W-60,Hh-60);x.lineWidth=3;x.strokeRect(54,54,W-108,Hh-108);
  [[54,54],[W-54,54],[54,Hh-54],[W-54,Hh-54]].forEach(([a,b])=>{x.fillStyle='#f2d27a';x.beginPath();x.arc(a,b,16,0,7);x.fill()});
  // medal
  x.save();x.translate(W/2,190);x.fillStyle='#c2283a';x.beginPath();x.moveTo(-60,-110);x.lineTo(-20,-110);x.lineTo(10,0);x.lineTo(-30,0);x.fill();x.fillStyle='#2a62c9';x.beginPath();x.moveTo(60,-110);x.lineTo(20,-110);x.lineTo(-10,0);x.lineTo(30,0);x.fill();
  const mg=x.createRadialGradient(-20,-20,10,0,0,95);mg.addColorStop(0,'#fff3c4');mg.addColorStop(.6,'#f2d27a');mg.addColorStop(1,'#a8771c');x.fillStyle=mg;x.beginPath();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,r=i%2?82:96;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.fillStyle='#8a5a10';x.font='80px A';x.textAlign='center';x.fillText('🏆',0,28);x.restore();
- x.textAlign='center';x.direction='rtl';x.fillStyle='#f2d27a';x.font='900 78px A';x.fillText('الشهادة الكبرى · وسام المحقق الأول',W/2,375);
+ x.textAlign='center';x.direction='rtl';x.fillStyle='#f2d27a';x.font='900 78px A';x.fillText(LAB?'الشهادة الكبرى للتجارب · وسام المجرّب الأول':'الشهادة الكبرى · وسام المحقق الأول',W/2,375);
  x.fillStyle='#cdd6f6';x.font='600 36px A';x.fillText('تمنح إدارة التحقيقات في مدينة الفيزياء هذا الوسام الذهبي إلى',W/2,450);
  x.fillStyle='#fff';x.font='900 96px A';x.fillText(S.name,W/2,565);
- x.fillStyle='#cdd6f6';x.font='600 32px A';x.fillText('لحلّه/ا قضايا البنايات التسع وإتقان منهج فيزياء الثالث المتوسط كاملاً',W/2,635);
+ x.fillStyle='#cdd6f6';x.font='600 32px A';x.fillText(LAB?'لإنجازه/ا بيده/ا تجارب الأجنحة التسع لمنهج فيزياء الثالث المتوسط':'لحلّه/ا قضايا البنايات التسع وإتقان منهج فيزياء الثالث المتوسط كاملاً',W/2,635);
  // laurels around medal
  [[-1],[1]].forEach(([sd])=>{x.save();x.translate(W/2,190);x.strokeStyle='#f2d27a';x.lineWidth=5;for(let i=0;i<9;i++){const a=Math.PI/2+sd*(0.55+i*.27);const px=Math.cos(a)*150,py=Math.sin(a)*130;x.save();x.translate(px,py);x.rotate(a+sd*1.2);x.fillStyle='#f2d27a';x.beginPath();x.ellipse(0,0,26,10,0,0,7);x.fill();x.restore()}x.restore()});
  // badges
  const tot=CH.reduce((a,_,i)=>a+(S.done[i]?S.done[i].stars:0),0);
  CH.forEach((ch,i)=>{const bx=150+i*162,by=730;x.fillStyle=ch.col;rr(x,bx-70,by,140,158,22);x.fill();x.strokeStyle='#f2d27a';x.lineWidth=3;rr(x,bx-70,by,140,158,22);x.stroke();
-  x.font='50px A';x.fillStyle='#fff';x.fillText(ch.ic,bx,by+60);x.font='800 18px A';x.fillText('الفصل',bx,by+88);x.font='900 26px A';x.fillText(ORD[i],bx,by+116);x.direction='ltr';x.fillStyle='#ffe9a8';x.font='900 26px A';const sd=S.done[i]?S.done[i].stars:0;x.fillText('★'.repeat(sd)+'☆'.repeat(3-sd),bx,by+142);x.direction='rtl'});
- x.fillStyle='#f2d27a';x.font='900 40px A';x.fillText('مجموع النجوم: '+tot+' من 27 ⭐',W/2,950);
+  x.font='50px A';x.fillStyle='#fff';x.fillText(ch.ic,bx,by+60);x.font='800 18px A';x.fillText('الفصل',bx,by+88);x.font='900 26px A';x.fillText(ORD[i],bx,by+116);x.direction='ltr';x.fillStyle='#ffe9a8';x.font='900 26px A';const sd=S.done[i]?S.done[i].stars:0;if(LAB){x.font='900 22px A';x.fillText('⏱ '+fmtT((S.wing[i]||{}).best||0),bx,by+142)}else x.fillText('★'.repeat(sd)+'☆'.repeat(3-sd),bx,by+142);x.direction='rtl'});
+ x.fillStyle='#f2d27a';x.font='900 40px A';x.fillText(LAB?'⏱️ مجموع أوقات الأجنحة: '+fmtT(CH.reduce((a,_,i)=>a+(((S.wing||{})[i]||{}).best||0),0)):'مجموع النجوم: '+tot+' من 27 ⭐',W/2,950);
  x.fillStyle='#cdd6f6';x.font='600 28px A';x.fillText(new Date().toLocaleDateString('ar-IQ')+' · الأستاذ بارق عبد السادة · ✈ @physbareq',W/2,1030)}
 function dlCert(n){const a=document.createElement('a');a.download=n+'_'+(S.name||'')+'.png';a.href=$('cert').toDataURL('image/png');a.click()}
-function showCert(i){if(!S.name){needName();return}document.fonts.load('900 40px A').finally(()=>{modal(`<div style="text-align:center"><h2>🎓 شهادة بناية الفصل ${ORD[i]}</h2><canvas id="cert" width="1600" height="1130" style="width:100%;border-radius:12px;border:2px solid #c99a2e"></canvas><button class="b grn" onclick="dlCert('شهادة_${CH[i].n.replace(/\s/g,'_')}')">⬇️ حفظ الشهادة</button><button class="b dark" onclick="closeM()">رجوع</button></div>`);drawCert($('cert'),i,S.done[i].stars)})}
+function showCert(i){if(!S.name){needName();return}document.fonts.load('900 40px A').finally(()=>{modal(`<div style="text-align:center"><h2>🎓 شهادة ${bname(i)}</h2><canvas id="cert" width="1600" height="1130" style="width:100%;border-radius:12px;border:2px solid #c99a2e"></canvas><button class="b grn" onclick="dlCert('شهادة_${i===9?'تجارب_المنهج':CH[i].n.replace(/\s/g,'_')}')">⬇️ حفظ الشهادة</button><button class="b dark" onclick="closeM()">رجوع</button></div>`);drawCert($('cert'),i,(i===9?S.lab:S.done[i]).stars,(i===9?S.lab:S.done[i]).best)})}
 function showGrand(){if(Object.keys(S.done).length<9)return;document.fonts.load('900 40px A').finally(()=>{modal(`<div style="text-align:center"><h2>🏆 الشهادة الكبرى</h2><canvas id="cert" width="1600" height="1130" style="width:100%;border-radius:12px;border:3px solid #f2d27a"></canvas><button class="b gold" onclick="dlCert('الشهادة_الكبرى')">⬇️ حفظ الشهادة الكبرى</button><button class="b dark" onclick="${st?'goCity()':'closeM()'}">رجوع</button></div>`);drawGrand($('cert'));snd('win')})}
 document.fonts.load('900 40px A');document.fonts.load('700 40px A');
 // direct entry via #cN
-(function(){const m=location.hash.match(/^#c(\d)$/);if(m&&S.name&&CH[+m[1]]){startCase(+m[1])}})();
+(function(){const h=location.hash;if(!S.name)return;let m=h.match(/^#c(\d)$/);if(m&&(+m[1]===9||CH[+m[1]])){startCase(+m[1]);return}if(h==='#lab'){startCase(9);return}m=h.match(/^#w(\d)$/);if(m){CI=10+(+m[1]);document.fonts.load('900 40px A').finally(()=>startWing(+m[1]))}})();
 </script></body></html>
