@@ -86,6 +86,7 @@ input.nm{font-family:A;font-size:19px;font-weight:800;padding:12px;border-radius
 #wchk{position:fixed;top:62px;right:10px;z-index:3;display:none;background:#000b;border:1px solid #f2d27a66;border-radius:14px;padding:8px 12px;max-width:min(330px,60vw);font-size:clamp(12px,2.9vw,14px);line-height:1.7;pointer-events:none}
 #wchk b{color:#f2d27a;display:block;font-size:clamp(13px,3.2vw,15px)}#wchk div{color:#cbbf9f}#wchk div.ok{color:#6dffb0}#wchk .mt{color:#9fd8ff;margin-top:4px}
 #wdrop{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:3;display:none;background:#2b2f3d;color:#f3ead7;border-radius:14px;padding:9px 16px;font-weight:800;font-size:15px;border:1px solid #f2d27a66}
+#wflip{position:fixed;left:50%;transform:translateX(calc(-50% + 150px));bottom:84px;z-index:3;display:none;background:#7e57c2;color:#fff;border-radius:14px;padding:9px 16px;font-weight:800;font-size:15px}
 #cross.on{width:16px;height:16px;margin:-8px;background:transparent;border:3px solid #6dffb0;box-shadow:0 0 10px #6dffb0}
 </style></head><body>
 <canvas id="gl"></canvas><div id="cross"></div><div id="toast"></div>
@@ -106,7 +107,7 @@ input.nm{font-family:A;font-size:19px;font-weight:800;padding:12px;border-radius
  <button class="b dark" onclick="location.href='index.html'">🧪 رجوع للمختبر الافتراضي</button>
  <div class="st" style="font-size:13px;margin-top:10px">إعداد الأستاذ بارق عبد السادة · ✈ @physbareq</div>
 </div>
-<div id="xp"></div><div id="wchk"></div><button id="wdrop" onclick="drop()">↩️ رجّع اللي بإيدك</button>
+<div id="xp"></div><div id="wchk"></div><button id="wdrop" onclick="drop()">↩️ رجّع اللي بإيدك</button><button id="wflip" onclick="flipHeld()">🔄 اقلب</button>
 <div class="ov" id="modal"><div class="card" id="mc"></div></div>
 
 <script>/**
@@ -668,21 +669,25 @@ function hit(w,h,d,x,y,z,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,
 function hs(m,o){m.userData.hs=o;PICK.push(m);return m}
 function grab(obj,id,rot,off){const W=WING;if(W.held)return;W.held={obj,id,home:{parent:obj.parent,pos:obj.position.clone(),rot:obj.rotation.clone()}};
  HAND.hold.add(obj);obj.position.set(...(off||[0,0,0]));obj.rotation.set(...(rot||[0,0,0]));HAND.reach=1;snd('clue')}
-function drop(){const W=WING;if(!W||!W.held)return;const h=W.held;if(h.home.parent){h.home.parent.add(h.obj);h.obj.position.copy(h.home.pos);h.obj.rotation.copy(h.home.rot)}else if(h.obj.parent)h.obj.parent.remove(h.obj);W.held=null;W.holding=null;$('wdrop').style.display='none'}
+function drop(){const W=WING;if(!W||!W.held)return;const h=W.held;if(h.home.parent){h.home.parent.add(h.obj);h.obj.position.copy(h.home.pos);h.obj.rotation.copy(h.home.rot)}else if(h.obj.parent)h.obj.parent.remove(h.obj);W.held=null;W.holding=null;$('wdrop').style.display='none';$('wflip').style.display='none'}
 function heldIs(id){return WING&&WING.held&&WING.held.id===id}
-function heldPos(){if(!WING||!WING.held)return null;const d=cam.getWorldDirection(new THREE.Vector3());return cam.getWorldPosition(new THREE.Vector3()).addScaledVector(d,1.25)}
+function heldPos(){if(!WING||!WING.held)return null;const d=cam.getWorldDirection(new THREE.Vector3());return cam.getWorldPosition(new THREE.Vector3()).addScaledVector(d,WING.tipD||1.25)}
+const _ray2=new THREE.Raycaster();function tipDist(){_ray2.setFromCamera(_c,cam);_ray2.far=1.8;const hs2=_ray2.intersectObjects(scene.children.filter(o=>o!==cam),true);for(const h of hs2){const m=h.object.material;if(m&&m.opacity===0)continue;return Math.max(.45,h.distance-.06)}return 1.25}
 function tAim(x,y,z){const dx=x-P.x,dy=y-1.62,dz=z-P.z;P.ty=P.yaw=Math.atan2(-dx,-dz);P.tp=P.pitch=Math.atan2(dy,Math.hypot(dx,dz))}
-function tFind(t){let best=null,bd=1e9;for(const m of PICK){const o=m.userData.hs;const l=o.label?o.label(WING):o.l;if(!l||l.indexOf(t)<0)continue;const p=m.getWorldPosition(new THREE.Vector3());const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<bd){bd=d;best=p}}return best}
-function distTo(p,x,y,z){return p?Math.hypot(p.x-x,p.y-y,p.z-z):9}
-function wPress(){const W=WING;if(!W||paused)return;ac();const a=W.aim;if(!a)return;const o=a.userData.hs;if(o.hold){W.holding=a;return}HAND.reach=1;o.act&&o.act();wHud()}
+function visChain(o){while(o){if(!o.visible)return false;o=o.parent}return true}
+function tFind(t){let best=null,bd=1e9;for(const m of PICK){if(!visChain(m))continue;const o=m.userData.hs;const l=o.label?o.label(WING):o.l;if(!l||l.indexOf(t)<0)continue;const p=m.getWorldPosition(new THREE.Vector3());const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<bd){bd=d;best=p}}return best}
+function rayDist(x,y,z){const o=cam.getWorldPosition(new THREE.Vector3()),d=cam.getWorldDirection(new THREE.Vector3());const v=new THREE.Vector3(x,y,z).sub(o);const t=Math.max(.3,Math.min(v.dot(d),(WING.tipD||1.25)+.35));return o.addScaledVector(d,t).distanceTo(_v.set(x,y,z))}
+function distTo(p,x,y,z){return p?rayDist(x,y,z):9}
+function pd(p,v){return p?rayDist(v.x,v.y,v.z):9}
+function wPress(){const W=WING;if(!W||paused)return;ac();const a=W.aim;if(!a)return;const o=a.userData.hs;if(o.hold){W.holding=a;o.act&&o.act();wHud();return}HAND.reach=1;o.act&&o.act();wHud()}
 function wRelease(){if(WING)WING.holding=null}
 // ---------- HUD
 function wHud(){const W=WING;if(!W)return;const el=$('wchk');if(W.mode!=='wing'){el.style.display='none';return}
  const R=W.rooms[W.cur];if(!R){el.style.display='none';return}const s=R.s;el.style.display='block';
  el.innerHTML=`<b>🔬 ${W.cur+1}/${W.rooms.length} · ${R.d.title}</b>`+R.d.checks.map(([t,f])=>`<div class="${f(s)?'ok':''}">${f(s)?'✔':'○'} ${t}</div>`).join('')+(R.d.meter?`<div class="mt">${R.d.meter(s)}</div>`:'')}
 // ---------- per-frame
-function wUpdate(dt,t){const W=WING;_ray.setFromCamera(_c,cam);const hitsR=_ray.intersectObjects(PICK,false);let aim=null,label=null;
- let hint=null;for(const h of hitsR){if(h.distance>3.2)break;const o=h.object.userData.hs;const l=o.label?o.label(W):o.l;if(!l)continue;if(l[0]==='❌'||l.indexOf('امسك شي')>=0){if(!hint)hint=[h.object,l];continue}aim=h.object;label=l;break}
+function wUpdate(dt,t){const W=WING;W.tipD=W.held?tipDist():1.25;_ray.setFromCamera(_c,cam);const hitsR=_ray.intersectObjects(PICK,false);let aim=null,label=null;
+ let hint=null;for(const h of hitsR){if(h.distance>3.2)break;if(!visChain(h.object))continue;const o=h.object.userData.hs;const l=o.label?o.label(W):o.l;if(!l)continue;if(l[0]==='❌'||l.indexOf('امسك شي')>=0){if(!hint)hint=[h.object,l];continue}aim=h.object;label=l;break}
  if(!aim&&hint){aim=hint[0];label=hint[1]}
  if(W.holding&&W.holding!==aim)W.holding=null;W.aim=aim;
  if(W.holding){const o=W.holding.userData.hs;o.act&&o.act(dt);label=o.label?o.label(W):label}
@@ -788,6 +793,8 @@ function resetWorld(){closeM&&$('modal').classList.remove('on');for(const o of [
  cam.clearViewOffset();hemi.intensity=.62;P.vx=P.vz=0}
 function goHub(){resetWorld();CI=9;try{history.replaceState(null,'','#lab')}catch(e){}startHub()}
 function goWing(ch){resetWorld();CI=10+ch;try{history.replaceState(null,'','#w'+ch)}catch(e){}startWing(ch)}
+
+function flipHeld(){const W=WING;if(!W||!W.held)return;W.held.obj.rotation.y+=Math.PI;W.held.flipped=!W.held.flipped;snd('clue');toast(W.held.flipped?'🔄 صار القطب الجنوبي S بالأمام':'🔄 صار القطب الشمالي N بالأمام',1800)}
 </script>
 <script>// ===== جناح الفصل الأول: الكهربائية الساكنة (يد اللاعب) =====
 const NAMES={comb:'المشط',balloon:'البالون',glass:'ساق الزجاج',plastic:'ساق البلاستيك',copper:'ساق النحاس',copperH:'ساق النحاس بالمقبض',test:'شحنة الاختبار',el:'الإلكترون'};
@@ -934,6 +941,138 @@ const W1=[
  q:[mcN('اتجاه المجال الكهربائي حول شحنة موجبة يكون:',['خارجاً منها (مبتعداً عنها)','داخلاً إليها','دائرياً حولها'],'خطوط المجال <b>تخرج</b> من الشحنة الموجبة.','السهم كان يأشر وين؟')]}
 ];
 const WINGS=[W1,...[1,2,3,4,5,6,7,8].map(i=>[consoleRoom(EXP[i])])];
+</script>
+<script>// ===== جناح الفصل الثاني: المغناطيسية (يد اللاعب) =====
+function grabbable(s,id,name,g,size,rot,off,flip){NAMES[id]=name;const hb=hit(size[0],size[1],size[2],0,0,0,g);
+ hs(hb,{label:()=>WING.held?null:'✋ امسك '+name,act(){grab(g,id,rot,off);WING.held.flip=!!flip;$('wdrop').style.display='block';$('wflip').style.display=flip?'block':'none'}});
+ s.items=s.items||{};s.items[id]={g,home:g.position.clone()};return g}
+function mkMag(x,y,z,len=.5,parent){const g=new THREE.Group();g.position.set(x,y,z);(parent||scene).add(g);const h=len/2;
+ mesh(new THREE.BoxGeometry(h,.09,.09),M(0xc2283a,{roughness:.4}),g,h/2);mesh(new THREE.BoxGeometry(h,.09,.09),M(0x2a62c9,{roughness:.4}),g,-h/2);
+ const n=plane(.08,.06,0,0,0,0,tex(['N'],64,48,'#c2283a','#fff',40,null));scene.remove(n);n.position.set(h*.6,.046,0);n.rotation.x=-Math.PI/2;g.add(n);
+ const sl=plane(.08,.06,0,0,0,0,tex(['S'],64,48,'#2a62c9','#fff',40,null));scene.remove(sl);sl.position.set(-h*.6,.046,0);sl.rotation.x=-Math.PI/2;g.add(sl);g.userData.len=len;return g}
+function magInfo(g){const c=g.getWorldPosition(new THREE.Vector3()),q=g.getWorldQuaternion(new THREE.Quaternion());return{c,u:new THREE.Vector3(1,0,0).applyQuaternion(q),len:g.userData.len||.5}}
+function Bat(p,mags){const B=new THREE.Vector3(0,0,-.04);mags.forEach(m=>{const r=p.clone().sub(m.c);const d=Math.max(r.length(),.08);r.divideScalar(d);const k=(m.m||1)*.02/(d*d*d);B.addScaledVector(r,3*m.u.dot(r)*k).addScaledVector(m.u,-k)});return B}
+function mkNeedle(x,y,z,parent,sc=1){const g=new THREE.Group();g.position.set(x,y,z);(parent||scene).add(g);const a=new THREE.Mesh(new THREE.ConeGeometry(.025*sc,.12*sc,8),M(0xc2283a,{emissive:0x300000}));a.rotation.z=-Math.PI/2;a.position.x=.06*sc;const b=new THREE.Mesh(new THREE.ConeGeometry(.025*sc,.12*sc,8),M(0xeeeeee));b.rotation.z=Math.PI/2;b.position.x=-.06*sc;g.add(a,b);return g}
+function pointNeedle(n,B,k=.15){const t=Math.atan2(-B.z,B.x);let d=t-n.rotation.y;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;n.rotation.y+=d*k}
+function mkCompassBody(x,y,z){cyl(.12,.12,.04,x,y,z,M(0x8a6a3a));const f=plane(.22,.22,x,y+.022,z,0,tex(['N'],128,128,'#fffaf0','#2a2416',40,null));f.rotation.x=-Math.PI/2;return mkNeedle(x,y+.04,z)}
+function mkPins(x,z,n=8){box(.5,.03,.32,x,.925,z,M(0x3a3f4a),false);const a=[];for(let k=0;k<n;k++){const p=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.1,6),M(0xdedede,{metalness:.9}));p.rotation.z=Math.PI/2;p.rotation.y=Math.random()*3;const h=[x+(Math.random()-.5)*.38,.95,z+(Math.random()-.5)*.22];p.position.set(...h);p.userData.h=h;scene.add(p);a.push(p)}return a}
+function pinsTo(pins,pts){pins.forEach((p,k)=>{const t=pts[k];if(t){p.position.lerp(t,.25);p.rotation.z=lerp(p.rotation.z,0,.2)}else{p.position.lerp(_v.set(...p.userData.h),.2);p.rotation.z=lerp(p.rotation.z,Math.PI/2,.2)}})}
+function magPole(){return WING.held&&WING.held.flipped?'S':'N'}
+function traceLines(mags,y,box,seeds){const L=[];seeds.forEach(s0=>{const pts=[s0.clone()];let p=s0.clone();for(let i=0;i<70;i++){const B=Bat(p,mags);B.y=0;if(B.length()<1e-6)break;B.normalize();p=p.clone().addScaledVector(B,.025);p.y=y;if(Math.abs(p.x-box[0])>box[1]||Math.abs(p.z-box[2])>box[3])break;if(mags.some(m=>pd(p,m.c.clone().addScaledVector(m.u,-m.len/2))<.04))break;pts.push(p)}if(pts.length>3)L.push(pts)});return L}
+function drawLines(L,col=0xf2d27a){const g=new THREE.Group();L.forEach(pts=>{const geo=new THREE.BufferGeometry().setFromPoints(pts);g.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:col})))});scene.add(g);return g}
+const W2=[
+{title:'ما هي المغناطيسية؟',steps:['١ امسك المغناطيس','٢ قرّبه من كل شي على الميز','لاحظ: يجذب الحديد بس','الخشب والنحاس والبلاستيك ما تنجذب'],
+ build(zc){desk(zc,3.6);const s={seen:{},tested:new Set(),att:new Set()};const m=mkMag(1.2,.98,zc+.4);grabbable(s,'mag','المغناطيس',m,[.55,.15,.15],[0,Math.PI/2,0],[0,0,-.18],true);
+  const objs=[['مشبك حديد',1,()=>box(.12,.01,.05,0,0,0,M(0x9aa0a8,{metalness:.8}),false)],['قطعة خشب',0,()=>box(.12,.06,.08,0,0,0,M(0x8a5a2b),false)],['مسمار حديد',1,()=>cyl(.012,.012,.16,0,0,0,M(0x9a9da3,{metalness:.8}),0,Math.PI/2)],['عملة نحاس',0,()=>cyl(.04,.04,.01,0,0,0,M(0xd27b3e,{metalness:.7}))],['غطاء بلاستيك',0,()=>cyl(.04,.04,.04,0,0,0,M(0x3a9ad8))]];
+  s.objs=objs.map(([n,iron,f],k)=>{const o=f();const h=new THREE.Vector3(-1.2+k*.5,.96,zc);o.position.copy(h);plane(.36,.1,h.x,.912,zc+.18,0,tex([n],240,70,'#fffaf0','#2a2416',34,null)).rotation.x=-Math.PI/2;return{o,iron,h,n}});return s},
+ update(s){const p=heldIs('mag')?heldPos():null;s.objs.forEach((o,k)=>{if(p&&pd(p,o.h)<.42){if(!s.tested.has(k)){s.tested.add(k);if(!o.iron)toast(o.n+': ما انجذبت ❌',1600)}if(o.iron){if(!s.att.has(k))toast(o.n+': انجذب للمغناطيس ✔',1600);s.att.add(k)}}
+  if(o.iron&&s.att.has(k)&&p)o.o.position.lerp(p.clone().add(_v.set(.03*k-.05,-.05,0)),.3);else o.o.position.lerp(o.h,.2)})},
+ checks:[['جرّب المغناطيس على ٤ أشياء أو أكثر',s=>s.tested.size>=4],['اجذب قطعتي الحديد',s=>s.att.size>=2]],done:s=>s.tested.size>=4&&s.att.size>=2,win:'المغناطيس جذب الحديد بس!',
+ q:[mcN('المغناطيسية هي قابلية المادة على:',['جذب القطع الحديدية إليها','جذب كل المواد','توليد الضوء','توصيل الكهربائية'],'<b>المغناطيسية</b>: قابلية المادة على جذب القطع الحديدية إليها.','شنو اللي انجذب؟')]},
+{title:'أنواع المواد المغناطيسية',steps:['ثلاث عينات معلّقة بخيوط','١ امسك المغناطيس القوي','٢ قرّبه من كل عينة ولاحظ','بزموث: تنافر ضعيف · بلاتين: تجاذب ضعيف · حديد: تجاذب قوي'],
+ build(zc){desk(zc,3.6);const s={seen:{}};const m=mkMag(1.3,.98,zc+.4,.6);grabbable(s,'mag','المغناطيس القوي',m,[.65,.15,.15],[0,Math.PI/2,0],[0,0,-.2],true);
+  box(2.2,.05,.05,-.3,2.1,zc,M(0x333333),false);cyl(.025,.025,1.2,-1.35,1.5,zc,M(0x333333));
+  s.sm=[['بزموث',0xe9c9d3,-1],['بلاتين',0xcfd2d8,.35],['حديد',0x55595f,1]].map(([n,c,t],k)=>{const x=-1+k*.7;cyl(.002,.002,.45,x,1.88,zc,M(0xffffff));const piv=grp(x,2.1,zc);mesh(new THREE.CylinderGeometry(.002,.002,.45,4),M(0xffffff),piv,0,-.22,0);mesh(new THREE.BoxGeometry(.1,.1,.1),M(c,{metalness:.6,roughness:.4}),piv,0,-.5,0);
+   plane(.3,.1,x,1.25,zc+.05,0,tex([n],200,64,'#fffaf0','#2a2416',38,null));return{piv,t,n,pos:new THREE.Vector3(x,1.6,zc)}});return s},
+ update(s){const p=heldIs('mag')?heldPos():null;s.sm.forEach((o,k)=>{let a=0;if(p&&pd(p,o.pos)<.45){s.seen[k]=1;const dir=Math.sign(p.x-o.pos.x)||1;a=o.t*dir*(o.t===1?.6:.18)}o.piv.rotation.z=lerp(o.piv.rotation.z,a,.12)})},
+ checks:[['قرّبه من البزموث',s=>s.seen[0]],['قرّبه من البلاتين',s=>s.seen[1]],['قرّبه من الحديد',s=>s.seen[2]]],done:s=>s.seen[0]&&s.seen[1]&&s.seen[2],win:'شفت الدايا والبارا والفيرومغناطيسية!',
+ q:[mcN('مادة البزموث تنافرت تنافراً ضعيفاً مع المغناطيس القوي، فهي مادة:',['دايامغناطيسية','بارامغناطيسية','فيرومغناطيسية'],'التنافر الضعيف ⇒ <b>دايامغناطيسية</b>.','تنافر ضعيف…')]},
+{title:'الأقطاب المغناطيسية',steps:['١ امسك المغناطيس','٢ غطّسه بصينية الدبابيس وارفعه','لاحظ: الدبابيس تتجمع عند الطرفين','الأقطاب: مناطق قوة المغناطيس العظمى'],
+ build(zc){desk(zc,3.2);const s={seen:{}};const m=mkMag(.9,.98,zc+.35,.5);s.m=m;grabbable(s,'mag','المغناطيس',m,[.55,.15,.15],[0,Math.PI/2,0],[0,0,-.18]);s.pins=mkPins(-.6,zc,10);s.tray=new THREE.Vector3(-.6,.95,zc);return s},
+ update(s){const p=heldIs('mag')?heldPos():null;if(p&&pd(p,s.tray)<.4)s.seen.dip=1;if(!heldIs('mag'))s.seen.dip&&(s.dropped=1);
+  if(s.seen.dip&&heldIs('mag')){const q=s.m.getWorldQuaternion(new THREE.Quaternion()),c=s.m.getWorldPosition(new THREE.Vector3()),u=new THREE.Vector3(1,0,0).applyQuaternion(q);const pts=s.pins.map((_,k)=>c.clone().addScaledVector(u,(k%2?1:-1)*(.22+Math.floor(k/2)*.01)).add(_v.set(0,-.06-(k%3)*.02,0)));pinsTo(s.pins,pts);s.seen.lift=1}else pinsTo(s.pins,[])},
+ checks:[['غطّس المغناطيس بالدبابيس',s=>s.seen.dip],['لاحظ وين تجمعت الدبابيس',s=>s.seen.lift]],done:s=>s.seen.lift,win:'الدبابيس تجمعت عند طرفي المغناطيس: الأقطاب!',
+ q:[mcN('تكون قوة المغناطيس أعظم ما يمكن عند:',['الأقطاب (الطرفين)','منتصف المغناطيس','كل المناطق بالتساوي'],'الدبابيس تجمعت عند <b>الأقطاب</b>.','وين تجمعت الدبابيس؟')]},
+{title:'التجاذب والتنافر بين الأقطاب',steps:['مغناطيس معلّق، قطبه الشمالي N باتجاهك','١ امسك المغناطيس وقرّب قطبه N ⇒ تنافر','٢ اضغط «🔄 اقلب» حتى يصير S بالأمام ⇒ تجاذب','المتشابهة تتنافر والمختلفة تتجاذب'],
+ build(zc){desk(zc,3.2);const s={seen:{},rot:0};cyl(.025,.025,1.3,-1.2,1.55,zc,M(0x333333));box(.9,.04,.04,-.8,2.2,zc,M(0x333333),false);cyl(.002,.002,.45,-.4,1.98,zc,M(0xffffff));
+  const hg=grp(-.4,1.72,zc);const hm=mkMag(0,0,0,.5,hg);hm.rotation.y=-Math.PI/2;s.hg=hg;const m=mkMag(.8,.98,zc+.4,.5);grabbable(s,'mag','المغناطيس',m,[.55,.15,.15],[0,Math.PI/2,0],[0,0,-.18],true);return s},
+ update(s){const p=heldIs('mag')?heldPos():null;const end=new THREE.Vector3(-.4+Math.sin(s.rot)*.25,1.72,s.hg.position.z+Math.cos(s.rot)*.25);let tr=0;
+  if(p&&pd(p,end)<.45){if(magPole()==='N'){tr=-1.1;s.seen.rep=1}else{tr=.6;s.seen.att=1}}s.rot=lerp(s.rot,tr,.08);s.hg.rotation.y=s.rot},
+ checks:[['قطب N قرب قطب N ⇒ تنافر',s=>s.seen.rep],['اقلب: قطب S قرب قطب N ⇒ تجاذب',s=>s.seen.att]],done:s=>s.seen.rep&&s.seen.att,win:'الأقطاب المتشابهة تتنافر والمختلفة تتجاذب!',
+ q:[mcN('قرّبنا القطب الجنوبي لمغناطيس من القطب الشمالي لمغناطيس معلّق:',['يتجاذبان','يتنافران','لا يتأثران'],'قطبان مختلفان ⇒ <b>تجاذب</b>.','مختلفان لو متشابهان؟')]},
+{title:'تقطيع المغناطيس',steps:['١ اضغط مطوّل على المغناطيس حتى تقطعه','٢ امسك وحدة من القطع وقرّبها من البوصلة','لاحظ: كل قطعة مغناطيس كامل بقطبين'],
+ build(zc){desk(zc,3.2);const s={seen:{},cut:0,c:0};const whole=mkMag(-.3,.98,zc+.2,.6);s.whole=whole;s.nd=mkCompassBody(.9,.95,zc-.1);
+  const a=mkMag(-.5,.98,zc+.2,.3),b=mkMag(-.05,.98,zc+.2,.3);a.visible=b.visible=false;s.a=a;s.b=b;
+  hs(hit(.65,.15,.2,-.3,.98,zc+.2),{hold:true,label:()=>s.cut||WING.held?null:`✂️ اقطع المغناطيس (${Math.round(s.c*100)}%)`,act(dt){if(!dt||s.cut)return;s.c+=dt*.8;if(s.c>=1){s.cut=1;whole.visible=false;a.visible=b.visible=true;snd('ok');toast('انقطع المغناطيس لقطعتين: كل قطعة إلها N و S!',3000)}}});
+  grabbable(s,'pa','نص المغناطيس',a,[.35,.15,.15],[0,Math.PI/2,0],[0,0,-.12],true);grabbable(s,'pb','نص المغناطيس الثاني',b,[.35,.15,.15],[0,Math.PI/2,0],[0,0,-.12],true);return s},
+ update(s){const mags=[];if(WING.held&&(heldIs('pa')||heldIs('pb'))){const i=magInfo(WING.held.obj);i.len=.3;mags.push(i);const p=heldPos();if(pd(p,s.nd.position)<.5)s.seen.test=1}pointNeedle(s.nd,Bat(s.nd.position.clone(),mags))},
+ checks:[['اقطع المغناطيس',s=>s.cut],['اختبر قطعة بالبوصلة',s=>s.seen.test]],done:s=>s.cut&&s.seen.test,win:'كل قطعة صارت مغناطيساً كاملاً بقطبين!',
+ q:[mcN('عند تقطيع ساق مغناطيسية إلى قطع صغيرة:',['كل قطعة تمتلك قطبين شمالياً وجنوبياً','تفقد مغناطيسيتها','كل قطعة لها قطب واحد'],'كل قطعة <b>مغناطيس كامل</b> بقطبين.','شنو سوّت البوصلة؟')]},
+{title:'رسم خطوط المجال بالبوصلة',steps:['ساق مغناطيسية بوسط الميز','١ امسك البوصلة الصغيرة','٢ حطها بالدوائر الخضراء حول المغناطيس','لاحظ اتجاه الإبرة بكل مكان'],
+ build(zc){desk(zc,3.6);const s={seen:{},placed:new Set()};const m=mkMag(0,.95,zc,.6);const info=magInfo(m);info.len=.6;s.info=info;
+  const cg=grp(1.3,.95,zc+.45);cyl(.06,.06,.03,0,0,0,M(0x8a6a3a));const cb=mesh(new THREE.CylinderGeometry(.06,.06,.03,16),M(0x8a6a3a),cg);mkNeedle(0,.03,0,cg,.6);grabbable(s,'cmp','البوصلة',cg,[.15,.12,.15],[0,0,0],[0,0,-.1]);
+  const spots=[[.55,0],[-.55,0],[0,.35],[0,-.35],[.4,.3],[-.4,-.3]];s.marks=[];
+  spots.forEach(([dx,dz],i)=>{const p=new THREE.Vector3(dx,.95,zc+dz);const r=new THREE.Mesh(new THREE.TorusGeometry(.07,.008,8,20),M(0x39ff9a,{emissive:0x116633}));r.rotation.x=Math.PI/2;r.position.copy(p);scene.add(r);
+   hs(hit(.18,.1,.18,p.x,p.y,p.z),{label:()=>heldIs('cmp')&&!s.placed.has(i)?'📍 حط البوصلة هنا':null,act(){s.placed.add(i);r.visible=false;const n=mkNeedle(p.x,p.y+.02,p.z,null,.8);n.rotation.y=Math.atan2(-Bat(p,[info]).z,Bat(p,[info]).x);snd('ok');
+    if(s.placed.size===6){drawLines(traceLines([info],.952,[0,1.5,zc,.55],[...Array(10)].map((_,k)=>{const a=-1.2+k*.27;return new THREE.Vector3(.3+Math.cos(a)*.05,.952,zc+Math.sin(a)*.05)})));toast('هاي خطوط المجال: تطلع من N وتدخل بـ S',3200)}}})});return s},
+ checks:[['امسك البوصلة',s=>s.placed.size||heldIs('cmp')],['حطها بالأماكن الستة',s=>s.placed.size===6]],done:s=>s.placed.size===6,win:'رسمت خطوط المجال المغناطيسي بالبوصلة!',meter:s=>'📍 '+s.placed.size+' / 6',
+ q:[mcN('خطوط المجال المغناطيسي خارج المغناطيس تتجه:',['من القطب الشمالي نحو الجنوبي','من الجنوبي نحو الشمالي','بشكل عشوائي'],'تطلع من <b>N</b> وتدخل بـ <b>S</b>.','الإبرة كانت تأشر وين؟')]},
+{title:'برادة الحديد',steps:['لوح زجاج فوق ساق مغناطيسية','١ امسك علبة برادة الحديد','٢ اضغط مطوّل فوق اللوح حتى تنثرها','٣ انقر على اللوح بلطف ولاحظ'],
+ build(zc){desk(zc,3.2);const s={seen:{},amt:0,tap:0};mkMag(0,.95,zc,.5);const info=magInfo({getWorldPosition:v=>v.set(0,.95,zc),getWorldQuaternion:q=>q.set(0,0,0,1),userData:{len:.5}});info.len=.5;
+  box(1.4,.02,.9,0,1.02,zc,M(0xcfe8ff,{transparent:true,opacity:.3,roughness:.05}),false);
+  const sh=grp(1.1,1.0,zc+.4);mesh(new THREE.CylinderGeometry(.05,.05,.16,14),M(0x777777),sh);mesh(new THREE.CylinderGeometry(.052,.052,.03,14),M(0xdddddd),sh,0,.09,0);grabbable(s,'sh','علبة البرادة',sh,[.14,.2,.14],[0,0,0],[0,0,-.1]);
+  const N=160,geo=new THREE.BoxGeometry(.018,.004,.004),mat=M(0x222222),fl=[];for(let i=0;i<N;i++){const f=new THREE.Mesh(geo,mat);f.visible=false;f.position.set((Math.random()-.5)*1.3,1.035,zc+(Math.random()-.5)*.82);f.rotation.y=Math.random()*3;scene.add(f);fl.push(f)}s.fl=fl;
+  hs(hit(1.4,.1,.9,0,1.04,zc),{hold:true,label:()=>heldIs('sh')?(s.amt<1?`🧂 انثر البرادة (${Math.round(s.amt*100)}%)`:'✅ خلّصت النثر، رجّع العلبة'):(!WING.held&&s.amt>=1?'👆 انقر على اللوح بلطف':null),
+   act(dt){if(heldIs('sh')){if(dt){s.amt=Math.min(1,s.amt+dt*.5);fl.forEach((f,i)=>f.visible=i<s.amt*N)}}else if(!dt&&s.amt>=1&&!WING.held){s.tap=1;snd('clue');fl.forEach(f=>{const B=Bat(f.position,[info]);f.userData.r=Math.atan2(-B.z,B.x)});toast('البرادة ترتّبت بشكل خطوط المجال المغناطيسي!',3000)}}});
+  return s},
+ update(s){if(s.tap)s.fl.forEach(f=>{if(f.userData.r!=null){let d=f.userData.r-f.rotation.y;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;f.rotation.y+=d*.15}})},
+ checks:[['انثر البرادة على اللوح',s=>s.amt>=1],['انقر على اللوح',s=>s.tap]],done:s=>s.tap,win:'البرادة رسمت خطوط المجال المغناطيسي!',
+ q:[mcN('ترتّبت برادة الحديد حول المغناطيس بشكل خطوط تمثل:',['خطوط المجال المغناطيسي','خطوط المجال الكهربائي','أشعة ضوئية'],'تمثل <b>خطوط المجال المغناطيسي</b>.','شنو اللي رسمته البرادة؟')]},
+{title:'المجال ينفذ خلال المواد',steps:['ورقة مقوّى (كارتون) فوقها مسامير صغيرة','١ امسك المغناطيس','٢ حرّكه تحت الكارتون','لاحظ: المسامير تتحرك ويه المغناطيس'],
+ build(zc){desk(zc,3.2);const s={seen:{},mv:0};box(.08,.35,.6,-.6,1.08,zc,M(0x5a3b22),false);box(.08,.35,.6,.6,1.08,zc,M(0x5a3b22),false);const cd=box(1.4,.02,.75,0,1.26,zc,M(0xc8a46a,{roughness:1}),false);
+  const m=mkMag(1.25,.98,zc+.45,.4);grabbable(s,'mag','المغناطيس',m,[.45,.15,.15],[0,Math.PI/2,0],[0,0,-.15]);
+  s.ns=[0,1,2].map(k=>{const n=cyl(.008,.008,.12,-.1+k*.06,1.275,zc,M(0x9a9da3,{metalness:.8}),0,Math.PI/2);n.userData.h=n.position.clone();return n});s.c0=new THREE.Vector3(0,1.27,zc);return s},
+ update(s){const p=heldIs('mag')?heldPos():null;if(p&&Math.abs(p.x)<.75&&Math.abs(p.z-s.c0.z)<.55&&p.y<1.6){s.ns.forEach((n,k)=>{const t=new THREE.Vector3(p.x-.06+k*.06,1.275,p.z);const d=t.distanceTo(n.position);n.position.lerp(t,.12);s.mv+=d*.02})}},
+ checks:[['حرّك المغناطيس تحت الكارتون',s=>s.mv>.4]],done:s=>s.mv>.4,win:'المجال المغناطيسي نفذ خلال الكارتون وحرّك المسامير!',
+ q:[mcN('حركة المسامير فوق الكارتون ويه المغناطيس تحت الكارتون تدل على:',['إن المجال المغناطيسي ينفذ خلال الكارتون','إن الكارتون مغناطيس','إن المسامير مشحونة'],'المجال المغناطيسي <b>ينفذ</b> خلال الكارتون (وحتى خلال جسم الإنسان).','شنو عبر الكارتون؟')]},
+{title:'التمغنط بالدلك',steps:['١ امسك المغناطيس','٢ اضغط مطوّل على المسمار وادلكه باتجاه واحد','٣ رجّع المغناطيس وامسك المسمار','٤ قرّبه من الدبابيس'],
+ build(zc){desk(zc,3.6);const s={seen:{},st:0};const nl=grp(-.2,.97,zc+.1);mesh(new THREE.CylinderGeometry(.015,.015,.5,10),M(0x9a9da3,{metalness:.8,roughness:.3}),nl).rotation.z=Math.PI/2;s.nl=nl;
+  grabbable(s,'nail','المسمار',nl,[.55,.1,.1],[0,Math.PI/2,0],[0,0,-.18]);const m=mkMag(1.2,.98,zc+.4,.4);grabbable(s,'mag','المغناطيس',m,[.45,.15,.15],[0,Math.PI/2,0],[0,0,-.15]);
+  hs(hit(.6,.15,.2,-.2,.97,zc+.1),{hold:true,label:()=>heldIs('mag')?`🧲 ادلك المسمار (${Math.min(5,Math.floor(s.st))}/5 دلكات)`:null,act(dt){if(dt&&heldIs('mag')){const b=Math.floor(s.st);s.st+=dt*1.6;if(Math.floor(s.st)>b){snd('clue');if(Math.floor(s.st)===5)toast('المسمار صار مغناطيساً! رجّع المغناطيس وامسك المسمار',3200)}}}});
+  s.pins=mkPins(-1.1,zc-.25,8);s.tray=new THREE.Vector3(-1.1,.95,zc-.25);return s},
+ update(s){const p=heldIs('nail')?heldPos():null;const k=Math.min(5,Math.floor(s.st));let pts=[];if(p&&pd(p,s.tray)<.45&&k){const c=s.nl.getWorldPosition(new THREE.Vector3()),q=s.nl.getWorldQuaternion(new THREE.Quaternion()),u=new THREE.Vector3(1,0,0).applyQuaternion(q);s.lift=Math.max(s.lift||0,k);for(let i=0;i<k;i++)pts.push(c.clone().addScaledVector(u,.26).add(_v.set(0,-.05-i*.02,0)))}else if(heldIs('nail')&&s.lift){const c=s.nl.getWorldPosition(new THREE.Vector3()),q=s.nl.getWorldQuaternion(new THREE.Quaternion()),u=new THREE.Vector3(1,0,0).applyQuaternion(q);for(let i=0;i<s.lift;i++)pts.push(c.clone().addScaledVector(u,.26).add(_v.set(0,-.05-i*.02,0)))}pinsTo(s.pins,pts)},
+ checks:[['ادلك المسمار ٥ دلكات',s=>s.st>=5],['ارفع ٤ دبابيس بالمسمار',s=>(s.lift||0)>=4]],done:s=>(s.lift||0)>=4,win:'مغنطت المسمار بالدلك!',
+ q:[mcN('في التمغنط بالدلك، الطرف اللي ينتهي عنده الدلك يتولد فيه قطب:',['مخالف لقطب المغناطيس الدالك','مشابه لقطب المغناطيس الدالك','ما يتولد قطب'],'نهاية الدلك يتولد فيها قطب <b>مخالف</b> لقطب المغناطيس الدالك.','راجع لوحة الخطوات.')]},
+{title:'التمغنط بالحث (بالتقريب)',steps:['مسمار حديد معلّق فوق الدبابيس','١ امسك المغناطيس','٢ قرّبه من رأس المسمار بدون لمس','٣ أبعده ولاحظ الدبابيس'],
+ build(zc){desk(zc,3.2);const s={seen:{}};cyl(.025,.025,1.1,-.9,1.45,zc,M(0x333333));box(.6,.04,.04,-.6,2.0,zc,M(0x333333),false);cyl(.012,.012,.45,-.3,1.72,zc,M(0x9a9da3,{metalness:.8}));s.tip=new THREE.Vector3(-.3,1.49,zc);s.top=new THREE.Vector3(-.3,1.95,zc);
+  s.pins=mkPins(-.3,zc,6);s.pins.forEach(p=>{p.userData.h[1]=.95});const m=mkMag(1.0,.98,zc+.4,.4);grabbable(s,'mag','المغناطيس',m,[.45,.15,.15],[0,Math.PI/2,0],[0,0,-.15]);return s},
+ update(s){const p=heldIs('mag')?heldPos():null;const on=p&&pd(p,s.top)<.45;if(on)s.seen.on=1;if(!on&&s.seen.on&&s.seen.lifted)s.seen.off=1;
+  const pts=on?s.pins.slice(0,4).map((_,i)=>s.tip.clone().add(_v.set((i-1.5)*.02,-.05-(i%2)*.03,0))):[];if(on&&s.pins[0].position.y>1.2)s.seen.lifted=1;pinsTo(s.pins,pts)},
+ checks:[['قرّب المغناطيس من رأس المسمار',s=>s.seen.lifted],['أبعده ولاحظ',s=>s.seen.off]],done:s=>s.seen.off,win:'المسمار تمغنط بالحث وجذب الدبابيس، ولما بعّدت المغناطيس وقعت!',
+ q:[mcN('مسمار حديد قرب القطب الشمالي لمغناطيس، طرفه القريب يصبح:',['قطباً جنوبياً','قطباً شمالياً'],'بالحث: الطرف القريب يتولد فيه قطب <b>مخالف</b>.','مخالف لو مشابه؟')]},
+{title:'المغناطيس الكهربائي',steps:['مسمار حديد ملفوف عليه سلك ومربوط ببطارية','١ أغلق المفتاح ولاحظ الدبابيس','٢ زيّد عدد اللفات أو البطاريات','٣ افتح المفتاح ولاحظ'],
+ build(zc){desk(zc,3.6);const s={seen:{},on:false,turns:1,cells:1};cyl(.018,.018,.5,-.3,1.35,zc,M(0x9a9da3,{metalness:.8}));s.coil=[];for(let k=0;k<16;k++)s.coil.push(tor(.035,.008,-.3,1.18+k*.02,zc,M(0xd27b3e,{metalness:.6}),Math.PI/2));
+  cyl(.025,.025,1.0,-.9,1.4,zc,M(0x333333));box(.7,.04,.04,-.6,1.9,zc,M(0x333333),false);s.pins=mkPins(-.3,zc,10);s.tip=new THREE.Vector3(-.3,1.1,zc);
+  s.bat=[0,1].map(k=>{const b=box(.18,.26,.18,.5+k*.22,1.05,zc+.1,M(0x222222),false);b.visible=k===0;return b});const sw=box(.22,.05,.12,1.15,.95,zc+.15,M(0x555555),false);const lv=box(.2,.02,.03,1.15,1.0,zc+.15,M(0xc2283a),false);s.lv=lv;
+  const btn=(x,lb,f)=>{const m=box(.36,.12,.18,x,1.0,zc+.42,M(0xf2d27a),false);plane(.34,.1,x,1.065,zc+.42,0,tex([lb],240,70,'#f2d27a','#1b1200',30,null)).rotation.x=-Math.PI/2;hs(m,{label:()=>WING.held?null:'👆 '+lb,act(){f();snd('clue')}})};
+  hs(hit(.3,.15,.2,1.15,.98,zc+.15),{label:()=>WING.held?null:(s.on?'🔓 افتح المفتاح':'🔒 أغلق المفتاح'),act(){s.on=!s.on;snd('clue');if(s.on)s.seen.on=1;if(!s.on&&s.seen.more)s.seen.off=1}});
+  btn(.15,'➕ زيّد اللفات',()=>{s.turns=s.turns===1?2:1;if(s.turns===2)s.seen.t=1});btn(.6,'🔋 زيّد بطارية',()=>{s.cells=s.cells===1?2:1;if(s.cells===2)s.seen.c=1});return s},
+ update(s){s.coil.forEach((c,k)=>c.visible=k<(s.turns===2?16:8));s.bat[1].visible=s.cells===2;s.lv.rotation.z=s.on?0:.5;const n=s.on?Math.min(10,2*s.turns*s.cells+ (s.turns*s.cells>1?2:0)):0;if(n>=6)s.seen.more=1;
+  pinsTo(s.pins,[...Array(n)].map((_,i)=>s.tip.clone().add(_v.set(((i%4)-1.5)*.02,-.04-Math.floor(i/4)*.035,0))))},
+ meter:s=>`اللفات: ${s.turns===2?'كثيرة':'قليلة'} · البطاريات: ${s.cells} · المفتاح: ${s.on?'مغلق':'مفتوح'}`,
+ checks:[['أغلق المفتاح: المسمار يجذب الدبابيس',s=>s.seen.on],['زيّد اللفات أو البطاريات (٦ دبابيس أو أكثر)',s=>s.seen.more],['افتح المفتاح: الدبابيس تطيح',s=>s.seen.off]],done:s=>s.seen.off,win:'سويت مغناطيساً كهربائياً، وقوته زادت بزيادة اللفات والتيار!',
+ q:[mcN('تعتمد قوة المغناطيس الكهربائي على:',['مقدار التيار وعدد اللفات ونوع مادة القلب','لون السلك','طول المنضدة'],'تعتمد على <b>التيار</b> و<b>عدد اللفات</b> و<b>نوع المادة</b>.','شنو اللي زاد عدد الدبابيس؟')]},
+{title:'فقدان المغناطيسية',steps:['مسماران ممغنطان ماسكين دبابيس','١ امسك المطرقة واطرق المسمار الأول بقوة','٢ شغّل اللهب تحت المسمار الثاني','لاحظ: الدبابيس تطيح = فقد مغناطيسيته'],
+ build(zc){desk(zc,3.6);const s={seen:{},h:0,ht:0,fire:false};const mk=x=>{cyl(.025,.025,.9,x-.35,1.35,zc,M(0x333333));box(.4,.04,.04,x-.18,1.8,zc,M(0x333333),false);cyl(.015,.015,.45,x,1.55,zc,M(0x9a9da3,{metalness:.8}));return mkPins(x,zc+.25,4)};
+  s.pa=mk(-.6);s.pb=mk(.7);s.ta=new THREE.Vector3(-.6,1.32,zc);s.tb=new THREE.Vector3(.7,1.32,zc);
+  const hm=grp(-1.3,.98,zc+.4);mesh(new THREE.CylinderGeometry(.015,.015,.35,8),M(0x8a5a2b),hm).rotation.z=Math.PI/2;mesh(new THREE.BoxGeometry(.06,.1,.06),M(0x555555,{metalness:.7}),hm,.17,0,0);grabbable(s,'ham','المطرقة',hm,[.4,.15,.15],[0,Math.PI/2,0],[0,0,-.15]);
+  hs(hit(.12,.5,.15,-.6,1.55,zc),{hold:true,label:()=>heldIs('ham')&&s.h<1?`🔨 اطرق المسمار بقوة (${Math.round(s.h*100)}%)`:null,act(dt){if(dt&&heldIs('ham')&&s.h<1){const b=Math.floor(s.h*5);s.h+=dt*.5;if(Math.floor(s.h*5)>b)snd('no');if(s.h>=1)toast('الطرق القوي خربط ترتيب المناطق المغناطيسية ⇒ وقعت الدبابيس!',3200)}}});
+  const fl=new THREE.Mesh(new THREE.ConeGeometry(.06,.2,10),M(0xff7a1a,{emissive:0xff5500,transparent:true,opacity:.85}));fl.position.set(.7,1.12,zc);fl.visible=false;scene.add(fl);s.fl=fl;cyl(.06,.07,.12,.7,.98,zc,M(0x3a3f4a));
+  hs(hit(.2,.2,.2,.7,1.0,zc),{label:()=>WING.held?null:(s.fire?'🔥 أطفئ اللهب':'🔥 شغّل اللهب تحت المسمار'),act(){s.fire=!s.fire}});return s},
+ update(s,dt,t){s.fl.visible=s.fire;if(s.fire){s.ht+=dt;s.fl.scale.y=1+Math.sin(t*20)*.15;if(s.ht>2&&!s.burnt){s.burnt=1;toast('التسخين الشديد أفقد المسمار مغناطيسيته ⇒ وقعت الدبابيس!',3200)}}
+  pinsTo(s.pa,s.h>=1?[]:s.pa.map((_,i)=>s.ta.clone().add(_v.set((i-1.5)*.02,-.05-(i%2)*.03,0))));pinsTo(s.pb,s.burnt?[]:s.pb.map((_,i)=>s.tb.clone().add(_v.set((i-1.5)*.02,-.05-(i%2)*.03,0))))},
+ checks:[['اطرق المسمار الأول',s=>s.h>=1],['سخّن المسمار الثاني',s=>s.burnt]],done:s=>s.h>=1&&s.burnt,win:'الطرق القوي والتسخين الشديد يفقدان المغناطيس مغناطيسيته!',
+ q:[mcN('يفقد المغناطيس مغناطيسيته:',['بالطرق القوي والتسخين الشديد','بتقطيعه','بوضعه بحافظة'],'<b>الطرق القوي</b> و<b>التسخين الشديد</b>.','شنو سويت بالمسمارين؟')]},
+{title:'الحافظة المغناطيسية',steps:['بوصلة قرب مغناطيس: الإبرة منحرفة','١ امسك الحافظة (صندوق حديد مطاوع)','٢ غطّي بيها البوصلة','لاحظ: الإبرة رجعت تأشر للشمال'],
+ build(zc){desk(zc,3.2);const s={seen:{},cov:false};s.nd=mkCompassBody(0,.95,zc);const m=mkMag(-.35,.95,zc+.12,.4);m.rotation.y=-.6;s.mi=magInfo(m);s.mi.len=.4;s.mi.m=2;
+  const bx=grp(1.0,1.02,zc+.35);const bm=M(0x6f7378,{metalness:.7,roughness:.4,transparent:true,opacity:.85});mesh(new THREE.BoxGeometry(.3,.02,.3),bm,bx,0,.08,0);[[0,.15],[0,-.15],[.15,0],[-.15,0]].forEach(([x,z])=>mesh(new THREE.BoxGeometry(x?.02:.3,.16,z?.02:.3),bm,bx,x,0,z));s.bx=bx;
+  grabbable(s,'box','الحافظة',bx,[.32,.2,.32],[0,0,0],[0,-.02,-.12]);
+  hs(hit(.3,.12,.3,0,.98,zc),{label:()=>heldIs('box')?'🛡️ غطّي البوصلة بالحافظة':(s.cov&&!WING.held?'✋ شيل الحافظة':null),act(){if(heldIs('box')){drop();bx.position.set(0,1.03,zc);s.cov=true;snd('ok');toast('الحافظة حمت البوصلة من مجال المغناطيس الخارجي ⇒ الإبرة رجعت للشمال',3500)}else{bx.position.copy(s.items.box.home);s.cov=false}}});return s},
+ update(s){pointNeedle(s.nd,s.cov?new THREE.Vector3(0,0,-1):Bat(s.nd.position.clone(),[s.mi]),.08);if(!s.cov)s.seen.dev=1},
+ checks:[['لاحظ انحراف الإبرة بسبب المغناطيس',s=>s.seen.dev],['غطّي البوصلة بالحافظة',s=>s.cov]],done:s=>s.cov,win:'الحافظة المغناطيسية حمت البوصلة من المجال الخارجي!',
+ q:[mcN('الحافظة المغناطيسية هي:',['مادة فيرومغناطيسية تحمي الأجهزة من التأثيرات المغناطيسية الخارجية','مادة دايامغناطيسية','مغناطيس كهربائي'],'الحافظة: مادة <b>فيرومغناطيسية</b> تحمي الأجهزة وتحفظ المغانط.','من شنو مصنوعة؟')]}
+];
+WINGS[1]=W2;
 </script>
 <script>
 const $=id=>document.getElementById(id);
@@ -1114,7 +1253,7 @@ function build(){
  built=true}
 // ---------- player & input
 const P={x:0,z:-2,yaw:0,pitch:0,ty:0,tp:0,vx:0,vz:0,bob:0,lastStep:0};const keys={};let joy={x:0,y:0},paused=true;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(e.key==='Shift')keys.shift=1;if(k==='e'&&!paused){if(WING){if(!e.repeat)wPress()}else interact()}if(k==='q'&&WING)drop();if(e.key==='Escape'&&!paused&&!document.pointerLockElement)pauseMenu()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(e.key==='Shift')keys.shift=1;if(k==='e'&&!paused){if(WING){if(!e.repeat)wPress()}else interact()}if(k==='q'&&WING)drop();if(k==='f'&&WING)flipHeld();if(e.key==='Escape'&&!paused&&!document.pointerLockElement)pauseMenu()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0;if(e.key.toLowerCase()==='e')wRelease();if(e.key==='Shift')keys.shift=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const gl=$('gl'),jb=$('joy'),kn=$('knob');let jid=null,lid=null,jx=0,jy=0,lx=0,ly=0;
