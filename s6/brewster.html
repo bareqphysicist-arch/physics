@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاستقطاب بالانعكاس وزاوية بروستر · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>7) الاستقطاب بالانعكاس وزاوية بروستر</h1><div class="sub">tanθp = n: المنعكس مستقطب كلياً والزاوية بين المنعكس والمنكسر 90° <span class="wz">وزاري مع الرسم</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="ctl"><label>زاوية السقوط <b id="iv"></b></label><input id="i" type="range" min="0" max="89" step="0.5" value="30"></div>
+ <div class="ctl"><label>معامل انكسار الوسط n <b id="nv"></b></label><input id="n" type="range" min="110" max="200" value="133"></div>
+ <div class="btns" id="nb"><button class="alt" data-n="133">ماء 1.33</button><button class="alt" data-n="150">زجاج 1.5</button><button class="alt" data-n="177">عقيق أزرق 1.77</button></div>
+ <div class="btns" style="margin-top:8px"><button id="go">🎯 اضبط على زاوية بروستر</button></div></div>
+<div class="law"><div class="eq">tanθp = n</div><div class="eq">n = 1 / sinθc</div><div id="calc"></div></div>
+<div class="note">● النقاط: تذبذب عمودي على مستوى الرسم · ┃ الخطوط القصيرة: تذبذب موازٍ له. عند زاوية بروستر <b>يختفي الخط القصير من المنعكس</b> فيصير مستقطباً كلياً.</div>
+<div class="navx"><a class="nb" href="polar.html">→ السابقة</a><a class="nb nx" href="scatter.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+function WL(l){let r=0,q=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){q=(l-440)/50;b=1}else if(l<510){q=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;q=1}else if(l<645){r=1;q=-(l-645)/65}else r=1;
+ const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;return [r*f,q*f,b*f]}
+function WC(l,a){const c=WL(l);return `rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a==null?1:a})`}
+const SPEC=[];for(let l=400;l<=700;l+=10)SPEC.push(l);
+const SN=[0,0,0];SPEC.forEach(l=>{const c=WL(l);SN[0]+=c[0];SN[1]+=c[1];SN[2]+=c[2]});
+function white(fn){const o=[0,0,0];SPEC.forEach(l=>{const c=WL(l),k=fn(l);o[0]+=c[0]*k;o[1]+=c[1]*k;o[2]+=c[2]*k});return [o[0]/SN[0],o[1]/SN[1],o[2]/SN[2]]}
+function rgb(a){return `rgb(${Math.min(255,a[0]*255)|0},${Math.min(255,a[1]*255)|0},${Math.min(255,a[2]*255)|0})`}
+function PAUSE(id){$(id).onclick=()=>{run=!run;$(id).textContent=run?'⏸ إيقاف':'▶ تشغيل'}}
+function BOX(x,y,w,h){g.fillStyle='rgba(255,255,255,.93)';g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.stroke()}
+
+document.querySelectorAll('#nb button').forEach(b=>b.onclick=()=>{$('n').value=b.dataset.n});$('go').onclick=()=>{$('i').value=(Math.atan($('n').value/100)*180/Math.PI).toFixed(1)};
+function marks(x1,y1,x2,y2,dot,dash,col){const n=5;for(let k=1;k<=n;k++){const x=x1+(x2-x1)*k/(n+1),y=y1+(y2-y1)*k/(n+1);if(dot>0.03){g.globalAlpha=Math.min(1,dot);C(x,y,7,col)}
+ if(dash>0.03){const a=Math.atan2(y2-y1,x2-x1)+Math.PI/2,xx=x+(x2-x1)/(n+1)/2,yy=y+(y2-y1)/(n+1)/2;g.globalAlpha=Math.min(1,dash);L(xx-20*Math.cos(a),yy-20*Math.sin(a),xx+20*Math.cos(a),yy+20*Math.sin(a),col,4)}g.globalAlpha=1}}
+function draw(){const i=+$('i').value*Math.PI/180,n=$('n').value/100;$('iv').textContent=$('i').value+'°';$('nv').textContent=n.toFixed(2);BG();
+ const O=[600,340],Lr=330;g.fillStyle='#cfe6f7';g.fillRect(0,O[1],W,H-O[1]);L(0,O[1],W,O[1],'#3d8bd9',4);g.setLineDash([10,8]);L(O[0],20,O[0],H-20,'#8a93a6',2);g.setLineDash([]);
+ T('هواء',1120,O[1]-20,'800 22px Alexandria','#8a93a6');T('وسط n = '+n.toFixed(2),1080,O[1]+40,'800 22px Alexandria','#2459c9');
+ const r=Math.asin(Math.sin(i)/n),ci=Math.cos(i),ct=Math.cos(r);
+ const rs=(ci-n*ct)/(ci+n*ct),rp=(n*ci-ct)/(n*ci+ct),Rs=rs*rs,Rp=rp*rp,DoP=(Rs+Rp)>0?(Rs-Rp)/(Rs+Rp):0;
+ const I=[O[0]-Lr*Math.sin(i),O[1]-Lr*Math.cos(i)],Rf=[O[0]+Lr*Math.sin(i),O[1]-Lr*Math.cos(i)],F=[O[0]+Lr*Math.sin(r),O[1]+Lr*Math.cos(r)];
+ AR(I[0],I[1],O[0],O[1],'#e08a1e',6,18);marks(I[0],I[1],O[0],O[1],1,1,'#e08a1e');
+ AR(O[0],O[1],Rf[0],Rf[1],'#c8283f',6,18);marks(O[0],O[1],Rf[0],Rf[1],1,Rs>0?Rp/Rs:1,'#c8283f');
+ AR(O[0],O[1],F[0],F[1],'#0f7a5c',6,18);marks(O[0],O[1],F[0],F[1],Math.max(0.35,1-Rs),1,'#0f7a5c');
+ g.strokeStyle='#16203a';g.lineWidth=3;g.beginPath();g.arc(O[0],O[1],80,-Math.PI/2-i,-Math.PI/2);g.stroke();TL('θ='+(i*180/Math.PI).toFixed(1)+'°',O[0]-70,O[1]-110,'800 20px Alexandria');
+ const ang=(Math.PI-i-r)*180/Math.PI;
+ g.strokeStyle=Math.abs(ang-90)<1.2?'#0f7a5c':'#8a93a6';g.beginPath();g.arc(O[0],O[1],56,Math.PI/2-r,-Math.PI/2+i,true);g.stroke();
+ TL(ang.toFixed(1)+'°',O[0]+110,O[1]+20,'800 20px Alexandria',Math.abs(ang-90)<1.2?'#0f7a5c':'#4a5466');
+ T('ساقط غير مستقطب',I[0]+40,I[1]-20,'800 20px Alexandria','#e08a1e');T('منعكس',Rf[0]-30,Rf[1]-20,'800 20px Alexandria','#c8283f');T('منكسر',F[0]+60,F[1],'800 20px Alexandria','#0f7a5c');
+ // DoP bar
+ BOX(20,20,330,110);T('درجة استقطاب المنعكس',185,50,'800 18px Alexandria');g.fillStyle='#e8edf6';g.fillRect(40,70,290,30);g.fillStyle=DoP>0.98?'#0f7a5c':'#c49a3c';g.fillRect(40,70,290*DoP,30);T((DoP*100).toFixed(0)+'%',185,93,'800 20px Alexandria','#16203a');
+ const tp=Math.atan(n)*180/Math.PI,tc=Math.asin(1/n)*180/Math.PI;
+ $('calc').innerHTML=`θp = tan⁻¹(${n.toFixed(2)}) = <span class="v ltr">${tp.toFixed(1)}°</span><br>θc = sin⁻¹(1/${n.toFixed(2)}) = <span class="v ltr">${tc.toFixed(1)}°</span><br>`+
+  (i<0.01?'<b style="color:#ff8a9a">سقوط عمودي: لا يحصل استقطاب</b>':DoP>0.985?'<b style="color:#7fe0b0">زاوية بروستر! المنعكس مستقطب كلياً والمنكسر جزئياً، والزاوية بينهما 90°</b>':'المنعكس مستقطب <b>جزئياً</b>: تزداد درجة الاستقطاب بزيادة زاوية السقوط حتى θp')}
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

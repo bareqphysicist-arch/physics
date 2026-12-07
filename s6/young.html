@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجربة شقي يونك · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>2) تجربة شقي يونك</h1><div class="sub">هدب التداخل وفاصلة الهدب Δy = λL/d، والضوء الأبيض وتحت الماء <span class="wz">تكرر كثيراً</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="ctl"><label>الطول الموجي λ <b id="lv"></b></label><input id="lam" type="range" min="400" max="700" value="600"></div>
+ <div class="ctl"><label>البعد بين الشقين d <b id="dv"></b></label><input id="d" type="range" min="10" max="100" value="20"></div>
+ <div class="ctl"><label>بعد الشاشة L <b id="Lv"></b></label><input id="L" type="range" min="5" max="30" value="10"></div>
+ <div class="ctl"><label>رتبة الهدب m <b id="mv"></b></label><input id="m" type="range" min="-4" max="4" value="2"></div>
+ <div class="btns" id="kb"><button class="alt on" data-k="0">مضيء</button><button class="alt" data-k="1">مظلم</button></div>
+ <div class="btns" style="margin-top:8px"><button class="alt" id="wh">🌈 ضوء أبيض</button><button class="alt" id="wa">💧 تحت الماء</button><button class="alt" id="ic">⚠ مصدران غير متشاكهين</button></div></div>
+<div class="law"><div class="eq">Δy = λL / d</div><div class="eq">y<sub>m</sub> = mλL / d</div><div id="calc"></div></div>
+<div class="note" id="nt"></div>
+<div class="navx"><a class="nb" href="interf.html">→ السابقة</a><a class="nb nx" href="film.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+function WL(l){let r=0,q=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){q=(l-440)/50;b=1}else if(l<510){q=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;q=1}else if(l<645){r=1;q=-(l-645)/65}else r=1;
+ const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;return [r*f,q*f,b*f]}
+function WC(l,a){const c=WL(l);return `rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a==null?1:a})`}
+const SPEC=[];for(let l=400;l<=700;l+=10)SPEC.push(l);
+const SN=[0,0,0];SPEC.forEach(l=>{const c=WL(l);SN[0]+=c[0];SN[1]+=c[1];SN[2]+=c[2]});
+function white(fn){const o=[0,0,0];SPEC.forEach(l=>{const c=WL(l),k=fn(l);o[0]+=c[0]*k;o[1]+=c[1]*k;o[2]+=c[2]*k});return [o[0]/SN[0],o[1]/SN[1],o[2]/SN[2]]}
+function rgb(a){return `rgb(${Math.min(255,a[0]*255)|0},${Math.min(255,a[1]*255)|0},${Math.min(255,a[2]*255)|0})`}
+function PAUSE(id){$(id).onclick=()=>{run=!run;$(id).textContent=run?'⏸ إيقاف':'▶ تشغيل'}}
+function BOX(x,y,w,h){g.fillStyle='rgba(255,255,255,.93)';g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.stroke()}
+
+let kd=0,wh=0,wa=0,ic=0;
+document.querySelectorAll('#kb button').forEach(b=>b.onclick=()=>{kd=+b.dataset.k;document.querySelectorAll('#kb button').forEach(x=>x.classList.toggle('on',x===b))});
+[['wh',()=>wh^=1],['wa',()=>wa^=1],['ic',()=>ic^=1]].forEach(([id,f])=>$(id).onclick=()=>{f();$(id).classList.toggle('on')});
+function draw(){const lam0=+$('lam').value,d=+$('d').value/100,Lm=+$('L').value/10,m=+$('m').value;const n=wa?1.33:1,lam=lam0/n;
+ $('lv').textContent=lam0+' nm';$('dv').textContent=d.toFixed(2)+' mm';$('Lv').textContent=Lm.toFixed(1)+' m';$('mv').textContent=m;
+ const dy=lam*Lm/d*1e-3; // mm
+ const ym=(kd?(m+(m>=0?0.5:-0.5)):m)*dy;BG();
+ // ---- schematic
+ g.fillStyle='#eef3fb';g.fillRect(0,0,W,300);
+ const sx=60,s0=190,bx=330,scx=bx+Lm*200,gap=30+d*120,yc=150;
+ C(sx,yc,24,'#ffd34d');g.fillStyle='#23314f';g.fillRect(s0,20,12,yc-26);g.fillRect(s0,yc+6,12,280-yc-6);
+ g.fillRect(bx,20,12,yc-gap/2-26+20);g.fillRect(bx,yc-gap/2+6,12,gap-12);g.fillRect(bx,yc+gap/2+6,12,280-yc-gap/2-6);
+ T('S₁',bx-22,yc-gap/2+6,'800 20px Alexandria');T('S₂',bx-22,yc+gap/2+6,'800 20px Alexandria');
+ const col=wh?'#ffffff':WC(lam0);g.fillStyle='#111';g.fillRect(scx,20,18,260);
+ const py=yc-ym*6;if(Math.abs(ym*6)<125){L(bx+12,yc-gap/2,scx,py,WC(lam0,.9),3);L(bx+12,yc+gap/2,scx,py,WC(lam0,.9),3);C(scx+9,py,8,'#c8283f')}
+ for(let r=30;r<280;r+=36){g.strokeStyle=WC(lam0,.35);g.lineWidth=2;g.beginPath();g.arc(bx+12,yc-gap/2,r,-0.7,0.7);g.stroke();g.beginPath();g.arc(bx+12,yc+gap/2,r,-0.7,0.7);g.stroke()}
+ T('الشاشة',scx+40,296,'700 18px Alexandria');L(bx,288,scx,288,'#8a93a6',2);TL('L = '+Lm.toFixed(1)+' m',(bx+scx)/2,278,'700 18px Alexandria','#8a93a6');
+ if(wa){g.fillStyle='rgba(61,139,217,.18)';g.fillRect(bx+12,20,scx-bx-12,260);T('💧 ماء n = 1.33',(bx+scx)/2,44,'800 20px Alexandria','#2459c9')}
+ // ---- magnified screen
+ const X0=60,X1=1140,Y0=330,HS=130,R=25,px=v=>(X0+X1)/2+v/R*(X1-X0)/2;
+ const flick=ic?Math.random()*6.28:0;
+ for(let i=X0;i<X1;i++){const yy=(i-(X0+X1)/2)/((X1-X0)/2)*R;let c;
+  if(wh){c=white(l=>{const ll=l/n;return Math.pow(Math.cos(Math.PI*yy/(ll*Lm/d*1e-3)),2)});}
+  else{const I=Math.pow(Math.cos(Math.PI*yy/dy+flick),2);const cc=WL(lam0);c=[cc[0]*I,cc[1]*I,cc[2]*I]}
+  g.fillStyle=rgb(c);g.fillRect(i,Y0,1.5,HS)}
+ g.strokeStyle='#16203a';g.lineWidth=3;g.strokeRect(X0,Y0,X1-X0,HS);
+ for(let v=-R;v<=R;v+=5){L(px(v),Y0+HS,px(v),Y0+HS+12,'#16203a',2);TL(v+'',px(v),Y0+HS+34,'700 16px Alexandria','#4a5466')}
+ TL('mm',X1+28,Y0+HS+34,'700 16px Alexandria','#4a5466');
+ if(!wh&&!ic&&Math.abs(ym)<R){const x=px(-ym);AR(x,Y0-34,x,Y0-4,'#c8283f',4,14);T((kd?'مظلم ':'مضيء ')+'m='+m,x,Y0-40,'800 18px Alexandria','#c8283f')}
+ if(!wh&&!ic&&dy<R){const a=px(0),b=px(dy);AR((a+b)/2,Y0+HS+56,a,Y0+HS+56,'#0f7a5c',3,10);AR((a+b)/2,Y0+HS+56,b,Y0+HS+56,'#0f7a5c',3,10);TL('Δy',(a+b)/2,Y0+HS+82,'800 20px Alexandria','#0f7a5c')}
+ // ---- intensity graph
+ const GY=680;L(X0,GY,X1,GY,'#16203a',2);g.beginPath();g.lineWidth=3;g.strokeStyle=wh?'#555':WC(lam0);
+ for(let i=X0;i<=X1;i+=2){const yy=(i-(X0+X1)/2)/((X1-X0)/2)*R;const I=wh?1:ic?0.5:Math.pow(Math.cos(Math.PI*yy/dy),2);const y=GY-I*90;i==X0?g.moveTo(i,y):g.lineTo(i,y)}g.stroke();
+ T('الشدة I',X0+40,GY-100,'700 16px Alexandria','#4a5466');
+ $('calc').innerHTML=`Δy = (${lam.toFixed(0)}×10⁻⁹ × ${Lm.toFixed(1)}) / (${d.toFixed(2)}×10⁻³)<br>= <span class="v ltr">${dy.toFixed(2)} mm</span><br>y<sub>${m}</sub> (${kd?'مظلم':'مضيء'}) = <span class="v ltr">${ym.toFixed(2)} mm</span><br>فرق المسار عنده: <span class="v ltr">${kd?(m>=0?m+0.5:m-0.5):m}λ</span>`;
+ $('nt').innerHTML=ic?'<b>مصدران غير متشاكهين:</b> الطور يتغير عشوائياً وبسرعة فائقة، فالتداخل يحصل لكن بسرعة لا تدركها العين، فنشوف إضاءة مستديمة (دوام الإبصار) بدون هدب.'
+  :wh?'<b>ضوء أبيض:</b> الهداب المركزي <b>أبيض</b> (فرق المسار صفر لكل الألوان)، وعلى جانبيه أطياف من البنفسجي إلى الأحمر.'
+  :wa?'<b>تحت الماء:</b> λ<sub>n</sub> = λ/n أقصر، فالفواصل بين الهدب <b>تقل</b>. قارن بإطفاء زر الماء.'
+  :'جرّب: زِد L أو λ فتزداد Δy، وزِد d فتقل Δy. الأحمر يعطي هدباً أعرض من الأزرق. الهدب المركزي مضيء دائماً لأن فرق المسار صفر.'}
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محزز الحيود · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>5) محزز الحيود</h1><div class="sub">d sinθ = mλ و d = W/N: زوايا المراتب والطيف <span class="wz">مسائل وزارية</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="ctl"><label>عدد الحزوز N <b id="Nv"></b></label><input id="N" type="range" min="1000" max="10000" step="500" value="6000"></div>
+ <div class="ctl"><label>الطول الموجي λ <b id="lv"></b></label><input id="lam" type="range" min="400" max="700" step="0.1" value="632.8"></div>
+ <div class="btns" id="mb"><button class="alt on" data-k="0">أحادي اللون</button><button class="alt" data-k="1">🌈 ضوء أبيض</button></div>
+ <div class="btns" style="margin-top:8px"><button class="alt" id="p1">هيليوم-نيون 632.8nm · 6000</button><button class="alt" id="p2">أحمر 640nm · 2000</button></div></div>
+<div class="law"><div class="eq">d = W/N = 10⁻²/N (m)</div><div class="eq">sinθ = mλ / d</div><div id="calc"></div></div>
+<div class="note">زِد عدد الحزوز (يقل d) فتزداد الزاوية. المرتبة التي يصير فيها sinθ أكبر من 1 <b>لا تظهر</b>. بالضوء الأبيض الهدب المركزي أبيض.</div>
+<div class="navx"><a class="nb" href="slit.html">→ السابقة</a><a class="nb nx" href="polar.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+function WL(l){let r=0,q=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){q=(l-440)/50;b=1}else if(l<510){q=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;q=1}else if(l<645){r=1;q=-(l-645)/65}else r=1;
+ const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;return [r*f,q*f,b*f]}
+function WC(l,a){const c=WL(l);return `rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a==null?1:a})`}
+const SPEC=[];for(let l=400;l<=700;l+=10)SPEC.push(l);
+const SN=[0,0,0];SPEC.forEach(l=>{const c=WL(l);SN[0]+=c[0];SN[1]+=c[1];SN[2]+=c[2]});
+function white(fn){const o=[0,0,0];SPEC.forEach(l=>{const c=WL(l),k=fn(l);o[0]+=c[0]*k;o[1]+=c[1]*k;o[2]+=c[2]*k});return [o[0]/SN[0],o[1]/SN[1],o[2]/SN[2]]}
+function rgb(a){return `rgb(${Math.min(255,a[0]*255)|0},${Math.min(255,a[1]*255)|0},${Math.min(255,a[2]*255)|0})`}
+function PAUSE(id){$(id).onclick=()=>{run=!run;$(id).textContent=run?'⏸ إيقاف':'▶ تشغيل'}}
+function BOX(x,y,w,h){g.fillStyle='rgba(255,255,255,.93)';g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.stroke()}
+
+let mode=0;document.querySelectorAll('#mb button').forEach(b=>b.onclick=()=>{mode=+b.dataset.k;document.querySelectorAll('#mb button').forEach(x=>x.classList.toggle('on',x===b))});
+$('p1').onclick=()=>{$('N').value=6000;$('lam').value=632.8};$('p2').onclick=()=>{$('N').value=2000;$('lam').value=640};
+function draw(){const N=+$('N').value,lam=+$('lam').value,d=1e-2/N;$('Nv').textContent=N+' line/cm';$('lv').textContent=lam.toFixed(1)+' nm';BG();
+ const ox=200,oy=360,R=560;
+ g.fillStyle='#dbe9f3';g.fillRect(ox-12,140,24,440);for(let y=150;y<570;y+=12)L(ox-12,y,ox+12,y,'#16203a',4);
+ for(const y of [280,330,390,440])AR(30,y,ox-16,y,mode?'#d9a400':WC(lam),5,16);
+ g.strokeStyle='#c9d2e6';g.lineWidth=2;g.beginPath();g.arc(ox,oy,R,-Math.PI/2,Math.PI/2);g.stroke();
+ for(let a=-90;a<=90;a+=15){const r=a*Math.PI/180;L(ox+(R-10)*Math.cos(r),oy+(R-10)*Math.sin(r),ox+(R+8)*Math.cos(r),oy+(R+8)*Math.sin(r),'#8a93a6',2);TL(Math.abs(a)+'°',ox+(R+34)*Math.cos(r),oy+(R+34)*Math.sin(r)+6,'700 15px Alexandria','#8a93a6')}
+ let rows='';
+ for(let m=-4;m<=4;m++){
+  if(mode){if(m==0){L(ox,oy,ox+R,oy,'#ffffff',8);L(ox,oy,ox+R,oy,'#bbb',2);C(ox+R,oy,12,'#fff')}else for(let l=400;l<=700;l+=6){const s=m*l*1e-9/d;if(Math.abs(s)>=1)continue;const a=-Math.asin(s);g.strokeStyle=WC(l,.55);g.lineWidth=2;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+R*Math.cos(a),oy+R*Math.sin(a));g.stroke();C(ox+R*Math.cos(a),oy+R*Math.sin(a),6,WC(l))}continue}
+  const s=m*lam*1e-9/d;if(Math.abs(s)>1){if(m>0)rows+=`<tr><td>${m}</td><td colspan="2">sinθ = ${s.toFixed(2)} > 1 لا تظهر</td></tr>`;continue}
+  const a=-Math.asin(s);L(ox,oy,ox+R*Math.cos(a),oy+R*Math.sin(a),WC(lam,.85),m?3:5);C(ox+R*Math.cos(a),oy+R*Math.sin(a),12,WC(lam));
+  TL('m='+m,ox+(R-70)*Math.cos(a),oy+(R-70)*Math.sin(a)-14,'800 18px Alexandria','#16203a');
+  if(m>=0)rows+=`<tr><td>${m}</td><td class="ltr">${s.toFixed(4)}</td><td class="ltr">${(Math.asin(s)*180/Math.PI).toFixed(1)}°</td></tr>`}
+ T('محزز',ox,600,'800 20px Alexandria');
+ $('calc').innerHTML=`d = <span class="v ltr">${(d).toExponential(3)} m</span><br>`+(mode?'':`<table style="width:100%;font-size:15px;text-align:center;border-collapse:collapse" cellpadding="4"><tr><th>m</th><th>sinθ</th><th>θ</th></tr>${rows}</table>`)}
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>

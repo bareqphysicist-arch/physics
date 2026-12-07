@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تداخل الموجات (حوض المويجات) · مختبر السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab6.css"></head><body>
+<header><div><h1>1) تداخل الموجات (حوض المويجات)</h1><div class="sub">مصدران نقطيان متشاكهان S₁ و S₂: أين يكون التداخل بناءً وأين إتلافاً؟ <span class="wz">وزاري</span></div></div><a class="tg" href="https://t.me/physbareq" target="_blank" rel="noopener">✈ @physbareq</a><a class="back" href="index.html">→ التجارب</a></header>
+<main>
+<div class="stage"><canvas id="cv" width="1200" height="720"></canvas></div>
+<div class="panel">
+<div class="card"><h3>التحكم</h3>
+ <div class="ctl"><label>الطول الموجي λ <b id="lv"></b></label><input id="lam" type="range" min="24" max="70" value="44"></div>
+ <div class="ctl"><label>البعد بين المصدرين <b id="dv"></b></label><input id="d" type="range" min="60" max="300" value="170"></div>
+ <div class="btns" id="phb"><button class="alt on" data-p="0">طور واحد (متشاكهان)</button><button class="alt" data-p="1">طوران متعاكسان</button></div>
+ <div class="btns" style="margin-top:8px"><button id="pz">⏸ إيقاف</button></div></div>
+<div class="note">👆 <b>انقر على أي نقطة</b> بالحوض لتنقل النقطة P، وشوف فرق المسار ونوع التداخل عندها.</div>
+<div class="law"><div class="eq">Δℓ = ℓ₂ − ℓ₁ · Φ = (2π/λ) Δℓ</div><div id="calc"></div></div>
+<div class="navx"><a class="nb nx" href="young.html">التالية ←</a></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);const cv=$('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function T(s,x,y,f,c,a){g.font=f||'700 26px Alexandria';g.fillStyle=c||'#16203a';g.textAlign=a||'center';g.fillText(s,x,y)}
+function TL(s,x,y,f,c,a){g.direction='ltr';T(s,x,y,f,c,a);g.direction='rtl'}
+function L(x1,y1,x2,y2,c,w){g.strokeStyle=c||'#23314f';g.lineWidth=w||4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function AR(x1,y1,x2,y2,c,w,h){h=h||16;L(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);g.fillStyle=c||'#23314f';g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45));g.lineTo(x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45));g.fill()}
+function C(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function BG(){g.clearRect(0,0,W,H);g.fillStyle='#fbfcff';g.fillRect(0,0,W,H)}
+function SYM(x,y,into,col){col=col||'#2459c9';g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.stroke();if(into){L(x-7,y-7,x+7,y+7,col,3);L(x-7,y+7,x+7,y-7,col,3)}else C(x,y,4.5,col)}
+let t=0,run=true;
+
+function WL(l){let r=0,q=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){q=(l-440)/50;b=1}else if(l<510){q=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;q=1}else if(l<645){r=1;q=-(l-645)/65}else r=1;
+ const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;return [r*f,q*f,b*f]}
+function WC(l,a){const c=WL(l);return `rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a==null?1:a})`}
+const SPEC=[];for(let l=400;l<=700;l+=10)SPEC.push(l);
+const SN=[0,0,0];SPEC.forEach(l=>{const c=WL(l);SN[0]+=c[0];SN[1]+=c[1];SN[2]+=c[2]});
+function white(fn){const o=[0,0,0];SPEC.forEach(l=>{const c=WL(l),k=fn(l);o[0]+=c[0]*k;o[1]+=c[1]*k;o[2]+=c[2]*k});return [o[0]/SN[0],o[1]/SN[1],o[2]/SN[2]]}
+function rgb(a){return `rgb(${Math.min(255,a[0]*255)|0},${Math.min(255,a[1]*255)|0},${Math.min(255,a[2]*255)|0})`}
+function PAUSE(id){$(id).onclick=()=>{run=!run;$(id).textContent=run?'⏸ إيقاف':'▶ تشغيل'}}
+function BOX(x,y,w,h){g.fillStyle='rgba(255,255,255,.93)';g.strokeStyle='#c49a3c';g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,14);g.fill();g.stroke()}
+
+let ph=0,P={x:880,y:230};PAUSE('pz');
+document.querySelectorAll('#phb button').forEach(b=>b.onclick=()=>{ph=+b.dataset.p;document.querySelectorAll('#phb button').forEach(x=>x.classList.toggle('on',x===b))});
+cv.onclick=e=>{const r=cv.getBoundingClientRect();P.x=(e.clientX-r.left)*W/r.width;P.y=(e.clientY-r.top)*H/r.height};
+const OW=300,OH=180,off=document.createElement('canvas');off.width=OW;off.height=OH;const og=off.getContext('2d'),img=og.createImageData(OW,OH);
+function draw(){const lam=+$('lam').value,d=+$('d').value;$('lv').textContent=(lam/10).toFixed(1)+' cm';$('dv').textContent=(d/10).toFixed(1)+' cm';
+ const y0=H-50,s1={x:600-d/2,y:y0},s2={x:600+d/2,y:y0},k=2*Math.PI/lam,w=2*Math.PI*1.1;
+ for(let j=0;j<OH;j++)for(let i=0;i<OW;i++){const x=i*4+2,y=j*4+2;const r1=Math.hypot(x-s1.x,y-s1.y),r2=Math.hypot(x-s2.x,y-s2.y);
+  const v=(Math.cos(k*r1-w*t)+Math.cos(k*r2-w*t+ph*Math.PI))/2;const o=(j*OW+i)*4;
+  img.data[o]=40+70*(1+v);img.data[o+1]=110+60*(1+v);img.data[o+2]=170+42*(1+v);img.data[o+3]=255}
+ og.putImageData(img,0,0);g.imageSmoothingEnabled=true;g.drawImage(off,0,0,W,H);
+ C(s1.x,s1.y,10,'#16203a');C(s2.x,s2.y,10,'#16203a');T('S₁',s1.x-26,s1.y+8,'800 24px Alexandria','#fff');T('S₂',s2.x+26,s2.y+8,'800 24px Alexandria','#fff');
+ L(s1.x,s1.y,P.x,P.y,'#ffd34d',3);L(s2.x,s2.y,P.x,P.y,'#ff9aa8',3);C(P.x,P.y,11,'#c8283f');T('P',P.x+20,P.y-14,'800 26px Alexandria','#fff');
+ const l1=Math.hypot(P.x-s1.x,P.y-s1.y)/10,l2=Math.hypot(P.x-s2.x,P.y-s2.y)/10,D=Math.abs(l2-l1),r=D/(lam/10);
+ let fr=(r+(ph?0.5:0))%1;const kind=(fr<0.12||fr>0.88)?'بناء':(Math.abs(fr-0.5)<0.12?'إتلاف':'جزئي');
+ const col=kind==='بناء'?'#0f7a5c':kind==='إتلاف'?'#c8283f':'#8a6a1c';
+ $('calc').innerHTML=`ℓ₁ = <span class="v ltr">${l1.toFixed(1)} cm</span> · ℓ₂ = <span class="v ltr">${l2.toFixed(1)} cm</span><br>Δℓ = <span class="v ltr">${D.toFixed(1)} cm = ${r.toFixed(2)} λ</span><br>`+
+  (ph?'<span style="font-size:14px">المصدران بطورين متعاكسين: تنقلب الشروط</span><br>':'')+`النوع عند P: <b style="color:${kind==='بناء'?'#7fe0b0':kind==='إتلاف'?'#ff8a9a':'#e6c878'}">${kind==='بناء'?'تداخل بناء (Δℓ = mλ)':kind==='إتلاف'?'تداخل إتلاف (Δℓ = (m+½)λ)':'بين البناء والإتلاف'}</b>`;
+ // mini superposition box
+ BOX(16,16,360,190);T('الموجتان عند P والمحصلة',196,44,'800 20px Alexandria');
+ const ph2=2*Math.PI*r+(ph?Math.PI:0);
+ for(let s=0;s<3;s++){g.beginPath();g.lineWidth=s==2?4:3;g.strokeStyle=s==0?'#d9a400':s==1?'#e35d75':col;
+  for(let x=0;x<=320;x+=4){const a=2*Math.PI*x/160-w*t;const v=s==0?Math.sin(a):s==1?Math.sin(a-ph2):Math.sin(a)+Math.sin(a-ph2);const yy=(s==2?150:100)-v*(s==2?24:18);x?g.lineTo(36+x,yy):g.moveTo(36+x,yy)}g.stroke()}
+ T(kind,196,196,'800 20px Alexandria',col)}
+
+let _l=performance.now();(function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-_l)/1000);_l=n;if(run)t+=dt;draw(dt)})(_l);
+</script></body></html>
