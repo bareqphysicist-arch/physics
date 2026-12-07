@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مختبر الفيزياء الافتراضي — الفصل الثالث: التيار الكهربائي</title>
+<title>مختبر الفيزياء الافتراضي — الثالث المتوسط</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="book.css">
@@ -24,19 +24,66 @@
 .grid a.ex{border-color:var(--orange)}
 body.tall .grid{grid-template-columns:1fr 1fr}
 .nav{display:none}
+.chs{display:flex;justify-content:center;gap:.5em;margin-bottom:.8em;flex-wrap:wrap}
+.chs button{border:.1em solid #2c4263;background:#1b2f49;color:var(--ink);border-radius:1em;padding:.35em 1.6em;font-weight:800;font-size:1.1em;line-height:1.4;cursor:pointer;font-family:inherit}
+.chs button small{display:block;font-weight:400;font-size:.62em;color:var(--mute)}
+.chs button.on{background:var(--orange);color:#1b1200;border-color:var(--orange)}.chs button.on small{color:#4a3000}
+.chp[hidden]{display:none}
+
 </style>
 </head>
 <body>
 <div class="book">
 <section class="spread" data-name="القائمة">
 <div class="body scroll">
- <div class="mhead"><div class="t">مختبر الفيزياء الافتراضي</div><div class="s">اختاروا التجربة التي تريدون البدء بها</div></div>
+ <div class="mhead"><div class="t">مختبر الفيزياء الافتراضي</div><div class="s">اختاروا الفصل ثم التجربة التي تريدون البدء بها</div></div>
  <div class="credit">إعداد الأستاذ <b>بارق عبد السادة</b> &nbsp; <a href="https://t.me/physbareq" target="_blank" rel="noopener noreferrer">✈ قناة التلي كرام: @physbareq</a></div>
- <div class="chsel"><span>⚡ الفصل الثالث<small>التيار الكهربائي</small></span></div>
- <div class="grid">
-  <a href="lab3d.html" class="ex" style="grid-column:1/-1;background:#3a2a10">🧪 تجارب الفصل الثالث<small>مختبر ثلاثي الأبعاد · 9 تجارب · الأستاذ يراقبكم 👀</small></a>
+ <div class="chs" role="group" aria-label="اختيار الفصل"><button data-c="1">📘 الفصل الأول<small>الكهربائية الساكنة</small></button><button data-c="2">🧲 الفصل الثاني<small>المغناطيسية</small></button><button data-c="3">⚡ الفصل الثالث<small>التيار الكهربائي</small></button></div>
+ <div class="grid" style="margin-bottom:.6em">
   <a href="detective.html" class="ex" style="grid-column:1/-1;background:linear-gradient(120deg,#0d1530,#1d2b5c);border-color:#f2d27a">🕵️ لعبة المحقق الفيزيائي<small>مدينة الفيزياء · ٩ بنايات لكل فصول المنهج · شهادة لكل فصل وشهادة كبرى 🏆</small></a>
   <a href="game.html#class" style="grid-column:1/-1">🏆 تحدي الصف (فرق)<small>مسابقة على السبورة لكل فصول المنهج</small></a>
+ </div>
+ <div class="grid chp" id="c1">
+  <a href="lab.html#ch1" class="ex" style="grid-column:1/-1;background:#16361f">🧪 مختبر الفصل الأول<small>الكهربائية الساكنة · 23 تجربة تفاعلية</small></a>
+  <a href="lab.html#t1">١ المشط والشعر</a>
+  <a href="lab.html#t2">٢ البالون والصوف</a>
+  <a href="lab.html#t3">٣ السجادة والباب</a>
+  <a href="lab.html#t4">٤ البالون والشعر</a>
+  <a href="lab.html#t5">٥ البالون والجدار</a>
+  <a href="lab.html#t6">٦ السيارة والمفتاح</a>
+  <a href="lab.html#t7">٧ المشط وماء الحنفية</a>
+  <a href="lab.html#t8">٨ الزحليقة والعمود</a>
+  <a href="lab.html#t9">٩ الذرة والأيونات</a>
+  <a href="lab.html#t10">١٠ نشاط التجاذب والتنافر</a>
+  <a href="lab.html#t11">١١ الشحن بالدلك</a>
+  <a href="lab.html#t12">١٢ الشحن بالتماس</a>
+  <a href="lab.html#t13">١٣ الشحن بالحث</a>
+  <a href="lab.html#t14">١٤ الكشاف الكهربائي</a>
+  <a href="lab.html#t15">١٥ شحن الكشاف بالتماس</a>
+  <a href="lab.html#t16">١٦ شحن الكشاف بالحث</a>
+  <a href="lab.html#t17">١٧ المرذاذ الكهروستاتيكي</a>
+  <a href="lab.html#t18">١٨ الموصلات والعوازل</a>
+  <a href="lab.html#t19">١٩ ساق النحاس والقصاصات</a>
+  <a href="lab.html#t20">٢٠ قانون كولوم</a>
+  <a href="lab.html#t21">٢١ المجال الكهربائي</a>
+  <a href="lab.html#t22">٢٢ خطوط المجال والمجال المنتظم</a>
+  <a href="lab.html#t23">٢٣ 🌍 عالم التعليلات مع نُور</a>
+ </div>
+ <div class="grid chp" id="c2">
+  <a href="lab.html#ch2" class="ex" style="grid-column:1/-1;background:#2c1f4a">🧪 مختبر الفصل الثاني<small>المغناطيسية · 10 تجارب تفاعلية</small></a>
+  <a href="lab.html#t24">١ 🧲 مفهوم المغناطيسية</a>
+  <a href="lab.html#t25">٢ 🔧 استعمالات المغانط</a>
+  <a href="lab.html#t26">٣ 🧪 أنواع المواد المغناطيسية</a>
+  <a href="lab.html#t27">٤ 🧲 الأقطاب المغناطيسية</a>
+  <a href="lab.html#t28">٥ 🧲 نشاط: التجاذب والتنافر</a>
+  <a href="lab.html#t29">٦ 🧲 المجال المغناطيسي</a>
+  <a href="lab.html#t30">٧ 🧲 تمغنط المواد</a>
+  <a href="lab.html#t31">٨ 🔨 فقدان المغناطيسية</a>
+  <a href="lab.html#t32">٩ 🛡️ الحافظة المغناطيسية</a>
+  <a href="lab.html#t33">١٠ 🎓 أسئلة الفصل مع العالم نيوتن</a>
+ </div>
+ <div class="grid chp" id="c3">
+  <a href="lab3d.html" class="ex" style="grid-column:1/-1;background:#3a2a10">🧪 تجارب الفصل الثالث<small>مختبر ثلاثي الأبعاد · 9 تجارب · الأستاذ يراقبكم 👀</small></a>
   <a href="current.html#2">١ ⚡ موصل أم عازل؟<small>2-3</small></a>
   <a href="current.html#3">٢ ⏱️ قياس الشحنة والتيار<small dir="ltr">I = q / t</small></a>
   <a href="current.html#4">٣ 〰️ التيار المستمر والمتناوب<small>DC و AC</small></a>
@@ -59,5 +106,7 @@ body.tall .grid{grid-template-columns:1fr 1fr}
 </div>
 <script src="lab.js"></script>
 <script>Book.init()</script>
+<script>(function(){var B=document.querySelectorAll('.chs button');function go(n){B.forEach(function(b){b.classList.toggle('on',b.dataset.c==n)});[1,2,3].forEach(function(k){document.getElementById('c'+k).hidden=(k!=n)});try{localStorage.setItem('labch',n)}catch(e){}}
+B.forEach(function(b){b.onclick=function(){go(b.dataset.c)}});var n='3';try{n=localStorage.getItem('labch')||'3'}catch(e){}go(n)})();</script>
 </body>
 </html>
