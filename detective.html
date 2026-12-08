@@ -92,6 +92,8 @@ input.nm{font-family:A;font-size:19px;font-weight:800;padding:12px;border-radius
 <canvas id="gl"></canvas><div id="cross"></div><div id="toast"></div>
 <div id="hud"><button class="p" onclick="openBook()">📒 <span id="nclues">0</span></button><div class="p" id="goal"></div><div class="p" id="mist">❌ 0</div><button class="p" onclick="pauseMenu()">☰</button></div>
 <button id="prompt" onclick="interact()"></button>
+<script>(function(){var shown=0;function show(m){if(shown++)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#b3261e;color:#fff;padding:12px 14px;border-radius:12px;font:14px/1.7 sans-serif;direction:rtl;text-align:right;box-shadow:0 6px 20px #0006';d.innerHTML='⚠️ صار خطأ باللعبة. صوّر هالرسالة ودزها للأستاذ:<br><code style="direction:ltr;display:block;text-align:left;font-size:12px;opacity:.9;word-break:break-all">'+String(m).slice(0,300).replace(/</g,'&lt;')+'</code>';(document.body||document.documentElement).appendChild(d)}
+addEventListener('error',function(e){show((e.message||'error')+' @'+(e.lineno||'')+':'+(e.colno||''))});addEventListener('unhandledrejection',function(e){show('promise: '+(e.reason&&e.reason.message||e.reason))})})();</script>
 <script>(function(){const b=document.getElementById('prompt');b.addEventListener('pointerdown',e=>{if(typeof WING!=='undefined'&&WING){e.preventDefault();wPress()}});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>{if(typeof WING!=='undefined'&&WING)wRelease()}))})()</script>
 <div id="joy"><div id="knob"></div></div><div id="lookhint">👆 اسحب هنا للنظر</div>
 <div id="help">🖱️ اضغط على الشاشة للتحكم بالماوس · ⌨️ W A S D أو الأسهم للمشي (تشتغل حتى لو الكيبورد عربي) · Shift للركض · E أو Space أو Enter للضغط · Esc للماوس</div>
@@ -787,7 +789,7 @@ function consoleRoom(X){return{title:X.title,steps:null,
    scr.set([X.read(s).slice(0,46)],'#39ff9a')};setTimeout(s._draw,60);return s},
  checks:X.checks,done:X.done,win:X.win.replace(/<[^>]+>/g,''),q:X.q,meter:s=>X.read(s)}}
 
-function resetWorld(){closeM&&$('modal').classList.remove('on');for(const o of [...scene.children])if(o!==cam&&o!==hemi)scene.remove(o);
+function resetWorld(){closeM&&$('modal').classList.remove('on');try{freeWorld()}catch(e){}for(const o of [...scene.children])if(o!==cam&&o!==hemi)scene.remove(o);
  COL.length=0;INTER.length=0;doors.length=0;roomLights.length=0;ANIM.length=0;PICK.length=0;fanLights.length=0;marker=null;built=false;XP=null;
  if(WING&&WING.held)WING.held=null;WING=null;if(HAND){HAND.hold.clear();HAND.g.visible=false}$('wchk').style.display='none';$('wdrop').style.display='none';$('xp').style.display='none';$('prompt').style.display='none';
  cam.clearViewOffset();hemi.intensity=.62;P.vx=P.vz=0}
@@ -800,7 +802,7 @@ function flipHeld(){const W=WING;if(!W||!W.held)return;W.held.obj.rotation.y+=Ma
 const NAMES={comb:'المشط',balloon:'البالون',glass:'ساق الزجاج',plastic:'ساق البلاستيك',copper:'ساق النحاس',copperH:'ساق النحاس بالمقبض',test:'شحنة الاختبار',el:'الإلكترون'};
 const RUBS={comb:{hair:-1},balloon:{wool:-1,hair:-1},glass:{silk:1},plastic:{wool:-1},copper:{wool:0},copperH:{wool:-1}};
 function signs(parent,n,len){const a=[];for(let k=0;k<n;k++){const p=new THREE.Mesh(new THREE.PlaneGeometry(.06,.06),new THREE.MeshBasicMaterial({map:null,transparent:true}));p.position.set(0,-len/2+len*(k+.5)/n,.045);p.visible=false;parent.add(p);a.push(p)}return a}
-const _sgT={};function sgTex(sg){if(!_sgT[sg])_sgT[sg]=tex([sg>0?'+':'−'],64,64,sg>0?'#c2283a':'#1a3c8a','#fff',58,null);return _sgT[sg]}
+const _sgT={};function sgTex(sg){if(!_sgT[sg]){_sgT[sg]=tex([sg>0?'+':'−'],64,64,sg>0?'#c2283a':'#1a3c8a','#fff',58,null);_sgT[sg]._keep=1}return _sgT[sg]}
 function setSigns(a,sg){a.forEach(p=>{p.visible=!!sg;if(sg)p.material.map=sgTex(sg),p.material.needsUpdate=true})}
 // rod / comb / balloon items
 function mkItem(s,id,x,y,z,kind){const g=grp(x,y,z);let m,len=.7,rot=[-Math.PI/2,0,0],off=[0,0,-.2];
@@ -1381,6 +1383,8 @@ function snd(k){try{const A=ac(),t=A.currentTime,o=A.createOscillator(),g=A.crea
 let NB=null;function step(run){try{const A=ac();if(!NB){NB=A.createBuffer(1,A.sampleRate*.08,A.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
  const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=NB;f.type='lowpass';f.frequency.value=run?900:650;g.gain.value=run?.16:.11;s.connect(f);f.connect(g);g.connect(A.destination);s.start()}catch(e){}}
 // ---------- three setup
+(function(){let ok=false;try{const c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){}
+ if(!ok){const u='https://bareqphysicist-arch.github.io/physics/detective.html';document.body.innerHTML='<div style="position:fixed;inset:0;background:#0f1a2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-family:Alexandria,sans-serif;direction:rtl"><div style="font-size:54px">🕵️</div><h2 style="margin:0">اللعبة ثلاثية الأبعاد ما تشتغل بهذا العارض</h2><p style="max-width:520px;line-height:1.9;margin:0">على الآيفون، ملفات الآيفون تعرض الصفحة بس وما تشغّل الألعاب ثلاثية الأبعاد. افتح اللعبة من الرابط بمتصفح Safari، وبعدين تكدر تضيفها للشاشة الرئيسية.</p><a href="'+u+'" target="_blank" style="background:#f2c94c;color:#1b1b1b;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none">🌐 افتح اللعبة بالمتصفح</a><code style="direction:ltr;opacity:.75;font-size:13px">'+u+'</code></div>';throw new Error('no webgl')}})();
 const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x05070d);scene.fog=new THREE.Fog(0x05070d,7,28);
 const cam=new THREE.PerspectiveCamera(70,1,.05,80);cam.rotation.order='YXZ';scene.add(cam);
@@ -1397,7 +1401,10 @@ function colBox(x1,x2,z1,z2){COL.push({x1,x2,z1,z2})}
 function tex(lines,w=512,h=384,bg='#fffaf0',fg='#2a2416',size=34,border='#b59a5a'){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
  x.fillStyle=bg;x.fillRect(0,0,w,h);if(border){x.strokeStyle=border;x.lineWidth=8;x.strokeRect(6,6,w-12,h-12)}x.fillStyle=fg;x.textAlign='center';x.direction='rtl';
  const lh=size*1.5,y0=h/2-(lines.length-1)*lh/2+size*.35;lines.forEach((l,i)=>{const big=l.startsWith('#');let fs=big?size*1.2:size;x.font=`${big?900:700} ${fs}px A`;const tx=big?l.slice(1):l;while(x.measureText(tx).width>w-40&&fs>12){fs-=2;x.font=`${big?900:700} ${fs}px A`}x.fillText(tx,w/2,y0+i*lh)});
- const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+ const t=new THREE.CanvasTexture(c);t.anisotropy=4;TEXW.push(t);return t}
+const TEXW=[];
+function freeWorld(){const seen=new Set();scene.traverse(o=>{if(o===cam||cam.children.includes(o))return;if(o.geometry&&!seen.has(o.geometry)){seen.add(o.geometry);o.geometry.dispose()}});
+ for(const t of TEXW){if(t._keep)continue;t.dispose();if(t.image&&t.image.width){t.image.width=t.image.height=1}}TEXW.length=0}
 function plane(w,h,x,y,z,ry,t,emis=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.9,emissive:emis?0xffffff:0,emissiveMap:emis?t:null,emissiveIntensity:emis}));m.position.set(x,y,z);m.rotation.y=ry;scene.add(m);return m}
 function gauge(lbl,col='#1a3c8a'){const c=document.createElement('canvas');c.width=256;c.height=200;const x=c.getContext('2d');x.fillStyle='#fffdf5';x.fillRect(0,0,256,200);x.strokeStyle='#333';x.lineWidth=6;x.strokeRect(3,3,250,194);
  x.beginPath();x.arc(128,150,95,Math.PI*1.15,Math.PI*1.85);x.stroke();for(let i=0;i<=10;i++){const a=Math.PI*(1.15+.07*i);x.beginPath();x.moveTo(128+Math.cos(a)*95,150+Math.sin(a)*95);x.lineTo(128+Math.cos(a)*80,150+Math.sin(a)*80);x.stroke()}
