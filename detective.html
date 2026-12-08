@@ -92,9 +92,9 @@ input.nm{font-family:A;font-size:19px;font-weight:800;padding:12px;border-radius
 <canvas id="gl"></canvas><div id="cross"></div><div id="toast"></div>
 <div id="hud"><button class="p" onclick="openBook()">📒 <span id="nclues">0</span></button><div class="p" id="goal"></div><div class="p" id="mist">❌ 0</div><button class="p" onclick="pauseMenu()">☰</button></div>
 <button id="prompt" onclick="interact()"></button>
-<script>(function(){const b=document.getElementById('prompt');b.addEventListener('pointerdown',e=>{if(window.WING){e.preventDefault();wPress()}});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>{if(window.WING)wRelease()}))})()</script>
+<script>(function(){const b=document.getElementById('prompt');b.addEventListener('pointerdown',e=>{if(typeof WING!=='undefined'&&WING){e.preventDefault();wPress()}});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,()=>{if(typeof WING!=='undefined'&&WING)wRelease()}))})()</script>
 <div id="joy"><div id="knob"></div></div><div id="lookhint">👆 اسحب هنا للنظر</div>
-<div id="help">🖱️ اضغط على الشاشة للتحكم بالماوس · ⌨️ W A S D للمشي · Shift للركض · E للفحص · Esc للماوس</div>
+<div id="help">🖱️ اضغط على الشاشة للتحكم بالماوس · ⌨️ W A S D أو الأسهم للمشي (تشتغل حتى لو الكيبورد عربي) · Shift للركض · E أو Space أو Enter للضغط · Esc للماوس</div>
 
 <div class="ov on" id="menu">
  <div style="font-size:60px;margin-top:6px">🕵️</div>
@@ -691,7 +691,7 @@ function wUpdate(dt,t){const W=WING;W.tipD=W.held?tipDist():1.25;_ray.setFromCam
  if(!aim&&hint){aim=hint[0];label=hint[1]}
  if(W.holding&&W.holding!==aim)W.holding=null;W.aim=aim;
  if(W.holding){const o=W.holding.userData.hs;o.act&&o.act(dt);label=o.label?o.label(W):label}
- const pr=$('prompt');if(label){pr.style.display='block';pr.textContent=label+(isTouch?'':(aim&&aim.userData.hs.hold?'  (اضغط مطوّل)':'  (اضغط)'))}else pr.style.display='none';
+ const pr=$('prompt');if(label){pr.style.display='block';pr.textContent=label+(isTouch?'':(aim&&aim.userData.hs.hold?'  (اضغط مطوّل: E · Space)':'  (E · Space)'))}else pr.style.display='none';
  $('cross').classList.toggle('on',!!aim);
  if(W.mode==='wing'){const R=W.rooms[W.cur];if(R){R.d.update&&R.d.update(R.s,dt,t);if(!R.won&&R.d.done(R.s)){R.won=true;wWin(W.cur)}}
   if(Math.random()<.1)wHud();
@@ -1074,6 +1074,285 @@ const W2=[
 ];
 WINGS[1]=W2;
 </script>
+<script>// ===== جناح الفصل الثالث: التيار الكهربائي (يد اللاعب) =====
+function tube(a,b,col=0xc2283a,sag=.08){const m=new THREE.Vector3().addVectors(a,b).multiplyScalar(.5);m.y-=sag;const c=new THREE.QuadraticBezierCurve3(a.clone(),m,b.clone());const t=new THREE.Mesh(new THREE.TubeGeometry(c,16,.008,6,false),M(col,{roughness:.5}));scene.add(t);return t}
+function mkBat(x,z,n=1,label){const g=grp(x,.92,z);for(let k=0;k<n;k++){mesh(new THREE.CylinderGeometry(.05,.05,.2,14),M(k%2?0x2a62c9:0x222222),g,(k-(n-1)/2)*.11,.1,0)}const w=n*.11;
+ const tp=new THREE.Vector3(x+w/2+.04,1.0,z),tn=new THREE.Vector3(x-w/2-.04,1.0,z);sph(.02,tp.x,tp.y,tp.z,M(0xc2283a));sph(.02,tn.x,tn.y,tn.z,M(0x111111));
+ if(label)plane(.3,.08,x,.93,z+.12,0,tex([label],200,56,'#fffaf0','#2a2416',34,null)).rotation.x=-Math.PI/2;return{g,tp,tn}}
+function mkBulb(x,z,y=.92){cyl(.07,.08,.06,x,y+.03,z,M(0x333333));const b=sph(.08,x,y+.14,z,M(0xfff7d6,{emissive:0x000000,transparent:true,opacity:.9}));const L=new THREE.PointLight(0xffd27a,0,2.5,2);L.position.set(x,y+.25,z);scene.add(L);
+ return{b,L,a:new THREE.Vector3(x-.07,y+.04,z+.02),c:new THREE.Vector3(x+.07,y+.04,z+.02),set(v){b.material.emissive.setRGB(v,v*.8,v*.35);L.intensity=v*1.6;b.visible=true}}}
+function mkMeter(x,z,ch,col){box(.26,.18,.14,x,1.01,z,M(0xeeeeee),false);plane(.08,.08,x-.08,1.1,z+.071,0,tex([ch],64,64,'#fff',col,46,null));const sc=scr3(.15,.08,x+.04,1.02,z+.071);
+ return{sc,p:new THREE.Vector3(x+.1,.92,z),n:new THREE.Vector3(x-.1,.92,z),set(t,c){sc.set([t],c||'#39ff9a')}}}
+function mkSwitch(s,x,z,key='on'){box(.18,.03,.1,x,.935,z,M(0x555555),false);const lv=box(.16,.015,.025,x,.97,z,M(0xc2283a),false);lv.rotation.z=.5;
+ hs(hit(.1,.12,.14,x,.96,z),{label:()=>WING.held?null:(s[key]?'🔓 افتح المفتاح':'🔒 أغلق المفتاح'),act(){s[key]=!s[key];lv.rotation.z=s[key]?0:.5;snd('clue')}});box(.06,.02,.04,x-.14,.94,z,M(0x333333),false);box(.06,.02,.04,x+.14,.94,z,M(0x333333),false);return{a:new THREE.Vector3(x-.15,.96,z),b:new THREE.Vector3(x+.15,.96,z)}}
+// wiring: terminals you connect yourself
+function wiring(s,terms){s.T=terms;s.W=[];s.pend=null;s.wm=[];
+ for(const id in terms){const t=terms[id];const k=sph(.025,t.p.x,t.p.y,t.p.z,M(0xf2d27a,{emissive:0x664400}));t.k=k;
+  hs(hit(.12,.12,.12,t.p.x,t.p.y,t.p.z),{label:()=>WING.held?null:(s.pend?(s.pend===id?'↩️ ألغِ السلك':'🔌 وصّل السلك بـ '+t.n):'🔌 ابدأ سلك من '+t.n),act(){if(!s.pend){s.pend=id;snd('clue')}else if(s.pend===id){s.pend=null}else{s.W.push([s.pend,id]);s.wm.push(tube(terms[s.pend].p,t.p,s.W.length%2?0xc2283a:0x222222));s.pend=null;snd('ok');s.onWire&&s.onWire()}}})}
+ const pl=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xf2d27a}));scene.add(pl);s.pl=pl}
+function wiringUpdate(s){s.pl.visible=!!s.pend;if(s.pend){const a=s.T[s.pend].p,b=cam.getWorldPosition(new THREE.Vector3()).addScaledVector(cam.getWorldDirection(new THREE.Vector3()),.9);s.pl.geometry.setFromPoints([a,b])}}
+function clearWires(s){s.wm.forEach(m=>scene.remove(m));s.wm=[];s.W=[];s.pend=null;s.onWire&&s.onWire()}
+function wireBtn(s,x,z){const m=box(.3,.1,.16,x,.97,z,M(0x7a2a2a),false);plane(.28,.08,x,1.025,z,0,tex(['🧹 فك الأسلاك'],220,64,'#7a2a2a','#fff',30,null)).rotation.x=-Math.PI/2;hs(m,{label:()=>WING.held||!s.W.length?null:'🧹 فك كل الأسلاك',act(){clearWires(s)}})}
+// traverse series loop: comp map term->[comp,other]
+function loopOK(s,comps,start,end){const adj={};s.W.forEach(([a,b])=>{(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a)});for(const t in adj)if(adj[t].length!==1)return{ok:false,why:'كل طرف لازم بيه سلك واحد بس'};
+ let cur=start,seen=[],entered={},guard=0;while(guard++<20){const nx=(adj[cur]||[])[0];if(!nx)return{ok:false,why:'الدائرة مو مغلقة'};const NC=new Set(Object.values(comps).map(c=>c[0])).size;if(nx===end)return{ok:seen.length===NC,seen,entered,why:seen.length===NC?'':'في جهاز مو موصول بالدائرة'};
+  const c=comps[nx];if(!c)return{ok:false,why:'ربط غلط'};if(seen.includes(c[0]))return{ok:false,why:'ربط غلط'};seen.push(c[0]);entered[c[0]]=nx;cur=c[1]}return{ok:false,why:'ربط غلط'}}
+function knob(s,x,z,lab,key,min,max,stp=1){const m=cyl(.06,.06,.05,x,.95,z,M(0x2b2f3d));plane(.3,.07,x,.93,z+.12,0,tex([lab],220,52,'#fffaf0','#2a2416',30,null)).rotation.x=-Math.PI/2;
+ hs(hit(.2,.12,.2,x+.13,.97,z),{label:()=>WING.held?null:'➕ '+lab,act(){s[key]=Math.min(max,s[key]+stp);s.onK&&s.onK();snd('clue')}});const pb=box(.08,.05,.08,x+.13,.95,z,M(0x36d08a),false);
+ hs(hit(.2,.12,.2,x-.13,.97,z),{label:()=>WING.held?null:'➖ '+lab,act(){s[key]=Math.max(min,s[key]-stp);s.onK&&s.onK();snd('clue')}});const mb=box(.08,.05,.08,x-.13,.95,z,M(0xc2283a),false);return m}
+const W3=[
+{title:'موصل أم عازل؟',steps:['دائرة بيها فراغ بين ماسكتين','١ امسك مادة وحطها بالفراغ','٢ إذا ضوى المصباح ⇒ موصل','جرّب ٤ مواد على الأقل'],
+ build(zc){desk(zc,3.6);const s={seen:{},tested:{}};mkBat(-1.2,zc-.15,2,'3V');s.bl=mkBulb(-.3,zc-.25);
+  const gp=new THREE.Vector3(.4,.97,zc-.2);box(.05,.06,.05,gp.x-.12,.95,gp.z,M(0x333333),false);box(.05,.06,.05,gp.x+.12,.95,gp.z,M(0x333333),false);
+  [[new THREE.Vector3(-1.08,1.0,zc-.15),s.bl.a],[s.bl.c,new THREE.Vector3(gp.x-.12,.98,gp.z)],[new THREE.Vector3(gp.x+.12,.98,gp.z),new THREE.Vector3(-1.32,1.0,zc-.15)]].forEach(([a,b],i)=>tube(a,b,i%2?0x222222:0xc2283a,.04));
+  const mats=[['نحاس',0xd27b3e,1],['مطاط',0x111111,0],['ألمنيوم',0xc9ccd2,1],['زجاج',0x9fd8ff,0],['خشب',0x8a5a2b,0],['حديد',0x6f7378,1]];s.mats=mats;
+  mats.forEach(([n,c,cond],k)=>{const g=grp(-1.2+k*.48,.95,zc+.35);mesh(new THREE.CylinderGeometry(.025,.025,.26,10),M(c,{metalness:cond?.7:0,roughness:.4,transparent:n==='زجاج',opacity:n==='زجاج'?.6:1}),g).rotation.z=Math.PI/2;
+   plane(.3,.08,g.position.x,.912,zc+.48,0,tex([n],200,56,'#fffaf0','#2a2416',34,null)).rotation.x=-Math.PI/2;grabbable(s,'m'+k,n,g,[.3,.1,.1],[0,Math.PI/2,0],[0,0,-.12])});
+  hs(hit(.35,.15,.2,gp.x,gp.y,gp.z),{label:()=>{const id=WING.held&&WING.held.id;return id&&id[0]==='m'?'🔌 حط '+NAMES[id]+' بالفراغ':null},act(){const id=WING.held.id,k=+id.slice(1);const g=WING.held.obj;drop();g.position.set(gp.x,.99,gp.z);g.rotation.set(0,0,0);s.cur=k;s.tested[k]=1;const c=mats[k][2];s.bl.set(c?1:0);snd(c?'ok':'no');toast(mats[k][0]+(c?': المصباح ضوى ⇒ موصل ✔':': المصباح ما ضوى ⇒ عازل ✖'),2200);
+   setTimeout(()=>{g.position.copy(s.items[id].home);g.rotation.set(0,0,0);s.bl.set(0)},1600)}});return s},
+ checks:[['جرّب ٤ مواد',s=>Object.keys(s.tested).length>=4],['لقيت موصل وعازل',s=>Object.keys(s.tested).some(k=>s.mats[k][2])&&Object.keys(s.tested).some(k=>!s.mats[k][2])]],
+ done:s=>Object.keys(s.tested).length>=4&&Object.keys(s.tested).some(k=>s.mats[k][2])&&Object.keys(s.tested).some(k=>!s.mats[k][2]),win:'ميّزت الموصلات من العوازل!',
+ q:[mcN('المواد التي تسمح بانتقال الشحنات الكهربائية خلالها بسهولة تسمى:',['الموصلات','العوازل','المغانط'],'مثل النحاس والألمنيوم والحديد.','المصباح ضوى ويه أي مواد؟')]},
+{title:'قياس الشحنة والتيار',steps:['جهاز يعدّ الشحنة المارة بالسلك','١ اضغط مطوّل على المفتاح حتى يمر التيار','٢ خلّي التيار ٤ ثوانٍ أو أكثر','I = q / t'],
+ build(zc){desk(zc,3.2);const s={seen:{},t:0,q:0};mkBat(-1,zc,2);s.bl=mkBulb(-.2,zc-.2);s.sc=scr3(.9,.3,.6,1.55,zc-.3);box(.95,.36,.06,.6,1.55,zc-.34,M(0x222831),false);
+  const sw=box(.2,.08,.14,.5,.96,zc+.25,M(0xc2283a),false);hs(hit(.26,.14,.2,.5,.97,zc+.25),{hold:true,label:()=>WING.held?null:`⚡ اضغط مطوّل على المفتاح (t = ${s.t.toFixed(1)}s)`,act(dt){if(dt){s.t+=dt;s.q=.5*s.t;s.on=.2}}});return s},
+ update(s,dt){s.on=Math.max(0,(s.on||0)-dt);s.bl.set(s.on>0?1:0);s.sc.set([`t = ${s.t.toFixed(1)} s`,`q = ${s.q.toFixed(2)} C`])},
+ checks:[['مرّر التيار ٤ ثوانٍ',s=>s.t>=4]],done:s=>s.t>=4,win:'قست الشحنة والزمن!',meter:s=>`t = ${s.t.toFixed(1)}s · q = ${s.q.toFixed(2)}C`,
+ q:[nm('شحنة '+L('2C')+' مرّت خلال '+L('4s')+'. احسب التيار.','A',0.5,L('I = q/t = 2/4 = 0.5A'),'I = q / t')]},
+{title:'التيار المستمر والمتناوب',steps:['كلفانوميتر بالوسط','١ وصّله بالبطارية: المؤشر يثبت بجهة','٢ وصّله بالمولد ودوّر المقبض: المؤشر يتأرجح','البطارية DC · المولد AC'],
+ build(zc){desk(zc,3.4);const s={seen:{},src:null,crank:0,ph:0};mkBat(-1.1,zc,2,'بطارية');const gen=cyl(.15,.15,.25,1.0,1.08,zc,M(0x4b5563,{metalness:.6}),0,Math.PI/2);const cr=grp(1.15,1.08,zc+.15);mesh(new THREE.BoxGeometry(.03,.18,.03),M(0xf2d27a),cr,0,.09,0);s.cr=cr;
+  box(.4,.3,.1,0,1.1,zc-.15,M(0xfffaf0),false);plane(.36,.1,0,1.2,zc-.095,0,tex(['G'],200,56,'#fffaf0','#2a2416',40,null));const nd=grp(0,1.0,zc-.09);mesh(new THREE.BoxGeometry(.01,.2,.01),M(0xc2283a),nd,0,.1,0);s.nd=nd;
+  hs(hit(.4,.2,.2,-1.1,1.0,zc),{label:()=>WING.held?null:(s.src==='DC'?'✔ موصول بالبطارية':'🔌 وصّل الكلفانوميتر بالبطارية'),act(){s.src='DC';s.seen.dc=1;snd('clue')}});
+  hs(hit(.4,.35,.35,1.05,1.08,zc+.05),{hold:true,label:()=>WING.held?null:(s.src==='AC'?'🔄 دوّر المقبض (اضغط مطوّل)':'🔌 وصّل الكلفانوميتر بالمولد'),act(dt){if(s.src!=='AC'){if(!dt){s.src='AC';snd('clue')}return}if(dt){s.crank=.25;s.ph+=dt*8;if(s.ph>12)s.seen.ac=1}}});return s},
+ update(s,dt){s.crank=Math.max(0,s.crank-dt);s.cr.rotation.z=-s.ph;const a=s.src==='DC'?.7:(s.src==='AC'&&s.crank>0?Math.sin(s.ph)*.8:0);s.nd.rotation.z=lerp(s.nd.rotation.z,-a,.25)},
+ checks:[['وصّل البطارية: المؤشر ثابت بجهة',s=>s.seen.dc],['وصّل المولد ودوّر: المؤشر يتأرجح',s=>s.seen.ac]],done:s=>s.seen.dc&&s.seen.ac,win:'البطارية تعطي تياراً مستمراً والمولد تياراً متناوباً!',
+ q:[mcN('التيار الذي يتغير مقداره واتجاهه دورياً مع الزمن يسمى:',['التيار المتناوب AC','التيار المستمر DC','التيار الساكن'],'<b>المتناوب</b>: يتغير مقداره واتجاهه دورياً.','المؤشر بالمولد شسوّى؟')]},
+{title:'بناء الدائرة والأميتر',steps:['اربط بالأسلاك: البطارية ← المفتاح ← المصباح ← الأميتر ← البطارية','١ اضغط على طرف حتى تبدأ سلك، وبعدين على الطرف الثاني','٢ الأميتر: قطبه الموجب نحو الموجب للبطارية','٣ أغلق المفتاح'],
+ build(zc){desk(zc,3.6);const s={seen:{},on:false};const b=mkBat(-1.15,zc,2,'3V');const sw=mkSwitch(s,-.4,zc+.25);const bl=mkBulb(.35,zc-.2);const am=mkMeter(1.1,zc+.1,'A','#1a3c8a');s.bl=bl;s.am=am;
+  plane(.06,.06,am.p.x,.95,am.p.z+.07,0,tex(['+'],64,64,'#c2283a','#fff',50,null));plane(.06,.06,am.n.x,.95,am.n.z+.07,0,tex(['−'],64,64,'#222','#fff',50,null));
+  wiring(s,{'b+':{p:b.tp,n:'موجب البطارية'},'b-':{p:b.tn,n:'سالب البطارية'},'s1':{p:sw.a,n:'المفتاح'},'s2':{p:sw.b,n:'المفتاح'},'l1':{p:bl.a,n:'المصباح'},'l2':{p:bl.c,n:'المصباح'},'a+':{p:am.p,n:'موجب الأميتر'},'a-':{p:am.n,n:'سالب الأميتر'}});
+  s.comps={'s1':['sw','s2'],'s2':['sw','s1'],'l1':['bl','l2'],'l2':['bl','l1'],'a+':['am','a-'],'a-':['am','a+']};wireBtn(s,-1.25,zc+.45);return s},
+ update(s){wiringUpdate(s);const r=loopOK(s,s.comps,'b+','b-');s.r=r;const ok=r.ok&&s.on;let note='';
+  if(ok){const rev=r.entered.am==='a-';s.bl.set(1);s.am.set(rev?'-0.3 A':'0.30 A',rev?'#ff6a5a':'#39ff9a');s.good=!rev;if(rev&&!s.warned){s.warned=1;toast('⚠️ مؤشر الأميتر انحرف بالعكس! بدّل أسلاك الأميتر: الموجب نحو موجب البطارية',3500)}}else{s.bl.set(0);s.am.set('0.00 A');s.good=false}},
+ meter:s=>'الأسلاك: '+s.W.length+' · '+(s.r&&s.r.ok?'الدائرة مغلقة ✔':(s.W.length>=4?(s.r?s.r.why:''):'كمّل الربط')),
+ checks:[['اربط الدائرة على التوالي (٤ أسلاك)',s=>s.r&&s.r.ok],['قطبية الأميتر صحيحة',s=>s.r&&s.r.ok&&s.r.entered.am==='a+'],['أغلق المفتاح: المصباح يضوي',s=>s.good]],done:s=>s.good,win:'بنيت الدائرة بيدك والأميتر يقرأ 0.3A!',
+ q:[mcN('يُربط الأميتر في الدائرة الكهربائية على:',['التوالي','التوازي'],'الأميتر يُربط على <b>التوالي</b> حتى يمر فيه نفس التيار.','شلون ربطته؟')]},
+{title:'الأميتر وعدد الأعمدة',steps:['حامل أعمدة على التوالي ويه مصباح وأميتر','١ امسك عموداً وحطه بالحامل','٢ زيّد الأعمدة وحدة وحدة','لاحظ: يزداد التيار وتوهج المصباح'],
+ build(zc){desk(zc,3.6);const s={seen:{},n:0};box(.5,.05,.14,-.8,.94,zc,M(0x3a3f4a),false);s.slots=[];s.bl=mkBulb(.1,zc-.2);s.am=mkMeter(.8,zc-.1,'A','#1a3c8a');
+  tube(new THREE.Vector3(-.5,.98,zc),s.bl.a,0xc2283a,.04);tube(s.bl.c,s.am.n,0x222222,.04);tube(s.am.p,new THREE.Vector3(-1.1,.98,zc),0xc2283a,.06);
+  s.cells=[0,1,2].map(k=>{const g=grp(-1.2+k*.25,.99,zc+.4);mesh(new THREE.CylinderGeometry(.04,.04,.16,12),M(0x222222),g).rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(.015,.015,.02,8),M(0xcccccc),g,.09,0,0).rotation.z=Math.PI/2;grabbable(s,'c'+k,'عمود 1.5V',g,[.2,.1,.1],[0,Math.PI/2,0],[0,0,-.1]);return g});
+  hs(hit(.5,.15,.2,-.8,.98,zc),{label:()=>{const id=WING.held&&WING.held.id;return id&&id[0]==='c'?'🔋 حط العمود بالحامل':null},act(){const g=WING.held.obj;drop();g.position.set(-1.0+s.n*.17,.99,zc);s.n++;s.seen['n'+s.n]=1;snd('ok');g.children.forEach(c=>{const i=PICK.indexOf(c);if(i>=0)PICK.splice(i,1)});toast(`صار ${s.n} أعمدة: التيار ${(s.n*.25).toFixed(2)}A`,2000)}});return s},
+ update(s){s.bl.set(Math.min(1,s.n/3));s.am.set((s.n*.25).toFixed(2)+' A')},meter:s=>`الأعمدة: ${s.n} · I = ${(s.n*.25).toFixed(2)}A`,
+ checks:[['حط عموداً واحداً',s=>s.seen.n1],['حط ثلاثة أعمدة',s=>s.seen.n3]],done:s=>s.seen.n3,win:'زيادة الأعمدة زادت التيار وتوهج المصباح!',
+ q:[mcN('عند زيادة عدد الأعمدة المربوطة على التوالي في الدائرة فإن قراءة الأميتر:',['تزداد','تقل','لا تتغير'],'تزداد الفولطية ⇒ <b>يزداد</b> التيار.','لاحظ الأرقام.')]},
+{title:'الفولطميتر',steps:['دائرة مصباح مغلقة جاهزة','١ وصّل طرفي الفولطميتر بطرفي المصباح (توازي)','٢ اقرأ فرق الجهد'],
+ build(zc){desk(zc,3.6);const s={seen:{}};const b=mkBat(-1.1,zc-.1,2,'3V');s.bl=mkBulb(-.1,zc-.25);s.bl.set(1);tube(b.tp,s.bl.a,0xc2283a,.04);tube(s.bl.c,b.tn,0x222222,.1);
+  const vm=mkMeter(.9,zc+.15,'V','#b3261e');s.vm=vm;wiring(s,{'v+':{p:vm.p,n:'موجب الفولطميتر'},'v-':{p:vm.n,n:'سالب الفولطميتر'},'l1':{p:s.bl.a.clone().add(_v.set(0,0,.06)),n:'طرف المصباح'},'l2':{p:s.bl.c.clone().add(_v.set(0,0,.06)),n:'طرف المصباح'}});wireBtn(s,1.3,zc+.45);return s},
+ update(s){wiringUpdate(s);const W=s.W.map(w=>w.slice().sort().join('|'));const ok=W.length===2&&((W.includes('l1|v+')&&W.includes('l2|v-'))||(W.includes('l2|v+')&&W.includes('l1|v-')));
+  if(ok){const rev=W.includes('l2|v+');s.vm.set(rev?'-3.0 V':'3.0 V',rev?'#ff6a5a':'#39ff9a');s.ok=!rev;if(rev&&!s.w){s.w=1;toast('⚠️ المؤشر بالعكس: الموجب للفولطميتر لازم نحو جهة موجب البطارية',3200)}}else{s.vm.set('— V');s.ok=false}},
+ checks:[['وصّل الفولطميتر بطرفي المصباح',s=>s.ok]],done:s=>s.ok,win:'الفولطميتر على التوازي يقرأ فرق الجهد 3V!',
+ q:[mcN('يُربط الفولطميتر لقياس فرق الجهد بين طرفي المصباح على:',['التوازي','التوالي'],'الفولطميتر يُربط على <b>التوازي</b>.','وصّلته بطرفي المصباح…')]},
+{title:'قياس مقاومة مجهولة',steps:['مقاومة مجهولة R ويه أميتر وفولطميتر ومقاومة متغيرة','١ غيّر المقاومة المتغيرة بالأزرار','٢ سجّل ٣ قراءات مختلفة','R = V / I'],
+ build(zc){desk(zc,3.6);const s={seen:{},k:2,rec:[]};box(.3,.08,.08,-.2,.96,zc-.2,M(0x8a6a3a),false);plane(.25,.07,-.2,1.01,zc-.2,0,tex(['R = ?'],160,48,'#8a6a3a','#fff',30,null)).rotation.x=-Math.PI/2;
+  s.am=mkMeter(.5,zc-.2,'A','#1a3c8a');s.vm=mkMeter(-.2,zc+.25,'V','#b3261e');knob(s,-1.0,zc+.2,'المقاومة المتغيرة','k',1,5);s.sc=scr3(1.0,.42,1.1,1.6,zc-.3);
+  const rb=box(.32,.1,.16,1.15,.97,zc+.35,M(0x36d08a),false);plane(.3,.08,1.15,1.025,zc+.35,0,tex(['📝 سجّل القراءة'],220,60,'#36d08a','#fff',28,null)).rotation.x=-Math.PI/2;
+  hs(rb,{label:()=>WING.held?null:'📝 سجّل القراءة',act(){const I=.1*s.k,V=I*10;if(!s.rec.some(r=>r[1]===I))s.rec.push([V,I]);snd('ok')}});return s},
+ update(s){const I=.1*s.k,V=I*10;s.am.set(I.toFixed(2)+' A');s.vm.set(V.toFixed(1)+' V');s.sc.set(s.rec.length?s.rec.slice(-3).map(([V,I])=>`V=${V.toFixed(1)} I=${I.toFixed(2)} → ${(V/I).toFixed(0)}Ω`):['سجّل القراءات'],'#f2d27a')},
+ meter:s=>'القراءات المسجّلة: '+s.rec.length+' / 3',checks:[['سجّل ٣ قراءات مختلفة',s=>s.rec.length>=3]],done:s=>s.rec.length>=3,win:'كل القراءات أعطت نفس المقاومة!',
+ q:[nm('من قراءاتك: '+L('V = 3V')+' و '+L('I = 0.3A')+'. احسب المقاومة المجهولة.','Ω',10,L('R = V/I = 3/0.3 = 10Ω'),'R = V / I')]},
+{title:'سلك النيكروم',steps:['سلك نيكروم طويل ومشبك منزلق','١ غيّر طول السلك بالأزرار ولاحظ الأميتر','٢ بدّل للسلك الأسمك ولاحظ','المقاومة ∝ الطول · عكسياً ∝ المقطع'],
+ build(zc){desk(zc,3.6);const s={seen:{},len:2,thick:false};const w1=cyl(.006,.006,2.2,0,.97,zc-.1,M(0x9a9da3,{metalness:.8}),0,Math.PI/2);const w2=cyl(.016,.016,2.2,0,.97,zc+.05,M(0x9a9da3,{metalness:.8}),0,Math.PI/2);s.w=[w1,w2];
+  [.25,.5,1.0].forEach((l,i)=>plane(.22,.07,-1.1+2.2*l/1.0*.5*2-0+(-0),.93,zc+.2,0,tex([l*100+'cm'],150,48,'#fffaf0','#2a2416',30,null)).rotation.x=-Math.PI/2);
+  const clip=box(.05,.06,.06,0,1.0,zc-.1,M(0xc2283a),false);s.clip=clip;s.am=mkMeter(.9,zc+.4,'A','#1a3c8a');knob(s,-.6,zc+.4,'طول السلك','len',1,3);
+  const tb=box(.34,.1,.16,.2,.97,zc+.4,M(0xf2d27a),false);plane(.32,.08,.2,1.025,zc+.4,0,tex(['🔁 بدّل السلك'],220,60,'#f2d27a','#1b1200',28,null)).rotation.x=-Math.PI/2;hs(tb,{label:()=>WING.held?null:'🔁 بدّل للسلك '+(s.thick?'الرفيع':'الأسمك'),act(){s.thick=!s.thick;if(s.thick)s.seen.th=1;snd('clue')}});return s},
+ onK(){},update(s){const L=[0,.25,.5,1.0][s.len];const I=(.6/(L*(s.thick?.25:1)))*.1;s.I=I;s.am.set(I.toFixed(2)+' A');s.clip.position.set(-1.1+2.2*L,1.0,s.thick?s.w[1].position.z:s.w[0].position.z);s.w[0].material.emissive.setHex(s.thick?0:0x331100);s.w[1].material.emissive.setHex(s.thick?0x331100:0);if(s.len!==2&&!s.thick)s.seen.l=1},
+ meter:s=>`الطول: ${[0,25,50,100][s.len]}cm · ${s.thick?'سميك':'رفيع'} · I = ${(s.I||0).toFixed(2)}A`,
+ checks:[['غيّر الطول ولاحظ التيار',s=>s.seen.l],['بدّل للسلك الأسمك ولاحظ',s=>s.seen.th]],done:s=>s.seen.l&&s.seen.th,win:'السلك الأطول مقاومته أكبر، والأسمك مقاومته أقل!',
+ q:[mcN('تزداد مقاومة الموصل بزيادة:',['طوله','مساحة مقطعه','التيار المار فيه'],'المقاومة تتناسب طردياً مع <b>الطول</b>.','الطول الأكبر أعطى تيار أقل لو أكثر؟')]},
+{title:'قانون أوم',steps:['مقاومة ثابتة وأميتر وفولطميتر','١ زيّد عدد الأعمدة وسجّل V و I','٢ سجّل ٤ نقاط على الرسم','لاحظ: خط مستقيم ⇒ V ∝ I'],
+ build(zc){desk(zc,3.6);const s={seen:{},n:1,pts:[]};s.am=mkMeter(-.2,zc-.2,'A','#1a3c8a');s.vm=mkMeter(.4,zc-.2,'V','#b3261e');knob(s,-1.0,zc+.2,'عدد الأعمدة','n',1,4);
+  const c=document.createElement('canvas');c.width=420;c.height=300;const t=new THREE.CanvasTexture(c);const pm=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.72),new THREE.MeshBasicMaterial({map:t}));pm.position.set(1.15,1.5,zc-.3);scene.add(pm);s.g={c,t};
+  const rb=box(.32,.1,.16,.5,.97,zc+.35,M(0x36d08a),false);plane(.3,.08,.5,1.025,zc+.35,0,tex(['📈 سجّل النقطة'],220,60,'#36d08a','#fff',28,null)).rotation.x=-Math.PI/2;
+  hs(rb,{label:()=>WING.held?null:'📈 سجّل النقطة على الرسم',act(){if(!s.pts.includes(s.n))s.pts.push(s.n);snd('ok');s.draw()}});
+  s.draw=()=>{const g=c.getContext('2d');g.fillStyle='#fffaf0';g.fillRect(0,0,420,300);g.strokeStyle='#2a2416';g.lineWidth=4;g.beginPath();g.moveTo(40,20);g.lineTo(40,260);g.lineTo(400,260);g.stroke();g.fillStyle='#2a2416';g.font='900 24px A';g.fillText('V',10,30);g.fillText('I',395,290);
+   g.fillStyle='#c2283a';s.pts.forEach(n=>{g.beginPath();g.arc(40+n*85,260-n*55,8,0,7);g.fill()});if(s.pts.length>=4){g.strokeStyle='#1a3c8a';g.beginPath();g.moveTo(40,260);g.lineTo(40+4.2*85,260-4.2*55);g.stroke()}t.needsUpdate=true};setTimeout(s.draw,50);return s},
+ update(s){const V=1.5*s.n,I=V/5;s.am.set(I.toFixed(2)+' A');s.vm.set(V.toFixed(1)+' V')},meter:s=>'النقاط: '+s.pts.length+' / 4',
+ checks:[['سجّل ٤ نقاط',s=>s.pts.length>=4]],done:s=>s.pts.length>=4,win:'الرسم خط مستقيم: V تتناسب طردياً مع I!',
+ q:[nm('من الرسم: '+L('V = 6V')+' عندما '+L('I = 1.2A')+'. احسب المقاومة.','Ω',5,L('R = V/I = 6/1.2 = 5Ω'),'R = V / I')]},
+{title:'التوالي والتوازي',steps:['ثلاث مصابيح ومفتاح يبدّل طريقة الربط','١ اربط توالي وفكّ مصباح ولاحظ الباقي','٢ اربط توازي وفكّ مصباح ولاحظ','بالبيوت: توازي'],
+ build(zc){desk(zc,3.6);const s={seen:{},mode:'s',off:-1};mkBat(-1.25,zc-.1,4,'6V');s.B=[0,1,2].map(k=>{const b=mkBulb(-.4+k*.55,zc-.15);
+   hs(hit(.22,.3,.22,-.4+k*.55,1.1,zc-.15),{label:()=>WING.held?null:(s.off===k?'💡 رجّع المصباح':'🔧 فكّ المصباح'),act(){s.off=s.off===k?-1:k;snd('clue');if(s.off>=0)s.seen[s.mode]=1}});return b});
+  const mb=box(.4,.1,.16,.9,.97,zc+.4,M(0x7e57c2),false);s.ml=plane(.38,.08,.9,1.025,zc+.4,0,tex(['🔀 بدّل الربط'],240,60,'#7e57c2','#fff',30,null));s.ml.rotation.x=-Math.PI/2;
+  hs(mb,{label:()=>WING.held?null:'🔀 بدّل الربط إلى '+(s.mode==='s'?'التوازي':'التوالي'),act(){s.mode=s.mode==='s'?'p':'s';s.off=-1;snd('clue')}});s.sc=scr3(.8,.2,.3,1.6,zc-.35);return s},
+ update(s){s.B.forEach((b,k)=>{const lit=s.off===k?0:(s.mode==='s'?(s.off>=0?0:.45):1);b.set(lit);b.b.visible=s.off!==k});s.sc.set([s.mode==='s'?'SERIES توالي':'PARALLEL توازي'],'#f2d27a')},
+ checks:[['توالي: فكّ مصباح ⇒ الكل ينطفي',s=>s.seen.s],['توازي: فكّ مصباح ⇒ الباقي يضوي',s=>s.seen.p]],done:s=>s.seen.s&&s.seen.p,win:'بالتوالي عطل مصباح يطفي الكل، وبالتوازي الباقي يبقى شغّال!',
+ q:[mcN('تُربط المصابيح والأجهزة في المنازل على:',['التوازي','التوالي'],'حتى كل جهاز ياخذ نفس الفولطية ويشتغل بشكل مستقل.','بالبيت إذا عطل مصباح…')]},
+{title:'الدائرة القصيرة',steps:['مصباحان على التوالي','١ امسك السلك الغليظ وحطه على طرفي المصباح الثاني','٢ لاحظ: الثاني ينطفي والأول يزداد توهجه','⚠️ لا تربط سلكاً غليظاً بين قطبي البطارية!'],
+ build(zc){desk(zc,3.6);const s={seen:{},on:null};const b=mkBat(-1.2,zc-.1,2,'3V');s.b1=mkBulb(-.3,zc-.2);s.b2=mkBulb(.5,zc-.2);
+  const wg=grp(1.2,.95,zc+.4);mesh(new THREE.CylinderGeometry(.018,.018,.4,10),M(0xd27b3e,{metalness:.7}),wg).rotation.z=Math.PI/2;grabbable(s,'thick','السلك الغليظ',wg,[.42,.1,.1],[0,Math.PI/2,0],[0,0,-.15]);
+  const tw=cyl(.018,.018,.25,.5,1.0,zc-.05,M(0xd27b3e,{metalness:.7}),0,Math.PI/2);tw.visible=false;s.tw=tw;const bw=cyl(.018,.018,.36,-1.2,1.03,zc+.02,M(0xff5522,{emissive:0xff2200}),0,Math.PI/2);bw.visible=false;s.bw=bw;
+  hs(hit(.3,.2,.2,.5,1.0,zc-.15),{label:()=>heldIs('thick')?'🔌 حط السلك على طرفي المصباح الثاني':(s.on==='b2'&&!WING.held?'✋ شيل السلك':null),act(){if(heldIs('thick')){drop();s.items.thick.g.visible=false;s.on='b2';tw.visible=true;s.seen.sh=1;snd('ok')}else{s.on=null;tw.visible=false;s.items.thick.g.visible=true}}});
+  hs(hit(.35,.2,.2,-1.2,1.0,zc-.05),{label:()=>heldIs('thick')?'⚠️ حط السلك بين قطبي البطارية':null,act(){drop();s.items.thick.g.visible=false;s.on='bat';bw.visible=true;s.seen.bat=1;snd('no');toast('🔥 دائرة قصيرة! تيار كبير جداً يسخّن السلك ويتلف البطارية. شيلناه فوراً!',3800);setTimeout(()=>{s.on=null;bw.visible=false;s.items.thick.g.visible=true},2500)}});return s},
+ update(s){if(s.on==='b2'){s.b1.set(1);s.b2.set(0)}else if(s.on==='bat'){s.b1.set(0);s.b2.set(0)}else{s.b1.set(.45);s.b2.set(.45)}},
+ checks:[['اعمل دائرة قصيرة للمصباح الثاني',s=>s.seen.sh],['جرّب على قطبي البطارية (ولاحظ الخطر)',s=>s.seen.bat]],done:s=>s.seen.sh&&s.seen.bat,win:'شفت الدائرة القصيرة وخطرها!',
+ q:[mcN('مصباحان على التوالي ربطنا سلكاً غليظاً بين طرفي المصباح الثاني، فإن:',['الثاني ينطفئ ويزداد توهج الأول','ينطفئ المصباحان','يزداد توهج الثاني'],'التيار يمر بالسلك الغليظ ويتجاوز المصباح الثاني.','شنو صار بالتجربة؟')]},
+{title:'ربط الأعمدة',steps:['ثلاثة أعمدة 1.5V وفولطميتر','١ اربطها توالي وزيّد عددها: الفولطية تنجمع','٢ اربطها توازي: الفولطية تبقى 1.5V'],
+ build(zc){desk(zc,3.6);const s={seen:{},n:1,mode:'s'};s.cells=[0,1,2].map(k=>{const g=grp(0,.99,zc);mesh(new THREE.CylinderGeometry(.04,.04,.16,12),M(0x222222),g).rotation.z=Math.PI/2;return g});s.vm=mkMeter(1.0,zc,'V','#b3261e');knob(s,-1.0,zc+.35,'عدد الأعمدة','n',1,3);
+  const mb=box(.4,.1,.16,.1,.97,zc+.4,M(0x7e57c2),false);plane(.38,.08,.1,1.025,zc+.4,0,tex(['🔀 بدّل الربط'],240,60,'#7e57c2','#fff',30,null)).rotation.x=-Math.PI/2;hs(mb,{label:()=>WING.held?null:'🔀 بدّل إلى '+(s.mode==='s'?'التوازي':'التوالي'),act(){s.mode=s.mode==='s'?'p':'s';snd('clue')}});return s},
+ update(s){s.cells.forEach((g,k)=>{g.visible=k<s.n;g.position.x=lerp(g.position.x,s.mode==='s'?-.4+k*.18:-.2,.2);g.position.z=lerp(g.position.z,s.mode==='s'?s.vm.p.z:s.vm.p.z-.12+k*.12,.2)});const V=s.mode==='s'?1.5*s.n:1.5;s.vm.set(V.toFixed(1)+' V');if(s.mode==='s'&&s.n===3)s.seen.s3=1;if(s.mode==='p'&&s.n===3)s.seen.p3=1},
+ meter:s=>`${s.n} أعمدة · ${s.mode==='s'?'توالي':'توازي'} · V = ${(s.mode==='s'?1.5*s.n:1.5).toFixed(1)}V`,
+ checks:[['ثلاثة أعمدة توالي ⇒ 4.5V',s=>s.seen.s3],['ثلاثة أعمدة توازي ⇒ 1.5V',s=>s.seen.p3]],done:s=>s.seen.s3&&s.seen.p3,win:'التوالي يجمع الفولطيات، والتوازي يبقيها نفس فولطية العمود!',
+ q:[nm('أربعة أعمدة كل منها '+L('1.5V')+' على التوالي. احسب الفولطية الكلية.','V',6,L('4 × 1.5 = 6V'),'على التوالي تنجمع.')]}
+];
+WINGS[2]=W3;
+</script>
+<script>// ===== جناح الفصل الرابع: البطارية والقوة الدافعة الكهربائية (يد اللاعب) =====
+function unpick(g){g.traverse(c=>{const i=PICK.indexOf(c);if(i>=0)PICK.splice(i,1)})}
+function hexS(c){return '#'+c.toString(16).padStart(6,'0')}
+function btn3(x,z,txt,col,lab,act,y=.97){const m=box(.4,.1,.16,x,y,z,M(col),false);plane(.38,.08,x,y+.055,z,0,tex([txt],260,60,hexS(col),'#fff',28,null)).rotation.x=-Math.PI/2;
+ hs(m,{label:()=>{if(WING.held)return null;return typeof lab==='function'?lab():lab},act});return m}
+// target spot: accepts held items passing ok(id)
+function spot(x,y,z,w,h,d,ok,lab,put){return hs(hit(w,h,d,x,y,z),{label:()=>{const id=WING.held&&WING.held.id;return id&&ok(id)?lab(id):null},act(){const g=WING.held.obj,id=WING.held.id;drop();put(g,id)}})}
+function oops(msg){if(st){st.mist++;$('mist').textContent='❌ '+st.mist}snd('no');toast('❌ '+msg,3000)}
+function mkGalv(x,z,ch='G'){box(.3,.26,.14,x,1.05,z,M(0xeeeeee),false);plane(.26,.16,x,1.08,z+.071,0,tex(['','','#'+ch],260,160,'#fffdf5','#2a2416',30,'#333'));
+ const pv=grp(x,1.0,z+.075);const nd=mesh(new THREE.BoxGeometry(.008,.13,.004),M(0xc2283a),pv,0,.065,0);
+ return{pv,p:new THREE.Vector3(x+.11,.93,z),n:new THREE.Vector3(x-.11,.93,z),a:0,set(v){this.a=lerp(this.a,v,.15);pv.rotation.z=-this.a}}}
+function lbl(x,y,z,txt,w=.42,ry=0){return plane(w,.09,x,y,z,ry,tex([txt],Math.round(w*700),64,'#fffaf0','#2a2416',30,null))}
+const W4=[
+// 1 ── بطارية الليمون
+{title:'بطارية الليمون',steps:['أدوات: ليمونة، مسمار مغلون، قطعة نحاس، ملي أميتر، أسلاك','١ اغرس المسمار والنحاس بالليمونة','٢ وصّل القطبين بطرفي الملي أميتر','لاحظ: ينحرف المؤشر ⇒ يتولد تيار'],
+ build(zc){desk(zc,3.6);const s={seen:{},in:{}};const lem=mesh(new THREE.SphereGeometry(.16,24,18),M(0xf3d23a,{roughness:.6}),scene,-.3,1.06,zc-.05);lem.scale.set(1.35,1,1);
+  const nail=grp(-.9,.93,zc+.4);mesh(new THREE.CylinderGeometry(.012,.006,.26,10),M(0xa8adb3,{metalness:.7,roughness:.3}),nail,0,.13,0);mesh(new THREE.CylinderGeometry(.025,.025,.012,12),M(0xa8adb3,{metalness:.7}),nail,0,.26,0);
+  grabbable(s,'nail','مسمار مغلون',nail,[.1,.3,.1],[-Math.PI/2,0,0],[0,0,-.15]);
+  const cu=grp(-.6,.93,zc+.4);mesh(new THREE.BoxGeometry(.05,.26,.01),M(0xd27b3e,{metalness:.6,roughness:.35}),cu,0,.13,0);grabbable(s,'cu','قطعة نحاس',cu,[.1,.3,.1],[-Math.PI/2,0,0],[0,0,-.15]);
+  spot(-.3,1.06,zc-.05,.5,.35,.4,id=>id==='nail'||id==='cu',id=>'🍋 اغرس '+NAMES[id]+' بالليمونة',(g,id)=>{g.position.set(id==='nail'?-.42:-.18,.98,zc-.05);g.rotation.set(0,0,0);unpick(g);s.in[id]=1;snd('ok')});
+  s.mA=mkMeter(.6,zc-.1,'mA','#1a3c8a');
+  wiring(s,{n:{p:new THREE.Vector3(-.42,1.25,zc-.05),n:'المسمار'},c:{p:new THREE.Vector3(-.18,1.25,zc-.05),n:'النحاس'},'m+':{p:s.mA.p,n:'موجب الملي أميتر'},'m-':{p:s.mA.n,n:'سالب الملي أميتر'}});wireBtn(s,1.25,zc+.45);
+  lbl(-.42,1.32,zc-.05,'(-) خارصين',.3);lbl(-.18,1.4,zc-.05,'(+) نحاس',.3);return s},
+ update(s){wiringUpdate(s);const W=s.W.map(w=>w.slice().sort().join('|')),both=s.in.nail&&s.in.cu;
+  const fw=W.length===2&&W.includes('c|m+')&&W.includes('m-|n'),rv=W.length===2&&W.includes('m+|n')&&W.includes('c|m-');
+  if(both&&fw){s.mA.set('0.90 mA');s.good=1}else if(both&&rv){s.mA.set('-0.90 mA','#ff6a5a');s.good=0;if(!s.w){s.w=1;toast('⚠️ المؤشر انحرف بالعكس! النحاس هو القطب الموجب: وصّله بموجب الجهاز',3500)}}else{s.mA.set('0.00 mA');s.good=0}},
+ meter:s=>'المسمار: '+(s.in.nail?'✔':'—')+' · النحاس: '+(s.in.cu?'✔':'—')+' · الأسلاك: '+s.W.length,
+ checks:[['اغرس المسمار المغلون',s=>s.in.nail],['اغرس قطعة النحاس',s=>s.in.cu],['وصّل الملي أميتر: النحاس للموجب',s=>s.good]],done:s=>s.good,win:'الليمونة صارت بطارية! النحاس موجب والمسمار المغلون سالب',
+ q:[mcN('في بطارية الليمون يعمل المسمار المغلون (الخارصين) كقطب:',['سالب','موجب','محايد'],'المسمار المغلون <b>قطب سالب</b> والنحاس قطب موجب.','لاحظ شلون وصّلت الأميتر.')]},
+// 2 ── الخلية الكلفانية البسيطة
+{title:'الخلية الكلفانية البسيطة',steps:['أدوات: صفيحة نحاس، صفيحة خارصين، وعاء حامض كبريتيك مخفف، كلفانوميتر','١ ضع الصفيحتين بالوعاء','٢ وصّلهما بطرفي الكلفانوميتر','٣ اقلب الأسلاك ولاحظ اتجاه الانحراف'],
+ build(zc){desk(zc,3.6);const s={seen:{},in:{},dir:0};
+  const bk=mesh(new THREE.CylinderGeometry(.22,.2,.36,28,1,true),new THREE.MeshStandardMaterial({color:0xcfe8ff,transparent:true,opacity:.28,side:THREE.DoubleSide}),scene,-.35,1.08,zc-.05);
+  mesh(new THREE.CylinderGeometry(.205,.195,.26,28),new THREE.MeshStandardMaterial({color:0x9fd0ff,transparent:true,opacity:.45}),scene,-.35,1.03,zc-.05);lbl(-.35,.95,zc+.2,'حامض الكبريتيك المخفف',.5);
+  const pl=(x,id,n,c)=>{const g=grp(x,.93,zc+.42);mesh(new THREE.BoxGeometry(.09,.42,.012),M(c,{metalness:.6,roughness:.35}),g,0,.21,0);grabbable(s,id,n,g,[.15,.45,.1],[-Math.PI/2,0,0],[0,0,-.2]);return g};
+  pl(-1.1,'zn','صفيحة الخارصين',0xa8adb3);pl(-.85,'cp','صفيحة النحاس',0xd27b3e);
+  spot(-.35,1.1,zc-.05,.5,.45,.5,id=>id==='zn'||id==='cp',id=>'🧪 ضع '+NAMES[id]+' بالحامض',(g,id)=>{g.position.set(id==='zn'?-.45:-.25,.92,zc-.05);g.rotation.set(0,0,0);unpick(g);s.in[id]=1;snd('ok')});
+  s.g=mkGalv(.6,zc-.1);wiring(s,{z:{p:new THREE.Vector3(-.45,1.36,zc-.05),n:'الخارصين'},c:{p:new THREE.Vector3(-.25,1.36,zc-.05),n:'النحاس'},'g+':{p:s.g.p,n:'طرف الكلفانوميتر الأيمن'},'g-':{p:s.g.n,n:'طرف الكلفانوميتر الأيسر'}});wireBtn(s,1.25,zc+.45);return s},
+ update(s){wiringUpdate(s);const W=s.W.map(w=>w.slice().sort().join('|')),both=s.in.zn&&s.in.cp;let d=0;
+  if(both&&W.length===2){if(W.includes('c|g+')&&W.includes('g-|z'))d=1;else if(W.includes('g+|z')&&W.includes('c|g-'))d=-1}
+  s.g.set(d*.7);if(d&&d!==s.dir){s.dir=d;s.seen[d>0?'f':'r']=1;toast(d>0?'↪️ المؤشر انحرف: يمر تيار من النحاس (+) إلى الخارصين (-) خارج الخلية':'↩️ انحرف بالعكس: انعكس اتجاه التيار بالكلفانوميتر',3000)}if(!d)s.dir=0},
+ meter:s=>'الصفائح: '+((s.in.zn?1:0)+(s.in.cp?1:0))+'/2 · الانحراف: '+(s.dir>0?'يمين':s.dir<0?'يسار':'لا يوجد'),
+ checks:[['ضع الصفيحتين بالحامض',s=>s.in.zn&&s.in.cp],['وصّل الكلفانوميتر: انحرف المؤشر',s=>s.seen.f||s.seen.r],['اقلب الأسلاك: ينحرف بالعكس',s=>s.seen.f&&s.seen.r]],done:s=>s.seen.f&&s.seen.r,win:'هاي هي الخلية الكلفانية البسيطة: تولد حوالي 1V، وجهد النحاس أكبر من الخارصين',
+ q:[mcN('في الخلية الكلفانية البسيطة يكون جهد النحاس بالنسبة لجهد الخارصين:',['أكبر','أصغر','مساوياً'],'جهد النحاس <b>أكبر</b> من جهد الخارصين، لذلك النحاس قطب موجب.','وين راح التيار؟'),
+  mcN('جهاز يتحسس التيارات الصغيرة جداً وينعكس انحراف مؤشره بانعكاس اتجاه التيار:',['الكلفانوميتر','الفولطميتر','الملي أميتر'],'هذا هو <b>الكلفانوميتر (G)</b>.','شنو اسم الجهاز اللي استعملته؟')]},
+// 3 ── تصنيف البطاريات
+{title:'تصنيف البطاريات',steps:['خمس بطاريات على المنضدة وثلاث صناديق','١ امسك كل بطارية','٢ حطها بصندوق صنفها: أولية، ثانوية، وقود','الأولية ما تنشحن · الثانوية تنشحن · الوقود تحتاج وقود'],
+ build(zc){desk(zc,3.6);const s={seen:{},ok:{}};
+  const bins=[['أولية',0xb08a3e,-1.0,'p'],['ثانوية',0x2f63b8,0,'s'],['وقود',0x2f8c7c,1.0,'f']];
+  bins.forEach(([n,c,x,k])=>{box(.7,.12,.45,x,.96,zc-.25,M(c),false);box(.7,.16,.03,x,1.0,zc-.03,M(c),false);plane(.68,.14,x,1.2,zc-.46,0,tex(['#📦 '+n],420,90,hexS(c),'#fff',40,null));
+   spot(x,1.05,zc-.25,.7,.3,.45,()=>true,()=>'📦 حطها بصندوق البطاريات ال'+n,(g,id)=>{const it=s.items[id];if(it.cls!==k){oops(NAMES[id]+' مو بطارية '+n+'! فكّر: تنشحن؟ تحتاج وقود؟');return}
+    const m=Object.keys(s.ok).filter(i=>s.items[i].cls===k).length;g.position.set(x-.2+m*.2,1.0,zc-.25);unpick(g);s.ok[id]=1;snd('ok');toast('✅ '+NAMES[id]+': بطارية '+n,1800)})});
+  const items=[['dry','العمود الجاف','p',0x222222,'1.5V'],['li','بطارية الموبايل (أيون الليثيوم)','s',0x3a3f4a,'Li-ion'],['car','بطارية السيارة','s',0x2a2a2a,'12V'],['gal','الخلية الكلفانية البسيطة','p',0x9fd0ff,'Zn|Cu'],['h2','خلية وقود الهيدروجين','f',0x9aa3ad,'H₂']];
+  items.forEach(([id,n,cls,c,t],k)=>{const g=grp(-1.3+k*.62,.93,zc+.4);
+   if(id==='dry')mesh(new THREE.CylinderGeometry(.045,.045,.2,14),M(c),g,0,.1,0);else if(id==='li')mesh(new THREE.BoxGeometry(.12,.18,.025),M(c),g,0,.09,0);else if(id==='car')mesh(new THREE.BoxGeometry(.24,.16,.14),M(c),g,0,.08,0);
+   else if(id==='gal')mesh(new THREE.CylinderGeometry(.07,.07,.16,16),new THREE.MeshStandardMaterial({color:c,transparent:true,opacity:.6}),g,0,.08,0);else{mesh(new THREE.CylinderGeometry(.06,.06,.22,16),M(c,{metalness:.7}),g,0,.11,0);mesh(new THREE.CylinderGeometry(.02,.02,.05,8),M(0x2f8c7c),g,0,.24,0)}
+   const lp=new THREE.Mesh(new THREE.PlaneGeometry(.22,.07),new THREE.MeshBasicMaterial({map:tex([t],160,52,'#fffaf0','#2a2416',30,null)}));lp.position.set(0,.3,0);g.add(lp);
+   grabbable(s,id,n,g,[.28,.3,.2],[0,0,0],[0,-.05,-.2]);s.items[id].cls=cls});return s},
+ meter:s=>'صنّفت '+Object.keys(s.ok).length+' / 5',
+ checks:[['صنّف البطاريات الأولية (٢)',s=>s.ok.dry&&s.ok.gal],['صنّف البطاريات الثانوية (٢)',s=>s.ok.li&&s.ok.car],['صنّف بطارية الوقود',s=>s.ok.h2]],done:s=>Object.keys(s.ok).length===5,win:'صنّفت كل البطاريات: أولية، ثانوية، وقود!',
+ q:[mcN('بطارية السيارة وبطارية أيون الليثيوم من البطاريات:',['الثانوية','الأولية','الوقود'],'كلاهما يُعاد شحنه ⇒ <b>بطاريات ثانوية</b>.','تنشحن لو لا؟')]},
+// 4 ── العمود الجاف
+{title:'العمود الجاف ومكوناته',steps:['نموذج كبير لعمود جاف (كاربون - خارصين)','١ اقطع العمود بالنص','٢ اضغط على كل جزء حتى تعرف اسمه ووظيفته','لازم تتعرف على ٤ أجزاء'],
+ build(zc){desk(zc,3.6);const s={seen:{},id:{},cut:false};const x0=-.3,y0=.93,H=.62;const half=(r,c,o={})=>{const m=mesh(new THREE.CylinderGeometry(r,r,H,32,1,false,-Math.PI/2,Math.PI),M(c,o),scene,x0,y0+H/2,zc-.1);m.rotation.y=Math.PI;return m};
+  half(.26,0x9da2a8,{metalness:.6,roughness:.4,side:THREE.DoubleSide});const pa=half(.24,0x4a3a2a,{side:THREE.DoubleSide});const sp=half(.11,0xe8dcc0,{side:THREE.DoubleSide});
+    const rod=mesh(new THREE.CylinderGeometry(.04,.04,H+.08,16),M(0x111111,{roughness:.3}),scene,x0,y0+H/2+.04,zc-.08);mesh(new THREE.CylinderGeometry(.05,.05,.04,16),M(0xd4af37,{metalness:.8}),scene,x0,y0+H+.1,zc-.08);
+  const cover=mesh(new THREE.CylinderGeometry(.275,.275,H+.01,32),new THREE.MeshStandardMaterial({map:tex(['#🔋 1.5V','عمود جاف'],512,256,'#1f4fa8','#fff',56,'#f2d27a')}),scene,x0,y0+H/2,zc-.1);s.cover=cover;
+  btn3(.7,zc+.35,'✂️ اقطع العمود',0xc2283a,()=>s.cut?null:'✂️ اقطع العمود بالنص حتى تشوف داخله',()=>{s.cut=true;cover.visible=false;snd('door')});
+  const parts=[['can','وعاء الخارصين','قطب سالب (-)',x0+.25,y0+.2,.06,.3],['paste','العجينة الكهروليتية','كلوريد الأمونيوم + كلوريد الخارصين + ماء + ثنائي أوكسيد المنغنيز + كاربون',x0+.17,y0+.3,.1,.4],['sep','الجسم الملحي الورقي','يفصل العجينة عن عمود الكاربون',x0+.085,y0+.15,.04,.2],['rod','عمود الكاربون','قطب موجب (+)',x0,y0+H+.08,.12,.12]];
+  s.sc=scr3(1.1,.5,1.05,1.55,zc-.4);s.sc.set(['✂️ اقطع أولاً'],'#f2d27a');
+  parts.forEach(([k,n,f,x,y,w,h])=>{hs(hit(w,h,.12,x,y,zc+.08),{label:()=>WING.held||!s.cut?null:(s.id[k]?'✔ '+n:'🔎 شنو هذا الجزء؟'),act(){if(!s.id[k]){s.id[k]=1;lbl(x+.33,y,zc+.18,n,.5);snd('ok')}s.sc.set([n,f.length>40?f.slice(0,40)+'…':f],'#39ff9a');toast('🔎 '+n+': '+f,3500)}})});return s},
+ meter:s=>(s.cut?'العمود مقطوع':'اقطع العمود')+' · تعرفت على '+Object.keys(s.id).length+'/4',
+ checks:[['اقطع العمود بالنص',s=>s.cut],['تعرّف على القطب السالب والموجب',s=>s.id.can&&s.id.rod],['تعرّف على العجينة والجسم الورقي',s=>s.id.paste&&s.id.sep]],done:s=>Object.keys(s.id).length===4,win:'عرفت مكونات العمود الجاف: الخارصين سالب، الكاربون موجب',
+ q:[mcN('في العمود الجاف (كاربون - خارصين) يعمل عمود الكاربون كقطب:',['موجب','سالب'],'عمود الكاربون <b>قطب موجب</b> ووعاء الخارصين قطب سالب.','شنو ظهر لما ضغطت عليه؟'),
+  mcN('لماذا يُخزن العمود الجاف في مكان بارد؟',['لتقليل التفاعلات الكيميائية داخله','لزيادة قوته الدافعة','لإعادة شحنه'],'البرودة <b>تقلل التفاعلات الكيميائية</b> داخل الخلية.','التفاعلات تزيد ويه الحرارة.')]},
+// 5 ── بطارية السيارة وشحنها
+{title:'بطارية السيارة وشحنها',steps:['بطارية سيارة فارغة و٦ خلايا كل وحدة 2V وشاحن','١ حط الخلايا الست بالبطارية (12V)','٢ ارفع الأغطية البلاستيكية','٣ وصّل الشاحن: موجب لموجب وسالب لسالب','٤ اجعل فولطية الشاحن أكبر من 12V'],
+ build(zc){desk(zc,3.6);const s={seen:{},n:0,caps:false,cv:10,ch:0};const bx=-.4;box(.62,.3,.3,bx,1.08,zc-.15,new THREE.MeshStandardMaterial({color:0xe9e3d0,transparent:true,opacity:.55}),false);
+  s.capM=[0,1,2,3,4,5].map(k=>cyl(.025,.025,.03,bx-.25+k*.1,1.25,zc-.15,M(0x222222)));
+  const tp=new THREE.Vector3(bx+.37,1.2,zc-.15),tn=new THREE.Vector3(bx-.37,1.2,zc-.15);box(.08,.08,.08,bx+.37,1.13,zc-.15,M(0xc2283a),false);box(.08,.08,.08,bx-.37,1.13,zc-.15,M(0x111111),false);sph(.025,tp.x,tp.y,tp.z,M(0xc2283a));sph(.025,tn.x,tn.y,tn.z,M(0x111111));
+  s.sc=scr3(.5,.18,bx,1.45,zc-.3);
+  for(let k=0;k<6;k++){const g=grp(-1.35+k*.18,.93,zc+.4);mesh(new THREE.BoxGeometry(.09,.22,.22),M(0x55595f),g,0,.11,0);const lp=new THREE.Mesh(new THREE.PlaneGeometry(.08,.05),new THREE.MeshBasicMaterial({map:tex(['2V'],80,50,'#fffaf0','#2a2416',30,null)}));lp.position.set(0,.16,.112);g.add(lp);grabbable(s,'cell'+k,'خلية 2V',g,[.12,.25,.25],[0,0,0],[0,-.1,-.2])}
+  spot(bx,1.08,zc-.15,.62,.32,.32,id=>id.startsWith('cell'),()=>'🔋 حط الخلية بالبطارية',g=>{g.position.set(bx-.25+s.n*.1,.94,zc-.15);unpick(g);s.n++;snd('ok');toast(`${s.n} خلايا × 2V = ${2*s.n}V`,1600)});
+  hs(hit(.55,.08,.3,bx,1.26,zc-.15),{label:()=>WING.held||s.n<6||s.pend?null:(s.caps?'⬇️ رجّع الأغطية':'⬆️ ارفع الأغطية البلاستيكية'),act(){s.caps=!s.caps;snd('clue');if(s.caps)toast('⬆️ رفعت الأغطية حتى تطلع الغازات المتولدة أثناء الشحن',3000)}});
+  const cx=.75;box(.55,.32,.3,cx,1.09,zc-.1,M(0x2f7a3a),false);plane(.5,.1,cx,1.3,zc+.06,0,tex(['#شاحن'],300,60,'#2f7a3a','#fff',34,null));s.cs=scr3(.3,.1,cx,1.13,zc+.051);
+  knob(s,cx,zc+.35,'فولطية الشاحن','cv',10,14,2);
+  wiring(s,{'c+':{p:new THREE.Vector3(cx+.2,1.27,zc-.1),n:'موجب الشاحن'},'c-':{p:new THREE.Vector3(cx-.2,1.27,zc-.1),n:'سالب الشاحن'},'b+':{p:tp,n:'موجب البطارية'},'b-':{p:tn,n:'سالب البطارية'}});wireBtn(s,1.35,zc+.45);return s},
+ update(s,dt){wiringUpdate(s);s.capM.forEach(c=>c.position.y=lerp(c.position.y,s.caps?1.36:1.25,.2));const W=s.W.map(w=>w.slice().sort().join('|'));
+  const fw=W.length===2&&W.includes('b+|c+')&&W.includes('b-|c-'),rv=W.length===2&&W.includes('b-|c+')&&W.includes('b+|c-');s.fw=fw&&s.n===6;
+  if(rv&&!s.w1){s.w1=1;oops('ربط معكوس خطر! موجب الشاحن لازم يروح لموجب البطارية')}
+  s.cs.set([s.cv+' V'],s.cv>12?'#39ff9a':'#f2d27a');let state='';
+  if(s.fw){if(s.cv<=12){state='ما يشحن: الشاحن لازم أكبر من 12V';if(!s.w2){s.w2=1;toast('⚠️ فولطية الشاحن لازم تكون أكبر من القوة الدافعة للبطارية (12V) حتى تشحن',3500)}}
+   else if(!s.caps){state='ارفع الأغطية أولاً!';if(!s.w3){s.w3=1;toast('⚠️ لازم ترفع الأغطية البلاستيكية حتى تطلع الغازات',3000)}}else{s.ch=Math.min(1,s.ch+dt*.35);state='يشحن…'}}
+  s.state=state;s.sc.set([s.n<6?(2*s.n)+'V ('+s.n+'/6)':'12V · '+Math.round(s.ch*100)+'%'],s.ch>=1?'#39ff9a':'#f2d27a')},
+ meter:s=>`الخلايا: ${s.n}/6 · الشحن: ${Math.round(s.ch*100)}% ${s.state||''}`,
+ checks:[['حط ٦ خلايا ⇒ 12V',s=>s.n===6],['ارفع الأغطية البلاستيكية',s=>s.caps],['وصّل الشاحن موجب لموجب',s=>s.fw],['خلّي الشاحن 14V واشحن',s=>s.ch>=1]],done:s=>s.ch>=1,win:'شحنت بطارية السيارة: الشاحن أكبر من 12V والأغطية مرفوعة!',
+ q:[nm('بطارية سيارة تتكون من 6 خلايا مربوطة على التوالي كل خلية تعطي '+L('2V')+'. ما فرق الجهد الكلي للبطارية؟','V',12,L('6 × 2 = 12V'),'التوالي يجمع.'),
+  mcN('لماذا تكون فولطية الشاحن أكبر من القوة الدافعة لبطارية السيارة؟',['للتخلص من الجهد الضائع في المقاومة الداخلية وأسلاك التوصيل','حتى تسخن البطارية','لتقليل التيار'],'الزيادة <b>تعوّض الجهد الضائع</b> في المقاومة الداخلية والأسلاك.','شنو صار لما خليته 12V؟')]},
+// 6 ── بطارية أيون الليثيوم
+{title:'بطارية أيون الليثيوم',steps:['بطارية موبايل (أيون الليثيوم) وعمود جاف','١ اضغط «مرّ شهر» وقارن الشحنة الضائعة','٢ حاول تشحن كل بطارية','٣ اشحن بطارية الليثيوم أكثر من مرة'],
+ build(zc){desk(zc,3.6);const s={seen:{},m:0,dry:100,li:100,rc:0};
+  const li=box(.22,.36,.04,-.75,1.11,zc-.1,M(0x3a3f4a),false);lbl(-.75,1.35,zc-.07,'أيون الليثيوم',.36);s.lsc=scr3(.18,.1,-.75,1.1,zc-.079);
+  cyl(.06,.06,.3,.0,1.08,zc-.1,M(0x1f4fa8));lbl(0,1.3,zc-.03,'عمود جاف',.3);s.dsc=scr3(.18,.1,0,1.04,zc-.035);
+  const ch=box(.2,.08,.12,.85,.97,zc-.1,M(0x222222),false);lbl(.85,1.08,zc-.05,'🔌 شاحن',.3);
+  hs(hit(.3,.42,.15,-.75,1.11,zc-.05),{label:()=>WING.held?null:'🔌 اشحن بطارية الليثيوم ('+Math.round(s.li)+'%)',act(){if(s.li>=100){toast('البطارية مشحونة 100%',1500);return}s.li=100;s.rc++;snd('ok');toast('🔌 انشحنت مرة '+s.rc+': ترجع 100% بدون ما تضعف',2200)}});
+  hs(hit(.16,.36,.15,0,1.08,zc-.03),{label:()=>WING.held?null:'🔌 حاول تشحن العمود الجاف',act(){s.seen.dry=1;snd('no');toast('❌ العمود الجاف بطارية أولية: ما ينعاد شحنه!',2800)}});
+  btn3(-.4,zc+.4,'📅 مرّ شهر',0x7e57c2,'📅 خلّي يمر شهر بدون استعمال',()=>{s.m++;s.dry=Math.max(0,s.dry-20);s.li=Math.max(0,s.li-5);snd('clue');toast(`بعد شهر: العمود الجاف ${s.dry}% (خسر 20%) · الليثيوم ${s.li}% (خسر 5%)`,3000)});return s},
+ update(s){s.lsc.set([Math.round(s.li)+'%'],'#39ff9a');s.dsc.set([Math.round(s.dry)+'%'],s.dry<50?'#ff6a5a':'#f2d27a')},
+ meter:s=>`مرّت ${s.m} أشهر · الجاف ${s.dry}% · الليثيوم ${s.li}% · شحنات: ${s.rc}`,
+ checks:[['خلّي يمر شهرين وقارن',s=>s.m>=2],['حاول تشحن العمود الجاف',s=>s.seen.dry],['اشحن الليثيوم مرتين',s=>s.rc>=2]],done:s=>s.m>=2&&s.seen.dry&&s.rc>=2,win:'الليثيوم يحتفظ بشحنته أكثر (يخسر 5% بالشهر) وينعاد شحنه مرات عديدة',
+ q:[mcN('عند عدم استعمال بطارية أيون الليثيوم تفقد من شحنتها في الشهر حوالي:',['5%','20%','50%'],'تفقد <b>5%</b> بينما البطارية الجافة تفقد 20%.','شوف أرقام الشاشة.'),
+  mcN('تحاط بطارية أيون الليثيوم بغلاف متين لأنه:',['يتحمل الضغط العالي والحرارة المتولدة داخلها','يزيد شحنتها','يجعلها أولية'],'الغلاف <b>يتحمل الضغط العالي والحرارة</b>.','داخلها تفاعلات قوية.')]},
+// 7 ── خلية وقود الهيدروجين
+{title:'خلية وقود الهيدروجين',steps:['أسطوانة هيدروجين، شرائح وقود (كل شريحة 1V)، سيارة لعبة تحتاج 6V','١ افتح صمام الهيدروجين','٢ زيّد الشرائح على التوالي حتى 6V','لاحظ: العادم ماء بس، بدون تلوث'],
+ build(zc){desk(zc,3.6);const s={seen:{},valve:false,n:1,x:0};cyl(.1,.1,.5,-1.3,1.15,zc-.2,M(0xdfe6ee,{metalness:.6,roughness:.3}));lbl(-1.3,1.1,zc-.09,'H₂',.16);
+  const vh=cyl(.05,.05,.02,-1.3,1.44,zc-.2,M(0xc2283a));s.vh=vh;hs(hit(.16,.14,.16,-1.3,1.44,zc-.2),{label:()=>WING.held?null:(s.valve?'🔴 سكّر صمام الهيدروجين':'🟢 افتح صمام الهيدروجين'),act(){s.valve=!s.valve;s.seen.v=1;snd('clue')}});
+  s.pl=[];for(let k=0;k<8;k++){const p=box(.02,.22,.2,-.85+k*.05,1.05,zc-.2,M(0x2f8c7c,{metalness:.4}),false);p.visible=false;s.pl.push(p)}tube(new THREE.Vector3(-1.3,1.4,zc-.2),new THREE.Vector3(-.85,1.15,zc-.2),0xdfe6ee,.02);
+  knob(s,-.65,zc+.35,'عدد الشرائح','n',1,8);s.sc=scr3(.5,.16,-.65,1.4,zc-.3);
+  const track=box(1.4,.01,.12,.55,.905,zc-.1,M(0x333333),false);const car=grp(0,.93,zc-.1);mesh(new THREE.BoxGeometry(.2,.07,.1),M(0x2f8c7c),car,0,.05,0);[[-.06,.05],[.06,.05],[-.06,-.05],[.06,-.05]].forEach(([a,b])=>mesh(new THREE.CylinderGeometry(.025,.025,.015,12),M(0x111111),car,a,.02,b).rotation.x=Math.PI/2);s.car=car;
+  s.drops=[0,1,2].map(()=>{const d=sph(.012,0,0,0,M(0x6aa8ff,{emissive:0x2255cc}));d.visible=false;return d});tube(new THREE.Vector3(-.4,1.05,zc-.2),new THREE.Vector3(-.1,.97,zc-.1),0xc2283a,.05);return s},
+ update(s,dt,t){s.pl.forEach((p,k)=>p.visible=k<s.n);s.vh.rotation.z=s.valve?Math.PI/2:0;const V=s.valve?s.n:0;s.run=V>=6;
+  s.sc.set([V+' V'+(s.run?' 🚗':'')],s.run?'#39ff9a':'#f2d27a');if(s.run){s.x+=dt*.5;if(s.x>1.2)s.x=0;s.seen.run=1}s.car.position.x=-.05+s.x;
+  s.drops.forEach((d,k)=>{d.visible=s.run;if(s.run){const ph=(t*1.5+k/3)%1;d.position.set(s.car.position.x-.12-ph*.05,.98-ph*.07,s.car.position.z)}});
+  if(s.valve&&s.n>=6&&!s.seen.m){s.seen.m=1;toast('🚗 السيارة تمشي! والعادم قطرات ماء بس: ما كو تلوث',3000)}},
+ meter:s=>`الصمام: ${s.valve?'مفتوح':'مسكّر'} · الشرائح: ${s.n} ⇒ ${s.valve?s.n:0}V`,
+ checks:[['افتح صمام الهيدروجين',s=>s.seen.v&&s.valve],['زيّد الشرائح حتى 6V',s=>s.n>=6],['شغّل السيارة',s=>s.seen.run]],done:s=>s.seen.run,win:'خلية الوقود تشتغل طالما يوصلها الهيدروجين، وكل شريحة تضيف 1V',
+ q:[nm('خلية وقود هيدروجين فيها 9 شرائح مربوطة على التوالي، كل شريحة تولد '+L('1V')+'. ما فرق الجهد الكلي؟','V',9,L('9 × 1 = 9V'),'كل شريحة 1V.'),
+  mcN('من مزايا خلية وقود الهيدروجين:',['عدم حصول تلوث بيئي','لا تحتاج إلى وقود','عمرها قصير جداً'],'من مزاياها <b>عدم حصول تلوث بيئي</b> وكفاءتها العالية وعمرها الطويل.','شنو طلع من العادم؟')]},
+// 8 ── القوة الدافعة الكهربائية
+{title:'القوة الدافعة الكهربائية emf',steps:['بطارية مفتوحة الدائرة وفولطميتر ومضخة شحنات','١ وصّل الفولطميتر بقطبي البطارية: يقرأ emf','٢ اختر بطارية 12V','٣ اضغط مطوّل على المضخة حتى تنقل 10C','emf = W / q'],
+ build(zc){desk(zc,3.6);const s={seen:{},bi:0,q:0};const BV=[1.5,9,12];s.BV=BV;const b=box(.4,.24,.22,-.7,1.05,zc-.15,M(0x1f4fa8),false);s.bl=plane(.36,.1,-.7,1.05,zc-.039,0,tex(['1.5V'],200,56,'#1f4fa8','#fff',36,null));
+  const tp=new THREE.Vector3(-.55,1.2,zc-.15),tn=new THREE.Vector3(-.85,1.2,zc-.15);sph(.025,tp.x,tp.y,tp.z,M(0xc2283a));sph(.025,tn.x,tn.y,tn.z,M(0x111111));
+  s.vm=mkMeter(.1,zc-.05,'V','#b3261e');wiring(s,{'b+':{p:tp,n:'موجب البطارية'},'b-':{p:tn,n:'سالب البطارية'},'v+':{p:s.vm.p,n:'موجب الفولطميتر'},'v-':{p:s.vm.n,n:'سالب الفولطميتر'}});wireBtn(s,1.35,zc+.45);
+  btn3(-.7,zc+.38,'🔁 بدّل البطارية',0x7e57c2,()=>'🔁 بدّل البطارية ('+BV[s.bi]+'V)',()=>{s.bi=(s.bi+1)%3;s.q=0;s.bl.material.map=tex([BV[s.bi]+'V'],200,56,'#1f4fa8','#fff',36,null);snd('clue')});
+  const pump=cyl(.1,.12,.16,.85,1.0,zc-.15,M(0xf2a020,{metalness:.4}));lbl(.85,1.18,zc-.05,'⚡ مضخة الشحنات',.4);s.sc=scr3(.9,.36,.85,1.5,zc-.35);
+  hs(hit(.3,.25,.3,.85,1.0,zc-.15),{hold:true,label:()=>WING.held?null:`⚡ اضغط مطوّل: انقل الشحنات (q = ${s.q.toFixed(1)}C)`,act(dt){if(!dt)return;s.q=Math.min(20,s.q+dt*4);pump.rotation.y+=dt*6}});
+  btn3(.85,zc+.38,'↺ صفّر',0x555555,'↺ صفّر العدّاد',()=>{s.q=0;snd('clue')});return s},
+ update(s){wiringUpdate(s);const W=s.W.map(w=>w.slice().sort().join('|'));const E=s.BV[s.bi];const fw=W.length===2&&W.includes('b+|v+')&&W.includes('b-|v-');
+  s.vm.set(fw?E.toFixed(1)+' V':'— V');if(fw)s.seen['v'+s.bi]=1;const Wk=E*s.q;
+  s.sc.set(['q = '+s.q.toFixed(1)+' C','W = '+Wk.toFixed(0)+' J','W/q = '+(s.q>0?(Wk/s.q).toFixed(1):'—')+' V'],'#39ff9a');if(E===12&&s.q>=10)s.seen.w=1},
+ meter:s=>`emf = ${s.BV[s.bi]}V · q = ${s.q.toFixed(1)}C · W = ${(s.BV[s.bi]*s.q).toFixed(0)}J`,
+ checks:[['قِس emf بالفولطميتر',s=>s.seen.v0||s.seen.v1||s.seen.v2],['بطارية 12V: انقل 10C',s=>s.seen.w]],done:s=>s.seen.w&&(s.seen.v0||s.seen.v1||s.seen.v2),win:'W/q تساوي دائماً قراءة الفولطميتر: هذه هي القوة الدافعة الكهربائية!',
+ q:[nm('مقدار القوة الدافعة لبطارية '+L('12V')+'، ما مقدار الشغل الذي تبذله لتحريك شحنة '+L('10C')+'؟','J',120,L('W = emf × q = 12 × 10 = 120J'),'W = emf × q'),
+  nm('انسابت شحنة '+L('10C')+' خلال بطارية فاكتسبت طاقة '+L('20J')+'. احسب القوة الدافعة الكهربائية.','V',2,L('emf = W/q = 20/10 = 2V'),'emf = W / q')]}
+];
+WINGS[3]=W4;
+</script>
 <script>
 const $=id=>document.getElementById(id);
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'];
@@ -1253,13 +1532,16 @@ function build(){
  built=true}
 // ---------- player & input
 const P={x:0,z:-2,yaw:0,pitch:0,ty:0,tp:0,vx:0,vz:0,bob:0,lastStep:0};const keys={};let joy={x:0,y:0},paused=true;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=1;if(e.key==='Shift')keys.shift=1;if(k==='e'&&!paused){if(WING){if(!e.repeat)wPress()}else interact()}if(k==='q'&&WING)drop();if(k==='f'&&WING)flipHeld();if(e.key==='Escape'&&!paused&&!document.pointerLockElement)pauseMenu()});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0;if(e.key.toLowerCase()==='e')wRelease();if(e.key==='Shift')keys.shift=0});
+addEventListener('pointerdown',()=>{try{window.focus()}catch(_){}},true);
+function kOf(e){const AR={'ص':'w','ش':'a','س':'s','ي':'d','ث':'e','ض':'q','ب':'f'};const c=e.code||'';if(c.startsWith('Key'))return c.slice(3).toLowerCase();if(c.startsWith('Arrow'))return c.toLowerCase();if(c==='Space'||c==='Enter'||c==='NumpadEnter')return 'e';const kc=e.keyCode||e.which||0;if(kc>=65&&kc<=90)return String.fromCharCode(kc).toLowerCase();if(kc>=37&&kc<=40)return ['arrowleft','arrowup','arrowright','arrowdown'][kc-37];if(kc===32||kc===13)return 'e';const k=(e.key||'').toLowerCase();return AR[k]||k}
+function isPK(e){const c=e.code||'',kc=e.keyCode||e.which||0;return c==='Space'||c==='Enter'||c==='NumpadEnter'||(!c&&(kc===32||kc===13))}
+addEventListener('keydown',e=>{const k=kOf(e);if(isPK(e)&&!paused&&built){e.preventDefault();if(e.repeat)return}else if(isPK(e))return;keys[k]=1;if(e.key==='Shift')keys.shift=1;if(k==='e'&&!paused){if(WING){if(!e.repeat)wPress()}else interact()}if(k==='q'&&WING)drop();if(k==='f'&&WING)flipHeld();if(e.key==='Escape'&&!paused&&!document.pointerLockElement)pauseMenu()});
+addEventListener('keyup',e=>{const k=kOf(e);keys[k]=0;if(k==='e'&&!keys.e)wRelease();if(e.key==='Shift')keys.shift=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const gl=$('gl'),jb=$('joy'),kn=$('knob');let jid=null,lid=null,jx=0,jy=0,lx=0,ly=0;
 function look(dx,dy,s){P.ty-=dx*s;P.tp=Math.max(-1.15,Math.min(1.15,P.tp-dy*s))}
-gl.addEventListener('pointerdown',e=>{if(paused)return;ac();
- if(e.pointerType==='mouse'){if(WING&&document.pointerLockElement===gl){wPress();return}if(gl.requestPointerLock&&!document.pointerLockElement){try{gl.requestPointerLock()}catch(_){}}lid=e.pointerId;lx=e.clientX;ly=e.clientY;return}
+gl.addEventListener('pointerdown',e=>{try{window.focus()}catch(_){}if(paused)return;ac();
+ if(e.pointerType==='mouse'){if(document.pointerLockElement===gl){if(WING)wPress();else interact();return}if(gl.requestPointerLock&&!document.pointerLockElement){try{gl.requestPointerLock()}catch(_){}}lid=e.pointerId;lx=e.clientX;ly=e.clientY;return}
  if(e.clientX<innerWidth*.45&&jid===null){jid=e.pointerId;jx=e.clientX;jy=e.clientY;jb.style.left=(jx-70)+'px';jb.style.top=(jy-70)+'px';jb.style.bottom='auto';jb.style.opacity=1;kn.style.left='45px';kn.style.top='45px'}
  else if(lid===null){lid=e.pointerId;lx=e.clientX;ly=e.clientY;$('lookhint').style.display='none'}});
 addEventListener('pointermove',e=>{if(e.pointerId===jid){let x=(e.clientX-jx)/55,y=(e.clientY-jy)/55;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy={x,y};kn.style.left=45+x*45+'px';kn.style.top=45+y*45+'px'}
@@ -1298,7 +1580,7 @@ function loop(now){const dt=Math.min(.08,(now-last)/1000);last=now;const t=now/1
   const sp=Math.hypot(P.vx,P.vz);P.bob+=sp*dt*2.1;const ph=Math.floor(P.bob/Math.PI);if(ph!==P.lastStep&&sp>.8){P.lastStep=ph;step(run)}
   if(WING){wUpdate(dt,t)}else{near=null;let bd=9;const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);
   for(const it of INTER){if(it.done||(it.need&&!(st.finDone)))continue;const dx=it.p[0]-P.x,dz=it.p[1]-P.z,d=Math.hypot(dx,dz);if(d>it.r)continue;const dot=(dx*fx+dz*fz)/(d||1);if(d>1.1&&dot<.25)continue;const sc=d-dot*.6;if(sc<bd){bd=sc;near=it}}
-  const pr=$('prompt');if(near){pr.style.display='block';pr.textContent=near.lab+(isTouch?'':'  (E)')}else pr.style.display='none';}
+  const pr=$('prompt');if(near){pr.style.display='block';pr.textContent=near.lab+(isTouch?'':'  (E · Space)')}else pr.style.display='none';}
   if(now-lastRefresh>500){lastRefresh=now;refresh()}
  }
  const k=1-Math.exp(-dt*18);P.yaw+=(P.ty-P.yaw)*k;P.pitch+=(P.tp-P.pitch)*k;
