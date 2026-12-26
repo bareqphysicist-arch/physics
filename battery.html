@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البطارية والقوة الدافعة الكهربائية — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>
+.bench svg text{font-family:Alexandria,Tahoma,sans-serif}
+.drag{cursor:grab}.tapz{cursor:pointer}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:.6em;align-items:center;font-size:.9em;font-weight:600}
+.sl input{width:100%;accent-color:#ffb347;min-height:2em}.sl b{direction:ltr;color:var(--orange);min-width:3.6em;text-align:center}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+.bub{animation:bub 1.8s linear infinite}
+</style>
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">الفصل الرابع</span><h1>البطارية والقوة الدافعة الكهربائية</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">من أين تأتي طاقة البطارية؟</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">البطارية تحوّل <b>الطاقة الكيميائية</b> إلى <b>طاقة كهربائية</b>. يكفي أن نغرس معدنين مختلفين في ليمونة حتى ينساب تيار كهربائي! في هذا المختبر تصنعون البطارية بأيديكم، ثم تركّبون الخلية الجافة، وتشحنون بطارية السيارة، وتحسبون القوة الدافعة الكهربائية.</span><br>
+<button class="say" data-t="t0">▶ اسمعوا الشرح</button></div></div>
+</div>
+<div class="card scroll">
+<h2>ماذا سنجرّب؟</h2>
+<ul class="goals">
+<li>نصنع <span class="term">بطارية من الليمون</span> ونكتشف لماذا يجب أن يكون المعدنان مختلفين.</li>
+<li>نركّب <span class="term">الخلية الجافة</span> جزءاً بعد جزء.</li>
+<li>نشحن <span class="term">بطارية السيارة</span> بطريقة صحيحة وآمنة.</li>
+<li>نحسب <span class="term">القوة الدافعة الكهربائية</span> من الطاقة والشحنة.</li>
+</ul>
+<div class="hint">⚠️ شحن بطارية السيارة والتعامل مع الحامض نجرّبهما هنا في المختبر الافتراضي فقط، ولا يُجريان في الحقيقة إلا بإشراف شخص مختص.</div>
+<div class="row"><button class="btn pri next">ابدؤوا التجارب ←</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: بطارية الليمون">
+<div class="top"><span class="no">1-4</span><h1>نشاط: بطارية الليمون والخلية البسيطة</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labA" viewBox="0 0 1000 760" aria-label="ليمونة فيها مكانان لمعدنين وملي أميتر"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="medA"><button class="on" data-m="lemon">ليمون حامض</button><button data-m="acid">حامض كبريتيك مخفف</button><button data-m="water">ماء مقطر</button></div>
+<ol class="tasks" id="tkA"></ol>
+<div class="meters"><div>فرق الجهد<b id="aV">0.00 V</b></div><div>التيار<b id="aI">0.0 mA</b></div></div>
+<div class="warn" id="wA"></div>
+<div class="concl" id="cA"><b>الاستنتاج:</b> يتولد فرق جهد عندما يكون القطبان من <b>معدنين مختلفين</b> في محلول حامضي. النحاس قطب <b>موجب</b> والخارصين قطب <b>سالب</b>، وفرق الجهد بينهما حوالي فولط واحد. والمعدنان المتماثلان لا يولّدان فرق جهد.</div>
+<div class="row"><button class="btn" id="rA">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: الخلية الجافة">
+<div class="top"><span class="no">1-2-4</span><h1>ركّبوا الخلية الجافة (كاربون – خارصين)</h1><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labB" viewBox="0 0 1000 760" aria-label="أجزاء الخلية الجافة ومصباح"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkB"></ol>
+<div class="warn" id="wB"></div>
+<div class="hint" id="iB">اسحبوا الجزء إلى مكان الخلية، أو اضغطوا عليه.</div>
+<div class="concl" id="cB"><b>اكتملت الخلية!</b> وعاء الخارصين هو القطب <b>السالب</b>، وعمود الكاربون هو القطب <b>الموجب</b>، والوسط بينهما عجينة إلكتروليتية. فرق الجهد بين طرفيها <b dir="ltr">1.5 V</b>، وهي بطارية <b>أولية</b> لا يمكن إعادة شحنها.</div>
+<div class="row"><button class="btn" id="rB">إعادة التركيب</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: شحن بطارية السيارة">
+<div class="top"><span class="no">2-2-4</span><h1>اشحنوا بطارية السيارة</h1><span class="wz">وزاري 2013 د3</span><span class="pg">مختبر افتراضي</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labC" viewBox="0 0 1000 760" aria-label="شاحنة وبطارية سيارة وسلكان"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkC"></ol>
+<label class="sl">فولطية الشاحنة<input type="range" id="vC" min="10" max="18" step="0.5" value="12"><b id="vCo">12 V</b></label>
+<div class="row" style="margin-top:0"><button class="btn" id="capC">ارفعوا الأغطية</button><button class="btn pri" id="goC">شغّلوا الشاحنة</button><button class="btn" id="rC">إعادة</button></div>
+<div class="meters"><div>الشحنة<b id="pC">20 %</b></div><div>الحالة<b id="sC" style="direction:rtl;font-size:1.1em">متوقفة</b></div></div>
+<div class="warn" id="wC"></div>
+<div class="concl" id="cC"><b>الاستنتاج:</b> نربط الموجب مع الموجب والسالب مع السالب، ونجعل فولطية الشاحنة <b>أكبر بقليل</b> من القوة الدافعة الكهربائية للبطارية (حوالي 14V لبطارية 12V) لتعويض <b>الجهد الضائع</b> في المقاومة الداخلية وأسلاك التوصيل، ونرفع الأغطية للتخلص من <b>الغازات المتولدة</b>.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: القوة الدافعة">
+<div class="top"><span class="no">3-4</span><h1>احسبوا القوة الدافعة الكهربائية</h1><span class="pg" dir="ltr">emf = W / q</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labD" viewBox="0 0 1000 760" aria-label="بطارية تزود الشحنات بالطاقة"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="tyD"><button class="on" data-e="1.5">خلية جافة 1.5V</button><button data-e="2">خلية رصاص 2V</button><button data-e="1">خلية وقود 1V</button></div>
+<label class="sl">عدد الخلايا (توالي)<input type="range" id="nD" min="1" max="6" value="1"><b id="nDo">1</b></label>
+<label class="sl">الشحنة q<input type="range" id="qD" min="1" max="20" value="2"><b id="qDo">2 C</b></label>
+<div class="meters"><div>emf<b id="eD">1.5 V</b></div><div>الطاقة W<b id="wD">3 J</b></div><div>لكل كولوم<b id="uD">1.5 J</b></div></div>
+<ol class="tasks" id="tkD"></ol>
+<div class="concl" id="cD"><b>الاستنتاج:</b> القوة الدافعة الكهربائية هي <b>الطاقة التي تزودها البطارية لوحدة الشحنة</b>. زيادة الشحنة تزيد الطاقة الكلية ولا تغيّر (emf)، أما ربط الخلايا على التوالي فيزيد (emf).</div>
+<div id="prD"></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">الفصل الرابع</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols" id="qas"></div></div>
+</section>
+
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">الفصل الرابع</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div><div class="row"><a class="btn pri" style="text-decoration:none" href="test4.html">اختبار الفصل الرابع الكامل ←</a></div></div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),B=Book,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const warn=(el,m)=>{el.innerHTML=m||'';el.classList.toggle('show',!!m)};
+const T=(x,y,s,z=20,f='#eef3fa',o='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" font-weight="700" ${/[؀-ۿ]/.test(s)?'direction="rtl"':'direction="ltr"'} ${o}>${s}</text>`;
+const DF=`<defs><linearGradient id="gCu" x1="0" x2="1"><stop offset="0" stop-color="#ffb98c"/><stop offset=".4" stop-color="#d9692f"/><stop offset="1" stop-color="#8a3611"/></linearGradient><linearGradient id="gZn" x1="0" x2="1"><stop offset="0" stop-color="#8b98a5"/><stop offset=".4" stop-color="#eef2f6"/><stop offset="1" stop-color="#6b7885"/></linearGradient><linearGradient id="gFe" x1="0" x2="1"><stop offset="0" stop-color="#5a5350"/><stop offset=".4" stop-color="#a09691"/><stop offset="1" stop-color="#453e3b"/></linearGradient><linearGradient id="gC" x1="0" x2="1"><stop offset="0" stop-color="#6a727a"/><stop offset=".5" stop-color="#3b4249"/><stop offset="1" stop-color="#1c2126"/></linearGradient><radialGradient id="gLe" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#fffbc0"/><stop offset=".3" stop-color="#ffe84a"/><stop offset=".7" stop-color="#f8c80e"/><stop offset="1" stop-color="#b97e00"/></radialGradient><radialGradient id="gHl"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient></defs>`;
+const put=(id,h)=>{$(id).innerHTML=h.replace(/(id="|url\(#)g(Cu|Zn|Fe|C|Le|Hl)\b/g,(m,a,b)=>a+id+b)};
+/* pointer drag shared by all benches: drop(id,x,y,moved) */
+function dragger(svg,drop){let d=null;const pt=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+ svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-id]');if(!g)return;const p=pt(e);d={id:g.dataset.id,g,p,q:p,m:false,t:g.getAttribute('transform')||''};try{svg.setPointerCapture(e.pointerId)}catch(_){ }e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(!d)return;const p=pt(e),dx=p[0]-d.p[0],dy=p[1]-d.p[1];if(Math.hypot(dx,dy)>8)d.m=true;d.q=p;if(d.m&&!d.g.dataset.fix)d.g.setAttribute('transform',`translate(${dx},${dy}) ${d.t}`);if(d.g.dataset.fix&&svg._mv)svg._mv(d.id,p)});
+ const up=()=>{if(!d)return;const k=d;d=null;drop(k.id,k.q[0],k.q[1],k.m)};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)}
+const dial=(x,y,r,v,lab)=>{const a=Math.max(-55,Math.min(55,v*55))*Math.PI/180;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f7fafc" stroke="#ffb347" stroke-width="6"/>${[-55,-27,0,27,55].map(k=>{const q=k*Math.PI/180;return `<line x1="${x+(r-10)*Math.sin(q)}" y1="${y+14-(r-10)*Math.cos(q)}" x2="${x+(r-24)*Math.sin(q)}" y2="${y+14-(r-24)*Math.cos(q)}" stroke="#778" stroke-width="3"/>`}).join('')}<line x1="${x}" y1="${y+16}" x2="${x+(r-18)*Math.sin(a)}" y2="${y+16-(r-18)*Math.cos(a)}" stroke="#d62f3a" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y+16}" r="7" fill="#1b2833"/>${T(x,y+r-14,lab,20,'#1b2833')}`};
+
+/* ---------- Lab A ---------- */
+const MT={cu:{n:'نحاس',e:.34,g:'gCu'},zn:{n:'خارصين (مسمار مغلون)',s:'خارصين',e:-.76,g:'gZn'},cu2:{n:'نحاس',e:.34,g:'gCu'},fe:{n:'حديد',e:-.44,g:'gFe'}};
+let med='lemon',sa={L:null,R:null},doneA={};
+const tkA=B.tasks($('tkA'),[
+ {t:'ضعوا <b>النحاس</b> و<b>الخارصين</b> في الليمونة: هل انحرف المؤشر؟',ok:()=>doneA.a},
+ {t:'بدّلوا مكاني القطبين: ماذا حدث لاتجاه المؤشر؟',ok:()=>doneA.b},
+ {t:'ضعوا قطعتين من <b>النحاس</b>: لماذا لا ينساب تيار؟',ok:()=>doneA.c},
+ {t:'جرّبوا النحاس والخارصين في <b>حامض الكبريتيك المخفف</b> ثم في <b>الماء المقطر</b>.',ok:()=>doneA.d&&doneA.w}]);
+const setA=()=>{const l=sa.L&&MT[sa.L],r=sa.R&&MT[sa.R];const V=l&&r&&med!=='water'?(r.e-l.e)*.92:0,I=V*({lemon:.9,acid:6}[med]||0);return{l,r,V,I}};
+function drawA(){const{l,r,V,I}=setA(),mx=med==='acid'?6.5:1;let h=DF;
+ const el=(k,x)=>{const m=MT[k];return `<g data-id="${k}" class="drag"><rect x="${x-15}" y="${220}" width="30" height="270" rx="5" fill="url(#${m.g})"/><rect x="${x-34}" y="205" width="68" height="290" fill="transparent"/></g>`};
+ h+=`<path d="M340 ${l?222:300} V105 H430" fill="none" stroke="${V<0?'#ff5c7a':'#5c9bff'}" stroke-width="7"/><path d="M570 105 H660 V${r?222:300}" fill="none" stroke="${V<0?'#5c9bff':'#ff5c7a'}" stroke-width="7"/>`;
+ const front=med==='lemon'?`<path d="M745 440 q48 8 42 36 q-14 26 -52 12z" fill="#dba200"/><ellipse cx="500" cy="470" rx="255" ry="120" fill="url(#gLe)"/><ellipse cx="410" cy="408" rx="70" ry="20" fill="#fff" opacity=".4"/><ellipse cx="340" cy="386" rx="28" ry="8" fill="#8a5d00" opacity=".6"/><ellipse cx="660" cy="386" rx="28" ry="8" fill="#8a5d00" opacity=".6"/>`
+  :`<path d="M250 360 H750 V560 q0 24 -24 24 H274 q-24 0 -24 -24z" fill="${med==='acid'?'#5bb6ea':'#bfe3f7'}" opacity=".45"/><path d="M246 270 V560 q0 30 30 30 H724 q30 0 30 -30 V270" fill="none" stroke="#cfe6f4" stroke-width="7"/>`;
+ h+=med==='lemon'?front:'';
+ for(const[s,x]of[['L',340],['R',660]]){if(sa[s]){h+=med==='lemon'?`<g data-id="${sa[s]}" class="drag"><rect x="${x-15}" y="220" width="30" height="166" rx="5" fill="url(#${MT[sa[s]].g})"/><rect x="${x-40}" y="205" width="80" height="190" fill="transparent"/></g>`:el(sa[s],x);
+   const lx=x+(s==='L'?-1:1)*(med==='lemon'?78:160);h+=T(lx,300,MT[sa[s]].s||MT[sa[s]].n,22);if(Math.abs(V)>.01){const pos=(s==='R')===(V>0);h+=`<circle cx="${lx}" cy="245" r="20" fill="${pos?'#d62f3a':'#2f6fd6'}"/>`+T(lx,254,pos?'+':'−',28)}}
+  else h+=`<rect x="${x-28}" y="215" width="56" height="170" rx="12" fill="none" stroke="#ffb347" stroke-width="3" stroke-dasharray="9 7"/>`+T(x,305,'؟',34,'#ffb347')}
+ h+=med==='lemon'?'':front;
+ h+=dial(500,105,72,I/mx,'mA')+T(500,med==='lemon'?490:480,{lemon:'حبة ليمون حامض',acid:'حامض الكبريتيك المخفف',water:'ماء مقطر'}[med],24,med==='lemon'?'#5d4200':'#eaf6ff');
+ if(Math.abs(I)>.01&&!still){const P=V>0?'M340 222 V105 H660 V222':'M660 222 V105 H340 V222';for(let i=0;i<5;i++)h+=`<g><circle r="9" fill="#ffe066"/><text y="5" font-size="15" text-anchor="middle" font-weight="800">−</text><animateMotion dur="3.500s" begin="${-i*.7}s" repeatCount="indefinite" path="${P}"/></g>`}
+ h+=`<rect x="40" y="625" width="920" height="120" rx="18" fill="#0b1626" stroke="#2c4263" stroke-width="2"/>`;
+ Object.keys(MT).forEach((k,i)=>{if(sa.L===k||sa.R===k)return;const x=160+i*228;h+=`<g data-id="${k}" class="drag"><rect x="${x-100}" y="632" width="200" height="106" rx="12" fill="#1b2f49"/><rect x="${x-62}" y="652" width="124" height="28" rx="5" fill="url(#${MT[k].g})"/>${T(x,716,MT[k].n,17)}</g>`});
+ put('labA',h);$('aV').textContent=Math.abs(V).toFixed(2)+' V';$('aI').textContent=Math.abs(I).toFixed(1)+' mA';
+ const pr=[sa.L,sa.R].map(k=>k&&k.slice(0,2)).join('-');const cz=pr==='cu-zn'||pr==='zn-cu';
+ if(med==='lemon'&&cz){if(!doneA.a){doneA.a=pr}else if(doneA.a!==pr)doneA.b=1}
+ if(pr==='cu-cu')doneA.c=1;if(cz&&med==='acid')doneA.d=1;if(cz&&med==='water')doneA.w=1;
+ warn($('wA'),l&&r?(pr==='cu-cu'?'القطبان من المعدن نفسه، فجهداهما متساويان ولا يوجد فرق جهد ⟵ لا ينساب تيار.':med==='water'?'الماء المقطر لا يحتوي على أيونات كافية، فهو رديء التوصيل ولا ينحرف المؤشر.':cz&&med==='acid'?'الحامض المخفف يوصل أفضل من الليمون: التيار أكبر، لكن فرق الجهد بقي حوالي فولط واحد.':''):'');
+ $('cA').classList.toggle('show',tkA.upd())}
+dragger($('labA'),(id,x,y,m)=>{const cur=sa.L===id?'L':sa.R===id?'R':null;let to=null;
+ if(!m)to=cur?null:(!sa.L?'L':!sa.R?'R':'R');else if(y<600)to=x<500?'L':'R';
+ if(cur)sa[cur]=null;if(to){if(cur&&sa[to]&&to!==cur)sa[cur]=sa[to];sa[to]=id}drawA()});
+$('medA').onclick=e=>{const b=e.target.closest('button');if(!b)return;med=b.dataset.m;[...$('medA').children].forEach(z=>z.classList.toggle('on',z===b));drawA()};
+$('rA').onclick=()=>{sa={L:null,R:null};doneA={};tkA.reset();med='lemon';[...$('medA').children].forEach((z,i)=>z.classList.toggle('on',i===0));drawA()};drawA();
+
+/* ---------- Lab B ---------- */
+const PB=[['zn','وعاء الخارصين','يعمل قطباً سالباً ويحوي بقية الأجزاء.'],['pp','الجسر الملحي الورقي','يفصل العجينة عن وعاء الخارصين ويسمح بمرور الأيونات.'],['ps','العجينة الإلكتروليتية','كلوريد الأمونيوم وكلوريد الخارصين والماء وثنائي أوكسيد المنغنيز ومسحوق الكاربون.'],['cb','عمود الكاربون','يعمل قطباً موجباً في وسط الوعاء.'],['cv','المادة العازلة','تغلف فتحة الوعاء العليا لحفظ الخلية.']];
+const TR=[3,0,4,2,1];let nb=0;
+const tkB=B.tasks($('tkB'),PB.map((p,i)=>({t:`ضعوا <b>${p[1]}</b>.`,ok:()=>nb>i})));
+const part=(k)=>({zn:'<path d="M230 170 h26 v344 h188 v-344 h26 v356 q0 14 -14 14 h-212 q-14 0 -14 -14z" fill="url(#gZn)"/>',pp:'<path d="M256 170 h14 v330 h160 v-330 h14 v344 h-188z" fill="#f2b36a"/>',ps:'<rect x="270" y="190" width="160" height="310" fill="#6a5e54"/>'+Array.from({length:60},(_,i)=>`<circle cx="${276+(i*53)%148}" cy="${198+(i*97)%294}" r="2.600" fill="#b5a797"/>`).join(''),cb:'<rect x="328" y="130" width="44" height="340" rx="5" fill="url(#gC)"/><rect x="322" y="116" width="56" height="20" rx="6" fill="#d9a94b"/>',cv:'<path d="M222 150 h106 v26 h-106z M372 150 h106 v26 h-106z" fill="#46586a" stroke="#9fb3c4" stroke-width="2"/>'})[k];
+function drawB(msg){const full=nb>=5;let h=DF;
+ if(nb===0)h+='<rect x="216" y="110" width="268" height="440" rx="18" fill="none" stroke="#ffb347" stroke-width="3" stroke-dasharray="10 8"/>'+T(350,330,'مكان الخلية',26,'#ffb347');
+ PB.slice(0,nb).forEach(p=>h+=part(p[0]));
+ if(nb>=1)h+=T(180,540,'−',46,'#5c9bff');if(nb>=4)h+=T(350,100,'+',40,'#ff5c7a');
+ h+=`<path d="M350 ${nb>=4?116:80} V56 H760 V205" fill="none" stroke="#ff5c7a" stroke-width="7"/><path d="M350 540 V586 H760 V330" fill="none" stroke="#5c9bff" stroke-width="7"/>`;
+ h+=(full?'<circle cx="760" cy="255" r="150" fill="url(#gHl)"/>':'')+`<circle cx="760" cy="250" r="58" fill="${full?'#ffe27a':'#dfeaf3'}" fill-opacity="${full?1:.22}" stroke="#cfe0ec" stroke-width="4"/><path d="M742 300 V262 l9 -20 l9 20 l9 -20 l9 20 V300" fill="none" stroke="${full?'#a35a00':'#8a98a6'}" stroke-width="4"/><rect x="734" y="298" width="52" height="34" rx="6" fill="#9aa8b5"/>`;
+ h+=T(880,390,full?'يتوهج: 1.5V':'المصباح منطفئ',22,full?'#ffe27a':'#9db0c8');
+ if(full&&!still)for(let i=0;i<6;i++)h+=`<g><circle r="9" fill="#ffe066"/><text y="5" font-size="15" text-anchor="middle" font-weight="800">−</text><animateMotion dur="4s" begin="${-i*.66}s" repeatCount="indefinite" path="M350 540 V586 H760 V56 H350 V116"/></g>`;
+ h+='<rect x="30" y="625" width="940" height="120" rx="18" fill="#0b1626" stroke="#2c4263" stroke-width="2"/>';
+ TR.forEach((pi,i)=>{if(pi<nb)return;const x=125+i*188;h+=`<g data-id="${pi}" class="drag"><rect x="${x-88}" y="632" width="176" height="106" rx="12" fill="#1b2f49" stroke="#35507a"/><g transform="translate(${x-350*.13},${638+(pi===4?18:0)-(pi===4?150*.2-14:110*.13)}) scale(${pi===4?.13:.13})">${part(PB[pi][0])}</g>${T(x,728,PB[pi][1],16)}</g>`});
+ put('labB',h);warn($('wB'),msg);$('iB').innerHTML=nb?`<b>${PB[nb-1][1]}:</b> ${PB[nb-1][2]}`:'اسحبوا الجزء إلى مكان الخلية، أو اضغطوا عليه.';
+ $('cB').classList.toggle('show',tkB.upd())}
+dragger($('labB'),(id,x,y,m)=>{id=+id;if(m&&y>610)return drawB();if(id===nb){nb++;drawB()}else drawB(id===4?'المادة العازلة تُغلق الخلية، فتوضع في الأخير.':nb===0?'نبدأ بالوعاء الذي يحوي بقية الأجزاء.':`قبل ${PB[id][1]} يجب أن نضع ${PB[nb][1]}.`)});
+$('rB').onclick=()=>{nb=0;tkB.reset();drawB()};drawB();
+
+/* ---------- Lab C ---------- */
+const TP={p:[690,372],n:[880,372]},HM={r:[560,560],k:[480,560]},SR={r:[330,470],k:[190,470]};
+let c={r:null,k:null,cap:false,run:false,pc:20,t:null};
+const okP=()=>c.r==='p'&&c.k==='n',bad=()=>c.r==='n'&&c.k==='p';
+const tkC=B.tasks($('tkC'),[
+ {t:'وصّلوا الملقط <b>الأحمر</b> (+) والملقط <b>الأزرق</b> (−) بالقطبين الصحيحين للبطارية.',ok:okP},
+ {t:'اضبطوا فولطية الشاحنة <b>أكبر بقليل</b> من <span dir="ltr">12V</span>.',ok:()=>okP()&&+$('vC').value>=13&&+$('vC').value<=14.5},
+ {t:'<b>ارفعوا الأغطية</b> البلاستيكية قبل الشحن.',ok:()=>c.cap},
+ {t:'شغّلوا الشاحنة حتى تمتلئ البطارية.',ok:()=>c.pc>=100}]);
+const clip=(id,x,y,col)=>`<g data-id="${id}" data-fix="1" class="drag"><circle cx="${x}" cy="${y-14}" r="46" fill="transparent"/><path d="M${x-15} ${y} l5 -44 h20 l5 44 l-9 10 h-12z" fill="${col}" stroke="#0b1626" stroke-width="2"/><circle cx="${x}" cy="${y-30}" r="5" fill="#fff"/></g>`;
+let live=null;
+function drawC(){const V=+$('vC').value;let h=DF;
+ h+=`<path d="M90 230 L130 196 H450 L410 230z" fill="#7fbfa3"/><path d="M410 230 L450 196 V476 L410 510z" fill="#3f7a60"/><rect x="90" y="230" width="320" height="280" rx="10" fill="#5aa284"/><rect x="130" y="262" width="240" height="104" rx="10" fill="#0b1a12"/>${T(250,332,V.toFixed(1)+' V',48,c.run?'#7dffb0':'#4fd18b')}${T(270,176,'الشاحنة (المصدر الشاحن)',24)}<circle cx="370" cy="400" r="12" fill="${c.run?'#7dffb0':'#33443b'}"/>`;
+ h+=`<circle cx="330" cy="470" r="17" fill="#d62f3a"/><circle cx="190" cy="470" r="17" fill="#2f6fd6"/>${T(330,440,'+',32)}${T(190,440,'−',36)}`;
+ h+=`<path d="M620 400 L660 362 H950 L910 400z" fill="#fff3a6"/><path d="M910 400 L950 362 V560 L910 598z" fill="#b8a53a"/><rect x="620" y="400" width="290" height="198" rx="8" fill="#f0dc58"/><rect x="646" y="470" width="238" height="60" rx="8" fill="#4d470f"/><rect x="650" y="474" width="${230*c.pc/100}" height="52" rx="6" fill="${c.pc>=100?'#4fd18b':'#ffb347'}"/>${T(765,510,Math.round(c.pc)+' %',30,'#fff')}${T(765,452,'12V',34,'#2b2708')}${T(765,640,'بطارية السيارة',24)}`;
+ for(let i=0;i<3;i++){const x=745+i*42;h+=c.cap?`<ellipse cx="${x}" cy="380" rx="13" ry="6" fill="#3b3409"/><ellipse cx="${x+4}" cy="326" rx="15" ry="7" fill="#2f6f78"/>`+(c.run&&!still?`<circle class="bub" style="animation-delay:${-i*.6}s" cx="${x}" cy="372" r="6" fill="#d8f3ff"/>`:''):`<ellipse cx="${x}" cy="378" rx="15" ry="7" fill="#2f6f78"/>`}
+ h+=`<rect x="674" y="352" width="32" height="34" rx="5" fill="#d62f3a"/><rect x="864" y="352" width="32" height="34" rx="5" fill="#2f6fd6"/>${T(640,352,'+',36,'#ff7a90')}${T(930,346,'−',38,'#7fb0ff')}`;
+ const pos=k=>live&&live.id===k?live.p:c[k]?TP[c[k]]:HM[k];
+ for(const[k,col]of[['k','#2f6fd6'],['r','#d62f3a']]){const s=SR[k],p=pos(k),lo=k==='k'?690:650;const on=c[k]&&!(live&&live.id===k),bx=k==='k'?500:560;h+=`<path d="M${s[0]} ${s[1]} ${on?`C${s[0]} ${lo} ${bx} ${lo} ${bx} 470 C${bx} ${k==='k'?130:210} ${p[0]} ${k==='k'?130:210} ${p[0]} ${p[1]-42}`:`C${s[0]} ${lo} ${p[0]} ${lo} ${p[0]} ${p[1]+4}`}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" pointer-events="none"/>`}
+ h+=clip('k',...pos('k'),'#2f6fd6')+clip('r',...pos('r'),'#d62f3a')+T(500,742,'اسحبوا كل ملقط إلى قطب البطارية (أو اضغطوا عليه لتغيير مكانه)',19,'#9db0c8');
+ put('labC',h);$('vCo').textContent=V+' V';$('pC').textContent=Math.round(c.pc)+' %';$('capC').textContent=c.cap?'أعيدوا الأغطية':'ارفعوا الأغطية';$('goC').textContent=c.run?'أوقفوا الشاحنة':'شغّلوا الشاحنة';$('goC').disabled=c.pc>=100;
+ $('sC').textContent=c.pc>=100?'تامة الشحن':c.run?'تُشحن…':'متوقفة';$('cC').classList.toggle('show',tkC.upd())}
+$('labC')._mv=(id,p)=>{if(c.run)return;live={id,p};drawC()};
+const stop=m=>{c.run=false;clearInterval(c.t);warn($('wC'),m);drawC()};
+dragger($('labC'),(id,x,y,m)=>{live=null;if(c.run){warn($('wC'),'أوقفوا الشاحنة قبل تغيير التوصيل.');return drawC()}
+ const o=id==='r'?'k':'r';if(!m)c[id]=c[id]===null?'p':c[id]==='p'?'n':null;else{const d=['p','n'].map(k=>[Math.hypot(x-TP[k][0],y-TP[k][1]),k]).sort((a,b)=>a[0]-b[0])[0];c[id]=d[0]<95?d[1]:null}
+ if(c[id]&&c[o]===c[id])c[o]=null;warn($('wC'),'');drawC()});
+$('vC').oninput=()=>{if(c.run&&+$('vC').value>15)return stop('🔥 فولطية الشاحنة أكبر كثيراً من 12V: تيار عالٍ وحرارة كبيرة تتلف البطارية.');if(c.run&&+$('vC').value<=12)return stop('توقف الشحن: فولطية الشاحنة ليست أكبر من القوة الدافعة للبطارية.');drawC()};
+$('capC').onclick=()=>{if(c.run&&c.cap)return warn($('wC'),'لا تُعاد الأغطية في أثناء الشحن: الغازات تتولد الآن.');c.cap=!c.cap;drawC()};
+$('goC').onclick=()=>{const V=+$('vC').value;if(c.run)return stop('');
+ if(!c.r||!c.k)return warn($('wC'),'الدائرة غير مكتملة: وصّلوا الملقطين أولاً.');
+ if(bad())return warn($('wC'),'🔥 الأقطاب معكوسة! الموجب متصل بالسالب، فينساب تيار كبير جداً يتلف البطارية والشاحنة. الموجب مع الموجب والسالب مع السالب.');
+ if(V<=12)return warn($('wC'),'لا يحدث شحن: يجب أن تكون فولطية الشاحنة أكبر بقليل من 12V حتى ينساب التيار بعكس تيار التفريغ.');
+ if(V>15)return warn($('wC'),'🔥 الفولطية أكبر كثيراً من المطلوب: تيار عالٍ وحرارة كبيرة تتلف البطارية. اختاروا حوالي 14V.');
+ if(!c.cap)return warn($('wC'),'ارفعوا الأغطية أولاً للتخلص من الغازات المتولدة نتيجة التفاعلات الكيميائية.');
+ warn($('wC'),'');c.run=true;c.t=setInterval(()=>{c.pc=Math.min(100,c.pc+Math.max(.6,(+$('vC').value-12)*1.1));if(c.pc>=100)stop('');else drawC()},still?250:140);drawC()};
+$('rC').onclick=()=>{clearInterval(c.t);c={r:null,k:null,cap:false,run:false,pc:20,t:null};$('vC').value=12;tkC.reset();warn($('wC'),'');drawC()};drawC();
+
+/* ---------- Lab D ---------- */
+let e1=1.5,seen={};const F=B.fmt;
+const tkD=B.tasks($('tkD'),[
+ {t:'زيدوا الشحنة إلى <span dir="ltr">10C</span>: هل تغيّرت (emf)؟',ok:()=>+$('qD').value>=10},
+ {t:'كوّنوا بطارية سيارة: <b>6 خلايا رصاص</b> على التوالي. كم أصبحت (emf)؟',ok:()=>e1===2&&+$('nD').value===6}]);
+function drawD(){const n=+$('nD').value,q=+$('qD').value,E=e1*n,W=E*q;let h=DF,w=Math.min(118,600/n),x0=500-w*n/2;
+ h+=`<path d="M${x0+w*n} 560 H880 V170 H120 V560 H${x0}" fill="none" stroke="#5b7291" stroke-width="10"/>`;
+ for(let i=0;i<n;i++){const x=x0+i*w;h+=`<rect x="${x+3}" y="515" width="${w-14}" height="90" rx="10" fill="#d98a2b"/><rect x="${x+3}" y="515" width="${(w-14)*.32}" height="90" rx="10" fill="#22364f"/><rect x="${x+w-11}" y="545" width="9" height="30" rx="3" fill="#c9ced4"/>${T(x+3+(w-14)*.16,571,'−',30)}${T(x+(w-14)*.8,570,'+',28)}`}
+ h+=T(500,650,`${F(e1)}V × ${n} = ${F(E)}V`,30,'#ffb347')+T(500,690,'خلايا مربوطة على التوالي',20,'#9db0c8');
+ const N=Math.min(14,q);for(let i=0;i<N;i++){const a=i/N;h+=still?'':`<g><circle r="17" fill="#ffe066"/><text y="6" font-size="17" text-anchor="middle" font-weight="800" fill="#4a3000">1C</text><text y="-24" font-size="17" text-anchor="middle" font-weight="800" fill="#7dffb0">${F(E)}J</text><animateMotion dur="9s" begin="${(-a*9).toFixed(2)}s" repeatCount="indefinite" path="M${x0+w*n} 560 H880 V170 H120 V560 H${x0}"/></g>`}
+ h+=T(500,270,'كل كولوم يخرج من البطارية حاملاً',24)+T(500,335,F(E)+' J',58,'#7dffb0')+T(500,410,`W = emf × q = ${F(E)} × ${q} = ${F(W)} J`,30,'#ffd9a8');
+ put('labD',h);$('nDo').textContent=n;$('qDo').textContent=q+' C';$('eD').textContent=F(E)+' V';$('wD').textContent=F(W)+' J';$('uD').textContent=F(E)+' J';$('cD').classList.toggle('show',tkD.upd())}
+$('tyD').onclick=e=>{const b=e.target.closest('button');if(!b)return;e1=+b.dataset.e;[...$('tyD').children].forEach(z=>z.classList.toggle('on',z===b));drawD()};
+$('nD').oninput=$('qD').oninput=drawD;drawD();
+B.practice($('prD'),()=>{const E=B.pick([1.5,2,6,9,12]),q=B.pick([2,4,5,10,20]),W=F(E*q);return B.pick([
+ {q:`بطارية زوّدت شحنة مقدارها (${q}C) بطاقة مقدارها (${W}J). احسبوا القوة الدافعة الكهربائية.`,ans:E,unit:'V',sol:`emf = W / q = ${W} / ${q} = ${E} V`},
+ {q:`بطارية قوتها الدافعة الكهربائية (${E}V). احسبوا الشغل اللازم لتحريك شحنة مقدارها (${q}C).`,ans:+W,unit:'J',sol:`W = emf × q = ${E} × ${q} = ${W} J`},
+ {q:`بطارية قوتها الدافعة الكهربائية (${E}V) زوّدت شحنة بطاقة (${W}J). احسبوا مقدار الشحنة.`,ans:q,unit:'C',sol:`q = W / emf = ${W} / ${E} = ${q} C`}])});
+
+/* ---------- Q&A + quiz ---------- */
+const wz=y=>y?` <span class="wz">وزاري ${y}</span>`:'';
+$('qas').innerHTML=[
+ ['س','ما البطارية الأولية؟ أعطوا مثالاً لها.','نوع من الخلايا البسيطة ينتهي مفعولها بعد استهلاك إحدى المواد الكيميائية المكونة لها، و<b>لا يمكن إعادة شحنها</b>. مثالها: الخلية الكلفانية البسيطة والخلية الجافة.','2019 د1'],
+ ['س','ما البطارية الثانوية؟ واذكروا مثالاً لها.','نوع من البطاريات <b>يمكن إعادة شحنها</b>، وتتحول فيها الطاقة الكيميائية المخزونة إلى طاقة كهربائية. مثالها: بطارية السيارة وبطارية (أيون – الليثيوم).','2012 تمهيدي · 2014 د3'],
+ ['س','اذكروا الأجزاء المكونة للخلية الجافة.','وعاء من الخارصين (قطب سالب)، وعمود من الكاربون (قطب موجب)، وعجينة إلكتروليتية، ومادة عازلة تغلف فتحة الخلية.','2013 د2 · 2014 د1'],
+ ['علل','تُرفع الأغطية البلاستيكية لبطارية السيارة في أثناء شحنها','للتخلص من <b>الغازات المتولدة</b> نتيجة التفاعلات الكيميائية التي تحصل داخلها.','2011 د1 · 2016 د2'],
+ ['س','ما سبب كون فولطية المصدر الشاحن أكبر بقليل من القوة الدافعة للبطارية؟','بسبب <b>الجهد الضائع</b> في المقاومة الداخلية للبطارية وأسلاك التوصيل.','2016 د1'],
+ ['علل','تجنّب سحب تيار عالٍ من بطارية السيارة ولمدة طويلة نسبياً','لأن ذلك يولّد <b>كمية كبيرة من الحرارة</b> تتسبب في تلف البطارية.','2019 د1'],
+ ['علل','عدم ترك البطارية الحامضية مدة طويلة من غير استعمال','لأن ذلك يؤدي إلى تكوّن <b>طبقة عازلة من الكبريتات</b> على ألواحها.','2017 د3'],
+ ['س','ما مزايا بطارية (أيون – الليثيوم)؟','يمكن إعادة شحنها، وتحتفظ بشحنتها مدة طويلة: تفقد <b dir="ltr">5%</b> في الشهر عند عدم استعمالها، بينما تفقد الجافة <b dir="ltr">20%</b>.','2012 د1 · 2015 د1'],
+ ['س','ما مزايا خلية وقود الهيدروجين؟','لا تلوث البيئة، وآمنة عند استعمالها، وكفاءة تشغيلها عالية جداً، وعمرها طويل.','2014 د3 · 2016 د2'],
+ ['س','عرّفوا القوة الدافعة الكهربائية.','هي مقدار <b>الطاقة</b> التي تزودها البطارية <b>لوحدة الشحنة</b> الكهربائية، وتقاس بالفولطميتر، ووحدتها الفولط ويساوي جول/كولوم.','2017 د1']
+].map(q=>`<div class="qa"><button><span class="b">${q[0]}</span><span>${q[1]}${wz(q[3])}</span></button><div class="in">${q[2]}</div></div>`).join('');
+B.quiz($('quiz'),[
+ ['نضع في الليمونة قطعتين من النحاس. ماذا يحدث؟',['ينساب تيار كبير','لا ينساب تيار','ينساب تيار بالاتجاه المعاكس','تُشحن الليمونة'],1],
+ ['القطب السالب في الخلية الجافة هو:',['عمود الكاربون','وعاء الخارصين','العجينة الإلكتروليتية','المادة العازلة'],1],
+ ['بطارية السيارة ذات فولطية 12V تتكون من ست خلايا مربوطة:',['جميعها على التوالي','جميعها على التوازي','ثلاث على التوالي وثلاث على التوازي','خليتان على التوالي وأربع على التوازي'],0,'2012 د3'],
+ ['عند شحن بطارية السيارة نصل القطب الموجب للشاحنة بـ:',['القطب السالب للبطارية','القطب الموجب للبطارية','الأرض','الأغطية البلاستيكية'],1],
+ ['بطارية زوّدت شحنة (20C) بطاقة (40J)، فإن قوتها الدافعة الكهربائية:',['800 V','20 V','2 V','0.5 V'],2,'2016 د1'],
+ ['خلية وقود الهيدروجين تحوّل:',['الطاقة الكهربائية إلى كيميائية','الطاقة الكيميائية إلى كهربائية','الطاقة الضوئية إلى كيميائية','الطاقة الكهربائية إلى ضوئية'],1,'2012 د2']],$('score'));
+B.init();
+}
+</script>
+</body>
+</html>
