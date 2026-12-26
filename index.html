@@ -38,7 +38,7 @@ body.tall .grid{grid-template-columns:1fr 1fr}
 <div class="body scroll">
  <div class="mhead"><div class="t">مختبر الفيزياء الافتراضي</div><div class="s">اختاروا الفصل ثم التجربة التي تريدون البدء بها</div></div>
  <div class="credit">إعداد الأستاذ <b>بارق عبد السادة</b> &nbsp; <a href="https://t.me/physbareq" target="_blank" rel="noopener noreferrer">✈ قناة التلي كرام: @physbareq</a></div>
- <div class="chs" role="group" aria-label="اختيار الفصل"><button data-c="1">📘 الفصل الأول<small>الكهربائية الساكنة</small></button><button data-c="2">🧲 الفصل الثاني<small>المغناطيسية</small></button><button data-c="3">⚡ الفصل الثالث<small>التيار الكهربائي</small></button></div>
+ <div class="chs" role="group" aria-label="اختيار الفصل"><button data-c="1">📘 الفصل الأول<small>الكهربائية الساكنة</small></button><button data-c="2">🧲 الفصل الثاني<small>المغناطيسية</small></button><button data-c="3">⚡ الفصل الثالث<small>التيار الكهربائي</small></button><button data-c="4">🔋 الفصل الرابع<small>البطارية</small></button></div>
  <div class="grid" style="margin-bottom:.6em">
   <a href="detective.html" class="ex" style="grid-column:1/-1;background:linear-gradient(120deg,#0d1530,#1d2b5c);border-color:#f2d27a">🕵️ لعبة المحقق الفيزيائي<small>مدينة الفيزياء · ٩ بنايات لكل فصول المنهج · شهادة لكل فصل وشهادة كبرى 🏆</small></a>
   <a href="game.html#class" style="grid-column:1/-1">🏆 تحدي الصف (فرق)<small>مسابقة على السبورة لكل فصول المنهج</small></a>
@@ -101,12 +101,21 @@ body.tall .grid{grid-template-columns:1fr 1fr}
   <a href="meters.html#5">📖 أسئلة الأميتر والفولطميتر<small>وزاري</small></a>
   <a href="resist.html#4">📖 أسئلة المقاومة<small>وزاري</small></a>
  </div>
+ <div class="grid chp" id="c4">
+  <a href="battery.html" class="ex" style="grid-column:1/-1;background:#1d3a24">🧪 مختبر الفصل الرابع<small>البطارية والقوة الدافعة الكهربائية · 4 تجارب تفاعلية</small></a>
+  <a href="battery.html#2">١ 🍋 بطارية الليمون<small>1-4</small></a>
+  <a href="battery.html#3">٢ 🔋 تركيب الخلية الجافة<small>1-2-4</small></a>
+  <a href="battery.html#4">٣ 🚗 شحن بطارية السيارة<small>2-2-4 · وزاري</small></a>
+  <a href="battery.html#5">٤ 📈 القوة الدافعة الكهربائية<small dir="ltr">emf = W / q</small></a>
+  <a href="battery.html#6" style="grid-column:span 2">📖 أسئلة وأجوبة<small>وزاري</small></a>
+  <a href="test4.html" class="ex" style="grid-column:span 2">🎓 اختبار الفصل الرابع<small>12 اختياراً و4 مسائل</small></a>
+ </div>
 </div>
 </section>
 </div>
 <script src="lab.js"></script>
 <script>Book.init()</script>
-<script>(function(){var B=document.querySelectorAll('.chs button');function go(n){B.forEach(function(b){b.classList.toggle('on',b.dataset.c==n)});[1,2,3].forEach(function(k){document.getElementById('c'+k).hidden=(k!=n)});try{localStorage.setItem('labch',n)}catch(e){}}
+<script>(function(){var B=document.querySelectorAll('.chs button');function go(n){B.forEach(function(b){b.classList.toggle('on',b.dataset.c==n)});[1,2,3,4].forEach(function(k){document.getElementById('c'+k).hidden=(k!=n)});try{localStorage.setItem('labch',n)}catch(e){}}
 B.forEach(function(b){b.onclick=function(){go(b.dataset.c)}});var n='3';try{n=localStorage.getItem('labch')||'3'}catch(e){}go(n)})();</script>
 </body>
 </html>
