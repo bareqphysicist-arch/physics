@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الكهربائية والمغناطيسية — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>
+.bench svg text{font-family:Alexandria,Tahoma,sans-serif}
+.drag{cursor:grab}.tapz{cursor:pointer}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:.6em;align-items:center;font-size:.9em;font-weight:600}
+.sl input{width:100%;accent-color:#ffb347;min-height:2em}.sl b{direction:ltr;color:var(--orange);min-width:3.6em;text-align:center}
+</style>
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">الفصل السادس</span><h1>الكهربائية والمغناطيسية</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">كيف يصنع التيار الكهربائي مغناطيساً؟ وكيف يصنع المغناطيس تياراً؟</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">في عام 1820 لاحظ العالم أورستد أن إبرة البوصلة تنحرف عندما ينساب تيار في سلك قريب منها. في هذا المختبر تعيدون تجربة أورستد، وترسمون المجال حول السلك والملف، وتصنعون مغناطيساً كهربائياً، وتشغّلون الجرس، وتولّدون تياراً محتثاً، وتديرون المولد والمحرك.</span><br>
+<button class="say" data-t="t0">▶ اسمعوا الشرح</button></div></div>
+</div>
+<div class="card scroll">
+<h2>ماذا سنجرّب؟</h2>
+<ul class="goals">
+<li>نعيد <span class="term">تجربة أورستد</span> ونعكس اتجاه التيار.</li>
+<li>نخطط <span class="term">المجال حول سلك مستقيم</span> ونطبق قاعدة الكف اليمنى.</li>
+<li>نصنع <span class="term">مغناطيساً كهربائياً</span> ونقيس قوته.</li>
+<li>نشغّل <span class="term">الجرس الكهربائي</span> ونفهم آلية عمله.</li>
+<li>نولّد <span class="term">تياراً محتثاً</span> بتحريك مغناطيس داخل ملف.</li>
+<li>نقارن <span class="term">مولد التيار المتناوب والمستمر</span>، ونشغّل المحرك.</li>
+</ul>
+<div class="row"><button class="btn pri next">ابدؤوا التجارب ←</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: تجربة أورستد">
+<div class="top"><span class="no">1-6</span><h1>نشاط: تجربة أورستد</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labA" viewBox="0 0 1000 760" aria-label="سلك غليظ فوق إبرة مغناطيسية وبطارية ومفتاح"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkA"></ol>
+<div class="row" style="margin-top:0"><button class="btn pri" id="swA">أغلقوا المفتاح</button><button class="btn" id="rvA">اعكسوا قطبي البطارية</button></div>
+<div class="meters"><div>التيار<b id="aI">0 A</b></div><div>انحراف الإبرة<b id="aD">0°</b></div></div>
+<div class="warn" id="wA"></div>
+<div class="concl" id="cA"><b>الاستنتاج:</b> انسياب التيار الكهربائي في سلك موصل يولّد حوله <b>مجالاً مغناطيسياً</b>. تنحرف الإبرة وتستقر عمودية على السلك، وتعود إلى وضعها عند قطع التيار، وتنحرف بالاتجاه المعاكس عند عكس التيار.</div>
+<div class="row"><button class="btn" id="rA">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: المجال حول سلك مستقيم">
+<div class="top"><span class="no">2-6</span><h1>المجال حول سلك مستقيم وقاعدة الكف اليمنى</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labB" viewBox="0 0 1000 760" aria-label="ورقة مقوى يخترقها سلك وحوله بوصلات وبرادة حديد"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="mdB"><button class="on" data-m="c">البوصلات</button><button data-m="f">برادة الحديد</button></div>
+<label class="sl">مقدار التيار<input type="range" id="iB" min="0" max="10" value="0"><b id="iBo">0 A</b></label>
+<div class="row" style="margin-top:0"><button class="btn" id="dB">اعكسوا اتجاه التيار</button></div>
+<ol class="tasks" id="tkB"></ol>
+<div class="warn" id="wB"></div>
+<div class="concl" id="cB"><b>الاستنتاج:</b> خطوط المجال حول السلك <b>دوائر متحدة المركز</b> مركزها السلك وبمستوى عمودي عليه. <b>قاعدة الكف اليمنى:</b> نمسك السلك بحيث يشير الإبهام إلى اتجاه التيار، فيكون لف الأصابع باتجاه المجال. يزداد المجال بزيادة التيار وبالاقتراب من السلك.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: المغناطيس الكهربائي">
+<div class="top"><span class="no">3-6 · 4-6</span><h1>الملف المحلزن والمغناطيس الكهربائي</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labC" viewBox="0 0 1000 760" aria-label="ملف محلزن وقلب ودبابيس"></svg></div>
+<div class="side scroll">
+<label class="sl">مقدار التيار<input type="range" id="iC" min="0" max="5" value="2"><b id="iCo">2 A</b></label>
+<label class="sl">عدد اللفات<input type="range" id="nC" min="4" max="16" step="2" value="8"><b id="nCo">8</b></label>
+<div class="tabs" id="kC"><button class="on" data-k="0">بدون قلب</button><button data-k="1">قلب حديد مطاوع</button><button data-k="2">ساق نحاس</button></div>
+<ol class="tasks" id="tkC"></ol>
+<div class="meters"><div>الدبابيس المرفوعة<b id="cP">0</b></div><div>قوة المغناطيس<b id="cS">0</b></div></div>
+<div class="warn" id="wC"></div>
+<div class="concl" id="cC"><b>الاستنتاج:</b> مجال الملف المحلزن يشبه مجال الساق الممغنطة، وخطوطه داخل الملف مستقيمة متوازية. تعتمد قوة المغناطيس الكهربائي على: <b>عدد اللفات لوحدة الطول</b>، و<b>نوع مادة القلب</b> (الحديد المطاوع يقويه، والنحاس لا يقويه)، و<b>مقدار التيار</b>.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: الجرس الكهربائي">
+<div class="top"><span class="no">5-6</span><h1>شغّلوا الجرس الكهربائي</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labD" viewBox="0 0 1000 760" aria-label="جرس كهربائي ومغناطيس وحافظة ومطرقة وناقوس"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkD"></ol>
+<div class="row" style="margin-top:0"><button class="btn pri" id="swD">اضغطوا زر الجرس</button><button class="btn" id="slD">حركة بطيئة</button></div>
+<div class="meters"><div>الدائرة<b id="dS" style="direction:rtl">مفتوحة</b></div><div>عدد الطرقات<b id="dN">0</b></div></div>
+<div class="hint" id="iD">اضغطوا على أسماء الأجزاء لمعرفتها.</div>
+<div class="concl" id="cD"><b>طريقة العمل:</b> عند غلق الدائرة يجذب المغناطيس الكهربائي قطعة الحديد المطاوع، فتضرب المطرقة الناقوس ويحدث صوت. وعندها تنفتح الدائرة عند المسمار المحوري فيفقد المغناطيس مغناطيسيته، فتبتعد الحافظة والمطرقة، فتنغلق الدائرة من جديد، وتتكرر العملية مع استمرار انسياب التيار.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: الحث الكهرومغناطيسي">
+<div class="top"><span class="no">6-6</span><h1>الحث الكهرومغناطيسي: ولّدوا تياراً محتثاً</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labE" viewBox="0 0 1000 760" aria-label="ساق مغناطيسية وملف أسطواني وكلفانوميتر"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="mdE"><button class="on" data-m="m">مغناطيس وملف</button><button data-m="w">سلك بين قطبين</button></div>
+<ol class="tasks" id="tkE"></ol>
+<div class="hint" id="iE">اسحبوا المغناطيس نحو الملف وبعيداً عنه، بسرعة وببطء.</div>
+<div class="meters"><div>قراءة الكلفانوميتر<b id="eG">0</b></div><div>الحركة<b id="eM" style="direction:rtl">ساكن</b></div></div>
+<div class="warn" id="wE"></div>
+<div class="concl" id="cE"><b>الاستنتاج:</b> يتولد في الملف <b>تيار محتث</b> بسبب تولد <b>قوة دافعة كهربائية محتثة</b> عندما يتغير المجال المغناطيسي الذي يخترقه. لا يتولد تيار عندما يكون المغناطيس ساكناً، أو عندما يتحرك السلك موازياً لخطوط المجال. يزداد التيار المحتث بزيادة سرعة الحركة، وينعكس اتجاهه بعكس اتجاه الحركة.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: المولد والمحرك">
+<div class="top"><span class="no">7-6</span><h1>المولد الكهربائي والمحرك الكهربائي</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labF" viewBox="0 0 1000 760" aria-label="ملف يدور بين قطبي مغناطيس ورسم بياني للتيار"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="mdF"><button class="on" data-m="ac">مولد متناوب</button><button data-m="dc">مولد مستمر</button><button data-m="mo">محرك</button></div>
+<div class="row" style="margin-top:0"><button class="btn pri" id="goF">أديروا الملف</button><button class="btn" id="rF">إعادة</button></div>
+<ol class="tasks" id="tkF"></ol>
+<div class="warn" id="wF"></div>
+<div class="concl" id="cF"><b>المقارنة:</b> مولد التيار <b>المتناوب</b> يستعمل حلقتين معدنيتين (حلقتي الزلق) وفرشتي كاربون، وتياره متغير المقدار والاتجاه (جيبي الموجة، AC). مولد التيار <b>المستمر</b> يستعمل نصفي حلقة معزولين (<b>المبادل</b>)، وتياره ثابت الاتجاه (نبضي، DC). <b>المحرك</b> يحول الطاقة الكهربائية إلى ميكانيكية، والمبادل يجعل دوران ملفه باتجاه واحد.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">الفصل السادس</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols" id="qas"></div></div>
+</section>
+
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">الفصل السادس</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),B=Book,F=B.fmt,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const warn=(el,m)=>{el.innerHTML=m||'';el.classList.toggle('show',!!m)};
+const T=(x,y,s,z=20,f='#eef3fa',o='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" font-weight="700" ${/[؀-ۿ]/.test(s)?'direction="rtl"':'direction="ltr"'} ${o}>${s}</text>`;
+const tabs=(id,cb)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(z=>z.classList.toggle('on',z===b));cb(b.dataset)}};
+const needle=(x,y,r,ang)=>`<g transform="translate(${x},${y}) rotate(${ang})"><circle r="${r+6}" fill="#f7fafc" stroke="#9aa8b5" stroke-width="3"/><path d="M0 ${-r} L${r*.22} 0 L0 ${r} L${-r*.22} 0Z" fill="#cfd6dc"/><path d="M0 ${-r} L${r*.22} 0 L${-r*.22} 0Z" fill="#d62f3a"/><circle r="4" fill="#1b2833"/></g>`;
+const dial=(x,y,r,v,lab)=>{const a=Math.max(-60,Math.min(60,v*60))*Math.PI/180;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f7fafc" stroke="#ffb347" stroke-width="6"/>${[-60,-30,0,30,60].map(k=>{const q=k*Math.PI/180;return `<line x1="${x+(r-10)*Math.sin(q)}" y1="${y+10-(r-10)*Math.cos(q)}" x2="${x+(r-22)*Math.sin(q)}" y2="${y+10-(r-22)*Math.cos(q)}" stroke="#778" stroke-width="3"/>`}).join('')}<line x1="${x}" y1="${y+14}" x2="${x+(r-16)*Math.sin(a)}" y2="${y+14-(r-16)*Math.cos(a)}" stroke="#d62f3a" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y+14}" r="7" fill="#1b2833"/>${T(x,y+r-16,lab,22,'#1b2833')}`};
+const svgPt=(svg,e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+
+/* ---------- A: Oersted ---------- */
+let onA=false,dirA=1,angA=0,tgA=0,seenA={},rafA=null;
+const tkA=B.tasks($('tkA'),[{t:'لاحظوا أن الإبرة تتجه بموازاة السلك (شمال-جنوب). أغلقوا <b>المفتاح</b> لبرهة.',ok:()=>seenA.on},{t:'افتحوا المفتاح: هل عادت الإبرة إلى وضعها؟',ok:()=>seenA.off},{t:'<b>اعكسوا قطبي البطارية</b> وأغلقوا المفتاح مرة أخرى.',ok:()=>seenA.rev}]);
+function drawA(){let h='';
+ h+=`<rect x="120" y="440" width="760" height="40" rx="10" fill="#3b2f25"/>`+T(500,520,'منظر جانبي: السلك فوق الإبرة وموازٍ لها',22,'#9db0c8');
+ h+=`<path d="M200 300 H800" stroke="#c8743a" stroke-width="16" stroke-linecap="round"/>`+T(500,280,'سلك غليظ',22,'#ffd9a8');
+ h+=`<rect x="490" y="330" width="20" height="110" fill="#9aa8b5"/>`;
+ h+=`<g transform="translate(500,330)"><ellipse cx="0" cy="0" rx="${Math.max(12,150*Math.abs(Math.cos(angA*Math.PI/180)))}" ry="14" fill="#cfd6dc"/><ellipse cx="${-75*Math.cos(angA*Math.PI/180)}" cy="0" rx="${Math.max(6,75*Math.abs(Math.cos(angA*Math.PI/180)))}" ry="12" fill="#d62f3a"/></g>`;
+ h+=`<path d="M200 300 V140 H380" fill="none" stroke="#5b7291" stroke-width="6"/><path d="M800 300 V140 H620" fill="none" stroke="#5b7291" stroke-width="6"/>`;
+ h+=`<rect x="380" y="110" width="140" height="60" rx="10" fill="#d98a2b"/><rect x="${dirA>0?380:470}" y="110" width="50" height="60" rx="10" fill="#22364f"/>`+T(dirA>0?500:400,150,'+',30,'#fff')+T(450,95,'بطارية 1.5V',20,'#ffb347');
+ h+=`<g class="tapz" data-sw="1"><rect x="560" y="100" width="70" height="80" fill="transparent"/><circle cx="570" cy="140" r="7" fill="#cfd6dc"/><circle cx="620" cy="140" r="7" fill="#cfd6dc"/><line x1="570" y1="140" x2="${onA?620:612}" y2="${onA?140:108}" stroke="#ffb347" stroke-width="7" stroke-linecap="round"/></g>`;
+ if(onA&&!still)for(let i=0;i<6;i++)h+=`<circle r="7" fill="#ffe066"><animateMotion dur="2s" begin="${-i/3}s" repeatCount="indefinite" path="${dirA>0?'M210 300 H790':'M790 300 H210'}"/></circle>`;
+ // top view
+ h+=`<rect x="640" y="560" width="300" height="180" rx="16" fill="#0b1626" stroke="#2c4263"/>`+T(790,595,'منظر علوي',18,'#9db0c8')+`<path d="M660 660 H920" stroke="#c8743a" stroke-width="10" opacity=".55"/>`+needle(790,665,55,90+angA)+T(680,720,'N',18,'#ff9aa8');
+ h+=`<rect x="60" y="560" width="540" height="180" rx="16" fill="#0b1626" stroke="#2c4263"/>`+T(330,610,onA?`التيار ينساب ${dirA>0?'من اليسار إلى اليمين':'من اليمين إلى اليسار'}`:'المفتاح مفتوح: لا ينساب تيار',24,onA?'#7dffb0':'#9db0c8')+T(330,670,onA?'الإبرة تنحرف وتستقر عمودية على السلك':'الإبرة تتجه بموازاة خطوط المجال الأرضي',20,'#ffd9a8');
+ $('labA').innerHTML=h;$('aI').textContent=(onA?3:0)+' A';$('aD').textContent=Math.round(angA)+'°';$('swA').textContent=onA?'افتحوا المفتاح':'أغلقوا المفتاح';$('cA').classList.toggle('show',tkA.upd())}
+function animA(){cancelAnimationFrame(rafA);const step=()=>{const d=tgA-angA;angA+=d*.12;if(Math.abs(d)>.5)rafA=requestAnimationFrame(step);else angA=tgA;drawA()};if(still){angA=tgA;drawA()}else step()}
+function swA(){onA=!onA;tgA=onA?-dirA*80:0;if(onA){seenA.on=1;if(seenA.flip)seenA.rev=1}else if(seenA.on)seenA.off=1;warn($('wA'),'');animA()}
+$('swA').onclick=swA;$('labA').addEventListener('click',e=>{if(e.target.closest('[data-sw]'))swA()});
+$('rvA').onclick=()=>{dirA=-dirA;if(seenA.off)seenA.flip=1;if(onA){tgA=-dirA*80;seenA.rev=seenA.flip?1:0;animA()}else drawA();warn($('wA'),'انعكس اتجاه التيار في السلك. أغلقوا المفتاح ولاحظوا اتجاه الانحراف.')};
+$('rA').onclick=()=>{onA=false;dirA=1;angA=tgA=0;seenA={};tkA.reset();warn($('wA'),'');drawA()};drawA();
+
+/* ---------- B: straight wire ---------- */
+let mB='c',dB=1,seenB={};
+const tkB=B.tasks($('tkB'),[{t:'زيدوا <b>التيار</b> ولاحظوا اتجاه إبر البوصلات.',ok:()=>seenB.on},{t:'<b>اعكسوا</b> اتجاه التيار: ماذا يحدث للإبر؟',ok:()=>seenB.rev},{t:'اختاروا <b>برادة الحديد</b> ولاحظوا شكل خطوط المجال.',ok:()=>seenB.f}]);
+function drawB(){const I=+$('iB').value;let h=`<rect x="80" y="70" width="840" height="560" rx="14" fill="#e8dcc0" stroke="#bfae8a" stroke-width="4"/>`;
+ const cx=500,cy=350;
+ if(mB==='f'&&I>0){let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let k=0;k<700;k++){const r=40+rnd()*260,a=rnd()*Math.PI*2;const keep=rnd()<Math.min(1,I/10*90/r*2.2);const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a)*.62;const t=a+Math.PI/2;if(x<90||x>910||y<80||y>620)continue;
+   h+=keep?`<line x1="${x-5*Math.cos(t)}" y1="${y-5*Math.sin(t)*.62}" x2="${x+5*Math.cos(t)}" y2="${y+5*Math.sin(t)*.62}" stroke="#3a3f45" stroke-width="2.2"/>`:`<circle cx="${x}" cy="${y}" r="1.6" fill="#5a5f66" opacity=".6"/>`}
+   for(const r of[70,130,200,270])h+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.62}" fill="none" stroke="#2b5f9e" stroke-width="1.5" opacity=".35"/>`}
+ if(mB==='c')for(let k=0;k<8;k++){const a=k*Math.PI/4,r=170,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a)*.62;const tx=dB>0?Math.sin(a):-Math.sin(a),ty=dB>0?-Math.cos(a):Math.cos(a);const ang=I?Math.atan2(tx,-ty)*180/Math.PI:0;h+=needle(x,y,30,ang)}
+ h+=`<ellipse cx="${cx}" cy="${cy+4}" rx="16" ry="9" fill="#0007"/><rect x="${cx-9}" y="40" width="18" height="${cy-40}" fill="#c8743a"/><ellipse cx="${cx}" cy="${cy}" rx="10" ry="6" fill="#8a4b22"/><rect x="${cx-9}" y="${cy+8}" width="18" height="${720-cy}" fill="#c8743a" opacity=".55"/>`;
+ if(I>0){h+=`<path d="M${cx+34} ${dB>0?220:110} L${cx+34} ${dB>0?110:220}" stroke="#ffe066" stroke-width="6" marker-end="url(#arB)"/>`+T(cx+80,170,'I',30,'#ffe066');
+  const sweep=dB>0?0:1;h+=`<path d="M${cx-110} ${cy+40} A120 74 0 0 ${sweep} ${cx+110} ${cy+40}" fill="none" stroke="#7dffb0" stroke-width="5" marker-end="url(#arG)"/>`+T(cx,cy+150,'اتجاه المجال',22,'#1d6b38')}
+ h=`<defs><marker id="arB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe066"/></marker><marker id="arG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d9d57"/></marker></defs>`+h;
+ h+=T(500,690,I?(dB>0?'التيار للأعلى: المجال عكس دوران عقارب الساعة (منظر علوي)':'التيار للأسفل: المجال مع دوران عقارب الساعة (منظر علوي)'):'لا يوجد تيار: البوصلات تتجه نحو الشمال الأرضي',22,'#ffd9a8');
+ $('labB').innerHTML=h;$('iBo').textContent=I+' A';if(I>0)seenB.on=1;if(mB==='f'&&I>0)seenB.f=1;$('cB').classList.toggle('show',tkB.upd())}
+$('iB').oninput=drawB;$('dB').onclick=()=>{dB=-dB;if(+$('iB').value>0)seenB.rev=1;warn($('wB'),'انعكست إبر البوصلات جميعها، لأن اتجاه المجال يعتمد على اتجاه التيار.');drawB()};
+tabs('mdB',d=>{mB=d.m;drawB()});drawB();
+
+/* ---------- C: electromagnet ---------- */
+let kC=0,seenC={};
+const tkC=B.tasks($('tkC'),[{t:'ضعوا <b>قلب الحديد المطاوع</b>: كم دبوساً يرفع المغناطيس؟',ok:()=>seenC.fe},{t:'زيدوا <b>عدد اللفات</b> ثم <b>التيار</b>: ماذا يحدث لقوة المغناطيس؟',ok:()=>seenC.n&&seenC.i},{t:'جربوا <b>ساق النحاس</b> بدل الحديد.',ok:()=>seenC.cu}]);
+let lastN=8,lastI=2;
+function drawC(){const I=+$('iC').value,n=+$('nC').value,core=[1,12,1][kC],S=I*n*core,pins=Math.min(24,Math.floor(S/16));let h='';
+ const x0=280,x1=720,cy=260;
+ h+=`<rect x="${x0-30}" y="${cy-36}" width="${x1-x0+60}" height="72" rx="10" fill="${['none','#7e8a95','#c8743a'][kC]}" ${kC?'':'stroke="#35507a" stroke-dasharray="8 6" stroke-width="2"'}/>`;
+ if(I>0){for(const dy of[-90,-140,-190]){h+=`<path d="M${x0-30} ${cy} C ${x0-120} ${cy+dy} ${x1+120} ${cy+dy} ${x1+30} ${cy}" fill="none" stroke="#ffe066" stroke-width="2" opacity="${Math.min(1,S/150)}"/><path d="M${x0-30} ${cy} C ${x0-120} ${cy-dy} ${x1+120} ${cy-dy} ${x1+30} ${cy}" fill="none" stroke="#ffe066" stroke-width="2" opacity="${Math.min(1,S/150)}"/>`}
+  for(const dy of[-20,0,20])h+=`<line x1="${x0}" y1="${cy+dy}" x2="${x1}" y2="${cy+dy}" stroke="#ffe066" stroke-width="2" opacity="${Math.min(1,S/150)}"/>`}
+ for(let i=0;i<n;i++){const x=x0+(i+.5)*(x1-x0)/n;h+=`<ellipse cx="${x}" cy="${cy}" rx="${(x1-x0)/n*.35}" ry="58" fill="none" stroke="#c8743a" stroke-width="9"/>`}
+ h+=T(x1+70,cy+10,I?'N':'',34,'#ff5c7a')+T(x0-70,cy+10,I?'S':'',34,'#7fb0ff');
+ h+=`<path d="M${x0} ${cy+58} V420 H420 M${x1} ${cy+58} V420 H580" fill="none" stroke="#5b7291" stroke-width="6"/><rect x="420" y="395" width="160" height="50" rx="8" fill="#d98a2b"/>`+T(500,430,I+' A',24,'#1b2833');
+ h+=`<rect x="${x1+40}" y="${cy+40}" width="20" height="${60+pins*8}" fill="none"/>`;
+ for(let k=0;k<pins;k++)h+=`<path d="M${x1+40+(k%4)*10} ${cy+40+Math.floor(k/4)*22} v18" stroke="#b5bec7" stroke-width="4" stroke-linecap="round"/>`;
+ h+=`<rect x="640" y="600" width="300" height="40" rx="8" fill="#3b2f25"/>`;for(let k=0;k<24-pins;k++)h+=`<path d="M${655+(k%12)*24} ${592-Math.floor(k/12)*12} h16" stroke="#b5bec7" stroke-width="4" stroke-linecap="round"/>`;
+ h+=T(790,680,'دبابيس من الحديد',20,'#9db0c8');
+ h+=T(300,560,`القوة ∝ التيار × عدد اللفات × مادة القلب`,22,'#ffd9a8')+T(300,610,`${I} × ${n} × ${['هواء','حديد مطاوع','نحاس'][kC]}`,22,'#7dffb0');
+ $('labC').innerHTML=h;$('iCo').textContent=I+' A';$('nCo').textContent=n;$('cP').textContent=pins;$('cS').textContent=Math.round(S);
+ if(kC===1&&I>0)seenC.fe=1;if(kC===2&&I>0)seenC.cu=1;if(kC===1&&n>lastN)seenC.n=1;if(kC===1&&I>lastI)seenC.i=1;lastN=n;lastI=I;
+ warn($('wC'),kC===2?'النحاس ليس مادة فيرومغناطيسية، لذلك لا يزيد قوة المغناطيس الكهربائي.':I===0?'لا يوجد تيار: الملف لا يولد مجالاً، فالمغناطيس الكهربائي يفقد مغناطيسيته فوراً.':'');
+ $('cC').classList.toggle('show',tkC.upd())}
+$('iC').oninput=$('nC').oninput=drawC;tabs('kC',d=>{kC=+d.k;drawC()});drawC();
+
+/* ---------- D: electric bell ---------- */
+let pressD=false,phD=0,cntD=0,slowD=false,tmD=null;
+const PART={mag:'مغناطيس كهربائي بشكل حرف U',arm:'حافظة من الحديد المطاوع',screw:'مسمار محوري (نقطة التماس)',ham:'مطرقة',gong:'ناقوس معدني',bat:'بطارية'};
+const tkD=B.tasks($('tkD'),[{t:'اضغطوا <b>زر الجرس</b> واستمعوا.',ok:()=>cntD>0},{t:'اختاروا <b>حركة بطيئة</b> ولاحظوا متى تنفتح الدائرة.',ok:()=>slowD&&cntD>3}]);
+function drawD(){const pulled=pressD&&phD===1;let h='';
+ h+=`<g data-p="gong" class="tapz"><circle cx="500" cy="560" r="120" fill="#e8b84a" stroke="#9a6b22" stroke-width="6"/><circle cx="500" cy="560" r="30" fill="#9a6b22"/></g>`;
+ h+=`<g data-p="mag" class="tapz"><path d="M300 120 V360 Q300 420 360 420 H440 Q500 420 500 360 V120" fill="none" stroke="#8a95a0" stroke-width="50"/>`;for(let i=0;i<8;i++)h+=`<rect x="${270}" y="${160+i*24}" width="60" height="14" rx="6" fill="#c8743a"/><rect x="${470}" y="${160+i*24}" width="60" height="14" rx="6" fill="#c8743a"/>`;h+=`</g>`;
+ const ax=pulled?560:600;
+ h+=`<g data-p="arm" class="tapz"><rect x="${ax-10}" y="90" width="26" height="320" rx="6" fill="#5a6774" transform="rotate(${pulled?-4:0} ${ax} 90)"/></g>`;
+ h+=`<g data-p="ham" class="tapz"><line x1="${ax}" y1="400" x2="${pulled?520:590}" y2="480" stroke="#5a6774" stroke-width="10"/><circle cx="${pulled?515:595}" cy="${pulled?470:490}" r="26" fill="#2d2d2d"/></g>`;
+ h+=`<g data-p="screw" class="tapz"><rect x="${640}" y="240" width="90" height="16" fill="#b5bec7"/><circle cx="${ax+18}" cy="248" r="6" fill="${pulled?'#d62f3a':'#7dffb0'}"/></g>`;
+ h+=`<path d="M730 248 H820 V60 H150 V200 H270" fill="none" stroke="#5b7291" stroke-width="5"/><path d="M530 200 C 560 120 590 100 ${ax} 90" fill="none" stroke="#5b7291" stroke-width="5"/>`;
+ h+=`<g data-p="bat" class="tapz"><rect x="380" y="36" width="120" height="48" rx="8" fill="#d98a2b"/>${T(440,68,'+  −',22,'#1b2833')}</g>`;
+ h+=`<rect x="160" y="44" width="70" height="34" rx="8" fill="${pressD?'#7dffb0':'#ff5c7a'}"/>`+T(195,108,'الزر',18,'#9db0c8');
+ if(pressD&&!pulled&&!still)h+=`<circle r="7" fill="#ffe066"><animateMotion dur="1s" repeatCount="indefinite" path="M820 248 V60 H150 V200 H270"/></circle>`;
+ if(pulled)h+=T(500,450,'دنن!',38,'#ffe066')+T(820,300,'الدائرة مفتوحة هنا',20,'#ff9aa8');
+ $('labD').innerHTML=h;$('dS').textContent=pressD&&!pulled?'مغلقة':'مفتوحة';$('dN').textContent=cntD;$('swD').textContent=pressD?'ارفعوا الإصبع عن الزر':'اضغطوا زر الجرس';$('slD').textContent=slowD?'حركة سريعة':'حركة بطيئة';$('cD').classList.toggle('show',tkD.upd())}
+function runD(){clearInterval(tmD);if(!pressD){phD=0;return drawD()}tmD=setInterval(()=>{phD=1-phD;if(phD===1)cntD++;drawD()},slowD?900:110)}
+$('swD').onclick=()=>{pressD=!pressD;runD()};$('slD').onclick=()=>{slowD=!slowD;runD();drawD()};
+$('labD').addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g)$('iD').innerHTML='<b>'+PART[g.dataset.p]+'</b>'});drawD();
+
+/* ---------- E: induction ---------- */
+let mE='m',xE=150,vE=0,lastX=150,lastT=0,gE=0,seenE={},dragE=false,rafE=null;
+const tkE=B.tasks($('tkE'),[{t:'حركوا المغناطيس <b>نحو</b> الملف: هل انحرف المؤشر؟',ok:()=>seenE.in},{t:'ثبتوا المغناطيس <b>داخل</b> الملف: ما قراءة الكلفانوميتر؟',ok:()=>seenE.still},{t:'اسحبوا المغناطيس <b>للخارج</b>: إلى أي جهة انحرف المؤشر؟',ok:()=>seenE.out},{t:'في «سلك بين قطبين» حركوا السلك <b>موازياً</b> ثم <b>عمودياً</b> على خطوط المجال.',ok:()=>seenE.par&&seenE.perp}]);
+let wx=500,wy=380;
+function drawE(){let h='';
+ if(mE==='m'){
+  for(let i=0;i<10;i++)h+=`<ellipse cx="${500+i*30}" cy="300" rx="14" ry="70" fill="none" stroke="#c8743a" stroke-width="9"/>`;
+  h+=`<path d="M500 370 V560 H420 M770 370 V560 H580" fill="none" stroke="#5b7291" stroke-width="5"/>`+`<rect x="420" y="520" width="160" height="0"/>`+dial(500,560,80,gE,'G');
+  h+=`<g data-id="mag" class="drag"><rect x="${xE-150}" y="270" width="150" height="60" rx="8" fill="#2b5f9e"/><rect x="${xE-75}" y="270" width="75" height="60" rx="8" fill="#d62f3a"/>${T(xE-37,310,'N',26)}${T(xE-112,310,'S',26)}</g>`;
+  h+=T(500,130,'اسحبوا الساق المغناطيسية',22,'#9db0c8');
+ }else{
+  h+=`<rect x="140" y="140" width="160" height="460" rx="14" fill="#d62f3a"/><rect x="700" y="140" width="160" height="460" rx="14" fill="#2b5f9e"/>`+T(220,380,'N',50)+T(780,380,'S',50);
+  for(let y=180;y<580;y+=50)h+=`<line x1="300" y1="${y}" x2="700" y2="${y}" stroke="#ffe066" stroke-width="2" opacity=".6"/>`;
+  h+=`<g data-id="wire" class="drag"><circle cx="${wx}" cy="${wy}" r="22" fill="#c8743a" stroke="#8a4b22" stroke-width="4"/><circle cx="${wx}" cy="${wy}" r="5" fill="#1b2833"/></g>`;
+  h+=dial(500,680,60,gE,'G')+T(500,110,'السلك عمودي على الصفحة: اسحبوه أفقياً ثم عمودياً',20,'#9db0c8');
+ }
+ $('labE').innerHTML=h;$('eG').textContent=F(gE*10);$('eM').textContent=Math.abs(vE)<.05?'ساكن':(mE==='m'?(vE>0?'نحو الملف':'بعيداً عن الملف'):'متحرك');$('cE').classList.toggle('show',tkE.upd())}
+(function(){const svg=$('labE');let p0=null;
+ svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-id]');if(!g)return;dragE=true;p0=svgPt(svg,e);lastT=performance.now();try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(!dragE)return;const p=svgPt(svg,e),t=performance.now(),dt=Math.max(8,t-lastT);
+  if(mE==='m'){const nx=Math.max(150,Math.min(820,p[0]));vE=(nx-xE)/dt;xE=nx;const inside=Math.max(0,Math.min(1,(xE-470)/40))*(xE<840?1:0);const k=(xE>440&&xE<820)?1:.15;gE=Math.max(-1,Math.min(1,vE*1.4*k));if(gE>.08)seenE.in=1;if(gE<-.08&&seenE.in)seenE.out=1}
+  else{const dx=p[0]-wx,dy=p[1]-wy;wx=Math.max(320,Math.min(680,p[0]));wy=Math.max(170,Math.min(580,p[1]));const vy=dy/dt,vx=dx/dt;vE=Math.hypot(vx,vy);gE=Math.max(-1,Math.min(1,vy*1.6));if(Math.abs(vx)>.3&&Math.abs(vy)<.1)seenE.par=1;if(Math.abs(vy)>.3)seenE.perp=1;
+   warn($('wE'),Math.abs(vx)>Math.abs(vy)?'السلك يتحرك موازياً لخطوط المجال: لا يحدث تغير في المجال، فلا يتولد تيار.':'السلك يقطع خطوط المجال: يتولد تيار محتث.')}
+  lastT=t;drawE()});
+ const up=()=>{if(!dragE)return;dragE=false;decay()};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)})();
+function decay(){cancelAnimationFrame(rafE);const s=()=>{gE*=.8;vE*=.6;if(Math.abs(gE)<.02){gE=0;vE=0;if(mE==='m'&&xE>500&&xE<800&&seenE.in)seenE.still=1;drawE();return}drawE();rafE=requestAnimationFrame(s)};s()}
+setInterval(()=>{if(dragE&&performance.now()-lastT>120){gE*=.7;vE=0;if(Math.abs(gE)<.03){gE=0;if(mE==='m'&&xE>500&&xE<800&&seenE.in)seenE.still=1}drawE()}},120);
+tabs('mdE',d=>{mE=d.m;gE=0;warn($('wE'),'');$('iE').textContent=mE==='m'?'اسحبوا المغناطيس نحو الملف وبعيداً عنه، بسرعة وببطء.':'اسحبوا السلك أفقياً (موازياً للخطوط) ثم عمودياً عليها.';drawE()});drawE();
+
+/* ---------- F: generator & motor ---------- */
+let mF='ac',runF=false,thF=0,trF=[],tmF=null,seenF={};
+const tkF=B.tasks($('tkF'),[{t:'أديروا ملف <b>المولد المتناوب</b> ولاحظوا شكل التيار.',ok:()=>seenF.ac},{t:'اختاروا <b>المولد المستمر</b> (المبادل) وقارنوا.',ok:()=>seenF.dc},{t:'شغّلوا <b>المحرك</b>: ما الذي يجعل الملف يدور باتجاه واحد؟',ok:()=>seenF.mo}]);
+function drawF(){let h='';const c=Math.cos(thF),s=Math.sin(thF);
+ h+=`<rect x="80" y="120" width="140" height="300" rx="14" fill="#d62f3a"/><rect x="580" y="120" width="140" height="300" rx="14" fill="#2b5f9e"/>`+T(150,280,'N',44)+T(650,280,'S',44);
+ const w=150*Math.abs(c)+6;h+=`<rect x="${400-w}" y="170" width="${2*w}" height="200" fill="none" stroke="#c8743a" stroke-width="10"/>`+`<line x1="400" y1="140" x2="400" y2="470" stroke="#9aa8b5" stroke-width="4" stroke-dasharray="6 6"/>`;
+ if(mF==='ac'){h+=`<ellipse cx="400" cy="470" rx="40" ry="10" fill="none" stroke="#e8b84a" stroke-width="8"/><ellipse cx="400" cy="500" rx="40" ry="10" fill="none" stroke="#d0a040" stroke-width="8"/>`+`<rect x="330" y="462" width="22" height="18" fill="#2d2d2d"/><rect x="448" y="492" width="22" height="18" fill="#2d2d2d"/>`+T(560,500,'حلقتا الزلق + فرشتا الكاربون',18,'#ffd9a8')}
+ else{h+=`<path d="M360 480 A40 14 0 0 1 398 466" fill="none" stroke="#e8b84a" stroke-width="10" transform="rotate(${(thF*57)%360} 400 480)"/><path d="M402 494 A40 14 0 0 1 440 480" fill="none" stroke="#d0a040" stroke-width="10" transform="rotate(${(thF*57)%360} 400 480)"/>`+`<rect x="330" y="470" width="22" height="20" fill="#2d2d2d"/><rect x="448" y="470" width="22" height="20" fill="#2d2d2d"/>`+T(560,520,mF==='mo'?'المبادل + بطارية':'المبادل (نصفا حلقة)',18,'#ffd9a8')}
+ if(mF==='mo')h+=`<rect x="320" y="560" width="160" height="50" rx="8" fill="#d98a2b"/>`+T(400,594,'بطارية',20,'#1b2833')+`<path d="M330 490 V585 H320 M470 490 V585 H480" fill="none" stroke="#5b7291" stroke-width="4"/>`;
+ else{h+=`<rect x="760" y="120" width="220" height="300" rx="12" fill="#0b1626" stroke="#2c4263"/><line x1="770" y1="270" x2="970" y2="270" stroke="#35507a"/>`+T(870,150,'التيار الخارج',18,'#9db0c8');
+  if(trF.length>1)h+=`<polyline points="${trF.map((v,i)=>`${770+i*2},${270-v*100}`).join(' ')}" fill="none" stroke="#7dffb0" stroke-width="3"/>`;
+  h+=T(870,445,mF==='ac'?'جيبي (AC)':'نبضي ثابت الاتجاه (DC)',18,'#ffd9a8')}
+ h+=T(400,90,mF==='mo'?'المحرك: طاقة كهربائية ← طاقة ميكانيكية':'المولد: طاقة ميكانيكية (حركية) ← طاقة كهربائية',22,'#ffd9a8');
+ $('labF').innerHTML=h;$('goF').textContent=runF?'أوقفوا':(mF==='mo'?'أغلقوا الدائرة':'أديروا الملف');$('cF').classList.toggle('show',tkF.upd())}
+function tickF(){thF+=0.07;let v=Math.sin(thF);if(mF==='dc')v=Math.abs(v);if(mF!=='mo'){trF.push(v);if(trF.length>100)trF.shift();if(trF.length>90)seenF[mF]=1}else if(thF>6)seenF.mo=1;drawF()}
+$('goF').onclick=()=>{runF=!runF;clearInterval(tmF);if(runF)tmF=setInterval(tickF,30);warn($('wF'),mF==='mo'&&runF?'ينساب التيار في جانبي الملف باتجاهين متعاكسين، فتتولد قوتان متساويتان ومتعاكستان تديران الملف، والمبادل يعكس التيار كل نصف دورة فيستمر الدوران باتجاه واحد.':'');drawF()};
+$('rF').onclick=()=>{runF=false;clearInterval(tmF);thF=0;trF=[];warn($('wF'),'');drawF()};
+tabs('mdF',d=>{mF=d.m;trF=[];warn($('wF'),'');drawF()});drawF();
+
+/* ---------- Q&A + quiz ---------- */
+const wz=y=>y?` <span class="wz">وزاري ${y}</span>`:'';
+$('qas').innerHTML=[
+ ['س','ما استنتاج أورستد؟','انسياب تيار كهربائي في سلك موصل يولّد حوله مجالاً مغناطيسياً.','2018 د2 · 2022 د1'],
+ ['س','اذكر قاعدة الكف اليمنى لتحديد اتجاه المجال حول سلك مستقيم.','نمسك السلك بالكف اليمنى بحيث يشير الإبهام إلى اتجاه التيار، فيكون اتجاه لف الأصابع باتجاه المجال المغناطيسي.','2019 د2 · 2022 د2 · 2025 د2'],
+ ['س','ما العوامل التي تعتمد عليها قوة المغناطيس الكهربائي؟','عدد لفات الملف لوحدة الطول، ونوع مادة القلب، ومقدار التيار المنساب في الملف.','2023 د1 · 2024 تمهيدي'],
+ ['علل','انحراف الإبرة المغناطيسية الموضوعة أسفل سلك عند انسياب تيار مستمر فيه.','لتأثرها بعزم قوة مغناطيسية بسبب وجودها في مجال مغناطيسي ولده التيار المنساب في السلك.','2023 د2'],
+ ['علل','يزداد المجال المغناطيسي لملف عند وضع قطعة حديد في جوفه.','لزيادة كثافة الفيض المغناطيسي خلال قطعة الحديد.','2025 د1'],
+ ['س','ما المقصود بالمرحل الكهربائي؟ وما فائدته في السيارة؟','مفتاح مغناطيسي يستعمل كأداة للتحكم في إغلاق وفتح الدائرة. في السيارة يتحكم في تشغيل دائرة التيار الكبير (المحرك) بواسطة تيار صغير عند إدارة المفتاح.','2024 تمهيدي · 2025 د1'],
+ ['س','ما المقصود بالحث الكهرومغناطيسي؟','ظاهرة توليد فولطية محتثة عبر موصل يقع في مجال مغناطيسي متغير، أو عن طريق حركة نسبية بين الموصل والمجال يحدث فيها تغير في المجال.','2019 د2 · 2023 د2'],
+ ['علل','عدم انحراف مؤشر الكلفانوميتر عند حركة الموصل موازياً لخطوط المجال.','لعدم حصول تغير في المجال المغناطيسي.',''],
+ ['س','كيف يمكن تحويل مولد التيار المتناوب إلى مولد للتيار المستمر؟','برفع الحلقتين المعدنيتين (حلقتي الزلق) ووضع نصفي حلقة معدنية معزولتين تسمى المبادل.',''],
+ ['س','ما الفائدة العملية من المبادل في المحرك الكهربائي؟','يجعل دوران ملف المحرك باتجاه واحد.','']
+].map(q=>`<div class="qa"><button><span class="b">${q[0]}</span><span>${q[1]}${wz(q[3])}</span></button><div class="in">${q[2]}</div></div>`).join('');
+B.quiz($('quiz'),[
+ ['القوة الدافعة الكهربائية المحتثة تتولد من تغير:',['المجال الكهربائي','المجال المغناطيسي','فرق الجهد','القوة الميكانيكية'],1],
+ ['المولد الكهربائي يحول الطاقة الميكانيكية إلى طاقة:',['كهربائية','كيميائية','مغناطيسية','ضوئية'],0,'2025 تمهيدي'],
+ ['أي العوامل الآتية لا تزيد قوة المغناطيس الكهربائي؟',['زيادة عدد اللفات','إدخال ساق حديد في جوف الملف','إدخال ساق نحاس في جوف الملف','زيادة التيار'],2],
+ ['الشحنات الكهربائية المتحركة تولد:',['مجالاً كهربائياً فقط','مجالاً مغناطيسياً فقط','مجالاً كهربائياً ومجالاً مغناطيسياً','لا تولد مجالاً'],2,'2025 د2'],
+ ['يزداد التيار المحتث في دائرة ملف إذا:',['تحرك المغناطيس ببطء داخل الملف','تحرك المغناطيس بسرعة داخل الملف','بقي المغناطيس ساكناً','أبعدنا الملف ببطء'],1],
+ ['يعمل المحرك الكهربائي على تحويل الطاقة الكهربائية إلى طاقة:',['ميكانيكية','كهربائية','مغناطيسية','ضوئية'],0,'2024 تمهيدي']],$('score'));
+B.init();
+}
+</script>
+</body>
+</html>
