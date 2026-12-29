@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القدرة الكهربائية — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>
+.bench svg text{font-family:Alexandria,Tahoma,sans-serif}
+.drag{cursor:grab}.tapz{cursor:pointer}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:.6em;align-items:center;font-size:.9em;font-weight:600}
+.sl input{width:100%;accent-color:#ffb347;min-height:2em}.sl b{direction:ltr;color:var(--orange);min-width:3.6em;text-align:center}
+.sel{width:100%;font:inherit;padding:.35em .5em;border-radius:.5em;background:#13243a;color:#eef3fa;border:1px solid #35507a}
+@keyframes zap{0%,100%{opacity:1}50%{opacity:.25}}.zap{animation:zap .25s linear infinite}
+</style>
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">الفصل الخامس</span><h1>القدرة الكهربائية</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">لماذا مصباح 100W أكثر إضاءة من مصباح 20W؟</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">القدرة الكهربائية هي مقدار <b>الطاقة</b> التي يستهلكها الجهاز في <b>الثانية الواحدة</b>. في هذا المختبر تقيسون قدرة مصباح بالأميتر والفولطميتر، وتحسبون كلفة الكهرباء في بيتكم، وتركّبون القابس ذا الفاصم، وتكتشفون كيف يحميكم سلك التأريض من الصعقة الكهربائية.</span><br>
+<button class="say" data-t="t0">▶ اسمعوا الشرح</button></div></div>
+</div>
+<div class="card scroll">
+<h2>ماذا سنجرّب؟</h2>
+<ul class="goals">
+<li>نحسب <span class="term">القدرة الكهربائية</span> من قراءتي الأميتر والفولطميتر <span dir="ltr">(P = I × V)</span>.</li>
+<li>نقارن إضاءة <span class="term">مصباح 20W ومصباح 100W</span>.</li>
+<li>نحسب <span class="term">الطاقة المستهلكة وكلفتها</span> بالدينار.</li>
+<li>نركّب <span class="term">القابس ذا الفاصم</span> ونجرّب الفاصم وقاطع الدورة.</li>
+<li>نكتشف كيف يمنع <span class="term">التأريض</span> الصعقة الكهربائية.</li>
+</ul>
+<div class="hint">⚠️ تجارب الصعقة والتماس الكهربائي نجرّبها هنا في المختبر الافتراضي فقط. لا تلمسوا أسلاك الكهرباء في البيت أبداً.</div>
+<div class="row"><button class="btn pri next">ابدؤوا التجارب ←</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: حساب القدرة">
+<div class="top"><span class="no">1-5</span><h1>نشاط: احسبوا القدرة الكهربائية لمصباح</h1><span class="wz">وزاري 2025 د2</span><span class="pg" dir="ltr">P = I × V</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labA" viewBox="0 0 1000 760" aria-label="دائرة فيها بطارية ومصباح وأميتر وفولطميتر ومفتاح"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="mdA"><button class="on" data-m="c">زيدوا الأعمدة</button><button data-m="l">زيدوا المصابيح</button></div>
+<label class="sl" id="slA">عدد الأعمدة (1.5V)<input type="range" id="nA" min="1" max="4" value="4"><b id="nAo">4</b></label>
+<ol class="tasks" id="tkA"></ol>
+<div class="meters"><div>الأميتر I<b id="aI">0 A</b></div><div>الفولطميتر V<b id="aV">0 V</b></div><div>القدرة P<b id="aP">0 W</b></div></div>
+<div class="warn" id="wA"></div>
+<div class="concl" id="cA"><b>الاستنتاج:</b> القدرة المستهلكة في المصباح = قراءة الأميتر × قراءة الفولطميتر <b dir="ltr">(P = I × V)</b>. زيادة عدد الأعمدة تزيد فرق الجهد والتيار فتزداد القدرة ويزداد التوهج، وزيادة عدد المصابيح على التوالي تزيد المقاومة فيقل التيار وتقل قدرة كل مصباح فيقل توهجه <b dir="ltr">(P = V² / R)</b>.</div>
+<div class="row"><button class="btn" id="rA">إعادة التجربة</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: 20W أم 100W">
+<div class="top"><span class="no">1-5</span><h1>أيهما أكثر إضاءة: مصباح 20W أم 100W؟</h1><span class="wz">وزاري 2023 د1 · 2025 د2</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labB" viewBox="0 0 1000 760" aria-label="مصباحان 20 واط و100 واط وعدادا طاقة"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkB"></ol>
+<div class="row" style="margin-top:0"><button class="btn pri" id="goB">شغّلوا المصباحين</button><button class="btn" id="rB">إعادة</button></div>
+<div class="meters"><div>الزمن<b id="bt">0 s</b></div><div>طاقة 20W<b id="b1">0 J</b></div><div>طاقة 100W<b id="b2">0 J</b></div></div>
+<div class="concl" id="cB"><b>الاستنتاج:</b> المصباح الذي قدرته <b dir="ltr">100W</b> أكثر إضاءة، لأنه يستهلك طاقة مقدارها <b dir="ltr">100J</b> في كل ثانية، أما مصباح <b dir="ltr">20W</b> فيستهلك <b dir="ltr">20J</b> فقط في الثانية الواحدة. والطاقة المستهلكة <b dir="ltr">E = P × t</b>.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: كلفة الطاقة">
+<div class="top"><span class="no">2-5</span><h1>عدّاد البيت: احسبوا الطاقة المستهلكة وكلفتها</h1><span class="pg" dir="ltr">cost = P(kW) × t(h) × U.P</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labC" viewBox="0 0 1000 760" aria-label="جهاز كهربائي وعداد كهرباء وفاتورة"></svg></div>
+<div class="side scroll">
+<label class="sl">الجهاز<select class="sel" id="dvC"></select><b id="pCo">2000 W</b></label>
+<div class="tabs" id="uC"><button class="on" data-u="h">الزمن بالساعات</button><button data-u="m">الزمن بالدقائق</button></div>
+<label class="sl">زمن التشغيل<input type="range" id="tC" min="1" max="10" value="5"><b id="tCo">5 h</b></label>
+<label class="sl">ثمن الوحدة (دينار)<input type="range" id="upC" min="10" max="200" step="10" value="100"><b id="upCo">100</b></label>
+<ol class="tasks" id="tkC"></ol>
+<div class="meters"><div>الطاقة E<b id="eJ">0 J</b></div><div>بالكيلو واط ساعة<b id="eK">0 kWh</b></div><div>الكلفة (دينار)<b id="cC0">0</b></div></div>
+<div class="concl" id="cC"><b>تذكّروا:</b> في قانون الطاقة <b dir="ltr">E = P × t</b> يكون الزمن بالثواني <b dir="ltr">(s)</b> والطاقة بالجول، أما في قانون الكلفة فالقدرة بالكيلو واط <b dir="ltr">(kW = W ÷ 1000)</b> والزمن بالساعات <b dir="ltr">(h = min ÷ 60)</b>.</div>
+<div id="prC"></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: القابس ذو الفاصم">
+<div class="top"><span class="no">4-5</span><h1>ركّبوا القابس ذا الفاصم وجرّبوا الفاصم</h1><span class="wz">وزاري 2019 د1 · 2022 د1</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labD" viewBox="0 0 1000 760" aria-label="قابس مفتوح وثلاثة أسلاك وفاصم"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkD"></ol>
+<div class="tabs" id="fsD"><button data-f="3">فاصم 3A</button><button class="on" data-f="13">فاصم 13A</button></div>
+<label class="sl">عدد الأجهزة على المأخذ<input type="range" id="nD" min="0" max="4" value="0"><b id="nDo">0</b></label>
+<div class="meters"><div>التيار<b id="dI">0 A</b></div><div>الفاصم<b id="dF" style="direction:rtl;font-size:1.05em">سليم</b></div></div>
+<div class="warn" id="wD"></div>
+<div class="hint" id="iD">اسحبوا كل سلك إلى طرفه في القابس، أو اضغطوا عليه.</div>
+<div class="concl" id="cD"><b>الاستنتاج:</b> القابس ذو الفاصم يتكوّن من: السلك <b>الحي (L)</b>، والسلك <b>المتعادل (N)</b>، والسلك <b>المؤرض (E)</b>، و<b>الفاصم</b>. يُربط الفاصم <b>على التوالي مع السلك الحي</b>، وهو سلك فلزي ينصهر ويقطع الدائرة عندما ينساب تيار أكبر من التيار المصمم له.</div>
+<div class="row"><button class="btn" id="rD">إعادة التركيب</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: التأريض">
+<div class="top"><span class="no">5-5</span><h1>الغسالة والتأريض: كيف نتجنب الصعقة الكهربائية؟</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labE" viewBox="0 0 1000 760" aria-label="غسالة بغلاف معدني وشخص وسلك تأريض"></svg></div>
+<div class="side scroll">
+<ol class="tasks" id="tkE"></ol>
+<div class="row" style="margin-top:0"><button class="btn" id="gE">افصلوا سلك التأريض</button><button class="btn" id="fE">أحدثوا تماساً</button><button class="btn pri" id="tE">المسوا الغسالة</button></div>
+<div class="row" style="margin-top:0"><button class="btn" id="rE">إعادة</button></div>
+<div class="warn" id="wE"></div>
+<div class="concl" id="cE"><b>الاستنتاج:</b> سلك التأريض <b>غليظ ومقاومته صغيرة جداً</b> أقل من مقاومة جسم الإنسان، فعند تماس السلك الحي بالغلاف المعدني ينساب التيار في سلك التأريض إلى الأرض، وتتكوّن <b>دائرة قصيرة</b> من غير أن يكون جسم الإنسان ضمنها، فينصهر الفاصم أو يفصل قاطع الدورة. لذلك نوصل الغسالة بالقابس الثلاثي الحاوي على سلك التأريض.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">الفصل الخامس</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols" id="qas"></div></div>
+</section>
+
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">الفصل الخامس</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),B=Book,F=B.fmt,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const warn=(el,m)=>{el.innerHTML=m||'';el.classList.toggle('show',!!m)};
+const T=(x,y,s,z=20,f='#eef3fa',o='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" font-weight="700" ${/[؀-ۿ]/.test(s)?'direction="rtl"':'direction="ltr"'} ${o}>${s}</text>`;
+const DF=`<defs><radialGradient id="gHl"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient><linearGradient id="gM" x1="0" x2="1"><stop offset="0" stop-color="#8b98a5"/><stop offset=".45" stop-color="#eef2f6"/><stop offset="1" stop-color="#6b7885"/></linearGradient></defs>`;
+const put=(id,h)=>{$(id).innerHTML=h.replace(/(id="|url\(#)g(Hl|M)\b/g,(m,a,b)=>a+id+b)};
+const dial=(x,y,r,v,lab)=>{const a=Math.max(-55,Math.min(55,v*110-55))*Math.PI/180;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f7fafc" stroke="#ffb347" stroke-width="6"/>${[-55,-27,0,27,55].map(k=>{const q=k*Math.PI/180;return `<line x1="${x+(r-10)*Math.sin(q)}" y1="${y+14-(r-10)*Math.cos(q)}" x2="${x+(r-24)*Math.sin(q)}" y2="${y+14-(r-24)*Math.cos(q)}" stroke="#778" stroke-width="3"/>`}).join('')}<line x1="${x}" y1="${y+16}" x2="${x+(r-18)*Math.sin(a)}" y2="${y+16-(r-18)*Math.cos(a)}" stroke="#d62f3a" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y+16}" r="7" fill="#1b2833"/>${T(x,y+r-14,lab,22,'#1b2833')}`};
+const bulb=(x,y,k,s=1)=>{k=Math.max(0,Math.min(1,k));return `<g transform="translate(${x},${y}) scale(${s})">${k>.02?`<circle cx="0" cy="-8" r="${70+90*k}" fill="url(#gHl)" opacity="${.25+.75*k}"/>`:''}<circle cx="0" cy="-10" r="44" fill="${k>.02?'#ffe27a':'#dfeaf3'}" fill-opacity="${k>.02?.35+.65*k:.22}" stroke="#cfe0ec" stroke-width="4"/><path d="M-16 34 V0 l8 -18 l8 18 l8 -18 l8 18 V34" fill="none" stroke="${k>.02?'#a35a00':'#8a98a6'}" stroke-width="4"/><rect x="-24" y="32" width="48" height="30" rx="6" fill="#9aa8b5"/></g>`};
+function dragger(svg,drop){let d=null;const pt=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+ svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-id]');if(!g)return;const p=pt(e);d={id:g.dataset.id,g,p,q:p,m:false,t:g.getAttribute('transform')||''};try{svg.setPointerCapture(e.pointerId)}catch(_){ }e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(!d)return;const p=pt(e),dx=p[0]-d.p[0],dy=p[1]-d.p[1];if(Math.hypot(dx,dy)>8)d.m=true;d.q=p;if(d.m)d.g.setAttribute('transform',`translate(${dx},${dy}) ${d.t}`)});
+ const up=()=>{if(!d)return;const k=d;d=null;drop(k.id,k.q[0],k.q[1],k.m)};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)}
+const electrons=(path,n,dur)=>still?'':Array.from({length:n},(_,i)=>`<g><circle r="9" fill="#ffe066"/><text y="5" font-size="15" text-anchor="middle" font-weight="800">−</text><animateMotion dur="${dur}s" begin="${(-i*dur/n).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></g>`).join('');
+
+/* ---------- Lab A: P = I × V ---------- */
+const RL=14.4;let mA='c',swA=false,nL=1,seenA={};
+const tkA=B.tasks($('tkA'),[
+ {t:'أغلقوا <b>المفتاح</b> (اضغطوا عليه) وسجّلوا قراءتي الأميتر والفولطميتر.',ok:()=>swA&&mA==='c'&&+$('nA').value===4},
+ {t:'احسبوا القدرة: <span dir="ltr">P = I × V</span> ثم قارنوها بما يظهر في المقياس.',ok:()=>seenA.p},
+ {t:'قلّلوا <b>عدد الأعمدة</b>: ماذا يحدث للتوهج والقدرة؟',ok:()=>seenA.lo},
+ {t:'اختاروا «زيدوا المصابيح» وضعوا <b>3 مصابيح</b> على التوالي.',ok:()=>mA==='l'&&nL===3&&swA}]);
+function drawA(){const n=mA==='c'?+$('nA').value:4,V=1.5*n,R=RL*(mA==='l'?nL:1),I=swA?V/R:0,Vb=I*RL,P=I*Vb;let h=DF;
+ h+=`<path d="M150 250 H850 V600 H150 Z" fill="none" stroke="#5b7291" stroke-width="8"/>`;
+ // battery
+ const w=60;for(let i=0;i<n;i++){const x=500-n*w/2+i*w;h+=`<rect x="${x+4}" y="226" width="${w-12}" height="48" rx="8" fill="#d98a2b"/><rect x="${x+4}" y="226" width="${(w-12)*.32}" height="48" rx="8" fill="#22364f"/>`}
+ h+=T(500,210,`بطارية ${F(V)}V`,22,'#ffb347');
+ // switch on left side
+ h+=`<g data-id="sw" class="tapz"><rect x="105" y="380" width="90" height="110" fill="transparent"/><circle cx="150" cy="390" r="8" fill="#cfd6dc"/><circle cx="150" cy="480" r="8" fill="#cfd6dc"/><line x1="150" y1="480" x2="${swA?150:190}" y2="${swA?392:400}" stroke="#ffb347" stroke-width="8" stroke-linecap="round"/></g>`;
+ h+=`<rect x="140" y="398" width="20" height="74" fill="#0e1a2b"/>`+T(95,440,'المفتاح',20,'#9db0c8');
+ // ammeter on right side
+ h+=`<rect x="820" y="330" width="60" height="110" fill="#0e1a2b"/>`+dial(850,385,62,I/0.6,'A');
+ // lamps on bottom
+ const L=mA==='l'?nL:1;for(let i=0;i<L;i++){const x=500+(i-(L-1)/2)*170;h+=`<rect x="${x-40}" y="590" width="80" height="20" fill="#0e1a2b"/>`+bulb(x,560,P/2.5,0.9)}
+ // voltmeter parallel across lamp(s)
+ const x0=500-(L-1)*85,xa=x0-80,xb=x0+80;h+=`<path d="M${xa} 600 V690 H${xb} V600" fill="none" stroke="#5b7291" stroke-width="5" stroke-dasharray="2 0"/><rect x="${x0-45}" y="660" width="90" height="70" fill="#0e1a2b"/>`+dial(x0,690,48,Vb/6,'V');
+ if(I>0)h+=electrons('M150 600 H850 V250 H150 Z',8,Math.max(2,8-I*8));
+ h+=T(500,140,swA?`P = I × V = ${F(I)} × ${F(Vb)} = ${F(P)} W`:'المفتاح مفتوح: لا ينساب تيار',28,swA?'#7dffb0':'#9db0c8');
+ put('labA',h);$('nAo').textContent=n;$('aI').textContent=F(I)+' A';$('aV').textContent=F(Vb)+' V';$('aP').textContent=F(P)+' W';
+ if(swA&&mA==='c'&&n===4)seenA.p=1;if(swA&&mA==='c'&&n<4&&seenA.p)seenA.lo=1;
+ warn($('wA'),mA==='l'&&swA&&nL>1?`المصابيح المتماثلة على التوالي: زادت المقاومة المكافئة إلى ${F(R)}Ω فقلّ التيار، وأصبحت قدرة كل مصباح ${F(P)}W فقط.`:'');
+ $('cA').classList.toggle('show',tkA.upd())}
+dragger($('labA'),(id,x,y,m)=>{if(id==='sw'){swA=!swA;drawA()}else if(id.startsWith('l'))drawA()});
+$('labA').addEventListener('click',e=>{if(mA!=='l')return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('labA').getScreenCTM().inverse());if(p.y>500&&p.y<640){nL=nL%3+1;drawA()}});
+$('mdA').onclick=e=>{const b=e.target.closest('button');if(!b)return;mA=b.dataset.m;[...$('mdA').children].forEach(z=>z.classList.toggle('on',z===b));$('slA').style.display=mA==='c'?'':'none';
+ warn($('wA'),mA==='l'?'اضغطوا على المصابيح لإضافة مصباح متماثل على التوالي (حتى 3).':'');if(mA==='l')nL=1;drawA()};
+$('nA').oninput=drawA;$('rA').onclick=()=>{swA=false;nL=1;mA='c';seenA={};tkA.reset();$('nA').value=4;$('slA').style.display='';[...$('mdA').children].forEach((z,i)=>z.classList.toggle('on',i===0));drawA()};drawA();
+
+/* ---------- Lab B: 20W vs 100W ---------- */
+let tb=0,runB=false,tmB=null;
+const tkB=B.tasks($('tkB'),[{t:'شغّلوا المصباحين وراقبوا عدّادي الطاقة.',ok:()=>tb>0},{t:'بعد <b>5 ثوانٍ</b>: كم جولاً استهلك كل مصباح؟',ok:()=>tb>=5}]);
+function drawB(){let h=DF;const on=runB||tb>0;
+ for(const[x,p,c]of[[300,20,'#9db0c8'],[700,100,'#ffb347']]){h+=`<path d="M${x} 470 V560" stroke="#5b7291" stroke-width="8"/>`+bulb(x,400,on?p/100:0,1.4)+T(x,215,p+'W',44,c)+
+  `<rect x="${x-150}" y="590" width="300" height="110" rx="16" fill="#0b1626" stroke="#2c4263" stroke-width="2"/>`+T(x,632,'كل ثانية: '+p+' J',22,'#9db0c8')+T(x,682,F(p*tb)+' J',38,'#7dffb0')}
+ h+=T(500,90,'كلاهما يعمل على فرق جهد 220V',24,'#9db0c8')+T(500,140,`E = P × t     (t = ${F(tb)} s)`,26,'#ffd9a8');
+ put('labB',h);$('bt').textContent=F(tb)+' s';$('b1').textContent=F(20*tb)+' J';$('b2').textContent=F(100*tb)+' J';$('goB').textContent=runB?'أوقفوا':'شغّلوا المصباحين';$('cB').classList.toggle('show',tkB.upd())}
+$('goB').onclick=()=>{runB=!runB;clearInterval(tmB);if(runB)tmB=setInterval(()=>{tb=Math.round((tb+.1)*10)/10;if(tb>=60){runB=false;clearInterval(tmB)}drawB()},100);drawB()};
+$('rB').onclick=()=>{runB=false;clearInterval(tmB);tb=0;tkB.reset();drawB()};drawB();
+
+/* ---------- Lab C: energy & cost ---------- */
+const DV=[['سخان كهربائي','🔥',2000],['مدفأة كهربائية','♨️',3000],['مكنسة كهربائية','🧹',1000],['غسالة','🫧',500],['مجفف شعر','💨',1500],['إبريق شاي','🫖',2200],['مصباح','💡',100]];
+$('dvC').innerHTML=DV.map((d,i)=>`<option value="${i}">${d[1]} ${d[0]}</option>`).join('');
+let uC='h';const tkC=B.tasks($('tkC'),[
+ {t:'سخان <span dir="ltr">2000W</span> يعمل <span dir="ltr">5h</span> وثمن الوحدة 100 دينار: كم الكلفة؟',ok:()=>+$('dvC').value===0&&uC==='h'&&+$('tC').value===5&&+$('upC').value===100},
+ {t:'اختاروا <b>المكنسة</b> <span dir="ltr">1000W</span> لمدة <b>30 دقيقة</b> وثمن الوحدة 100 دينار.',ok:()=>+$('dvC').value===2&&uC==='m'&&+$('tC').value===30&&+$('upC').value===100}]);
+function drawC(){const d=DV[+$('dvC').value],P=d[2],tv=+$('tC').value,th=uC==='h'?tv:tv/60,ts=th*3600,up=+$('upC').value,E=P*ts,kwh=P/1000*th,cost=kwh*up;let h=DF;
+ h+=`<rect x="70" y="170" width="300" height="300" rx="30" fill="#13243a" stroke="#35507a" stroke-width="3"/>`+T(220,320,d[1],120)+T(220,420,d[0],26)+T(220,460,P+' W = '+F(P/1000)+' kW',22,'#ffb347');
+ h+=`<path d="M370 320 H560" stroke="#5b7291" stroke-width="8"/>`+electrons('M370 320 H560',4,2);
+ h+=`<rect x="560" y="150" width="360" height="340" rx="20" fill="#e9edf1" stroke="#9aa8b5" stroke-width="4"/><rect x="600" y="200" width="280" height="80" rx="8" fill="#0b1a12"/>`+T(740,255,F(Math.round(kwh*100)/100)+' kWh',38,'#4fd18b')+T(740,330,'عدّاد الكهرباء',24,'#1b2833')+
+  `<circle cx="740" cy="410" r="50" fill="#cfd6dc" stroke="#6b7885" stroke-width="4"/><line x1="740" y1="410" x2="${740+40*Math.cos(kwh*2)}" y2="${410+40*Math.sin(kwh*2)}" stroke="#d62f3a" stroke-width="6"/>`;
+ h+=`<rect x="70" y="520" width="850" height="200" rx="18" fill="#0b1626" stroke="#2c4263" stroke-width="2"/>`+
+  T(495,565,`t = ${uC==='h'?tv+' h':tv+' min ÷ 60 = '+F(th)+' h'}   →   ${F(ts)} s`,22,'#9db0c8')+
+  T(495,615,`E = P × t = ${P} × ${F(ts)} = ${F(E)} J`,24,'#ffd9a8')+
+  T(495,670,`cost = ${F(P/1000)} kW × ${F(th)} h × ${up} = ${F(cost)} دينار`,26,'#7dffb0');
+ put('labC',h);$('pCo').textContent=P+' W';$('tCo').textContent=tv+(uC==='h'?' h':' min');$('upCo').textContent=up;$('eJ').textContent=F(E)+' J';$('eK').textContent=F(kwh)+' kWh';$('cC0').textContent=F(cost);$('cC').classList.toggle('show',tkC.upd())}
+$('uC').onclick=e=>{const b=e.target.closest('button');if(!b)return;uC=b.dataset.u;[...$('uC').children].forEach(z=>z.classList.toggle('on',z===b));const s=$('tC');if(uC==='h'){s.min=1;s.max=10;s.step=1;s.value=5}else{s.min=5;s.max=90;s.step=5;s.value=30}drawC()};
+$('dvC').onchange=$('tC').oninput=$('upC').oninput=drawC;drawC();
+B.practice($('prC'),()=>{const P=B.pick([500,1000,1500,2000,3000]),h=B.pick([2,3,4,5,6]),up=B.pick([30,50,100]),m=B.pick([10,20,30]);return B.pick([
+ {q:`جهاز قدرته (${P}W) يعمل مدة (${h}h). إذا كان ثمن الوحدة (${up} دينار)، فما الكلفة؟`,ans:+F(P/1000*h*up),unit:'دينار',sol:`cost = ${F(P/1000)} × ${h} × ${up} = ${F(P/1000*h*up)} دينار`},
+ {q:`جهاز قدرته (${P}W) يعمل مدة (${m} دقيقة). احسبوا الطاقة المستهلكة بالجول.`,ans:P*m*60,unit:'J',sol:`t = ${m} × 60 = ${m*60} s ،  E = P × t = ${P} × ${m*60} = ${P*m*60} J`}])});
+
+/* ---------- Lab D: fused plug ---------- */
+const WR={L:['السلك الحي (L)','#8a4b22'],N:['السلك المتعادل (N)','#2f6fd6'],E:['السلك المؤرض (E)','#2e9e4f']};
+const TM={E:[500,250],L:[650,420],N:[350,420]};let pl={},fuse=false,blown=false,fr=13;
+const tkD=B.tasks($('tkD'),[
+ {t:'وصّلوا كل سلك بطرفه الصحيح: الحي بالطرف <b dir="ltr">L</b>، والمتعادل بالطرف <b dir="ltr">N</b>، والمؤرض بالطرف <b dir="ltr">E</b>.',ok:()=>pl.L==='L'&&pl.N==='N'&&pl.E==='E'},
+ {t:'ضعوا <b>الفاصم</b> في مكانه على السلك الحي.',ok:()=>fuse},
+ {t:'زيدوا الأجهزة المربوطة على المأخذ مع فاصم <span dir="ltr">3A</span> حتى ينصهر.',ok:()=>blown}]);
+const Id=()=>{const n=+$('nD').value;return n*1.1};
+function drawD(msg){let h=DF;const ok=pl.L==='L'&&pl.N==='N'&&pl.E==='E'&&fuse;
+ h+=`<path d="M230 120 H770 Q820 120 820 170 V520 Q820 570 770 570 H230 Q180 570 180 520 V170 Q180 120 230 120Z" fill="#f3efe6" stroke="#c9bba8" stroke-width="6"/>`+T(500,108,'القابس من الداخل',22,'#9db0c8');
+ h+=`<rect x="470" y="140" width="60" height="80" rx="8" fill="url(#gM)"/><rect x="620" y="140" width="60" height="70" rx="8" fill="url(#gM)"/><rect x="320" y="140" width="60" height="70" rx="8" fill="url(#gM)"/>`;
+ for(const k in TM){const[x,y]=TM[k];const w=Object.keys(pl).find(z=>pl[z]===k);h+=`<circle cx="${x}" cy="${y}" r="26" fill="#cfd6dc" stroke="${w?WR[w][1]:'#ffb347'}" stroke-width="5" ${w?'':'stroke-dasharray="7 5"'}/>`+T(x,y+9,k,24,'#1b2833')}
+ // fuse holder between L terminal and L pin
+ h+=`<rect x="610" y="250" width="80" height="120" rx="10" fill="none" stroke="${fuse?'#9aa8b5':'#ffb347'}" stroke-width="4" ${fuse?'':'stroke-dasharray="7 5"'}/>`;
+ if(fuse)h+=`<rect x="622" y="262" width="56" height="96" rx="12" fill="${blown?'#5a2b2b':'#e9edf1'}"/><rect x="622" y="262" width="56" height="16" fill="#b5bec7"/><rect x="622" y="342" width="56" height="16" fill="#b5bec7"/>`+T(650,318,blown?'منصهر':fr+'A',blown?16:22,blown?'#ff9aa8':'#1b2833');
+ else h+=T(650,318,'الفاصم',18,'#ffb347');
+ // cable entry bottom
+ h+=`<rect x="440" y="560" width="120" height="60" rx="10" fill="#3a3f45"/>`;
+ for(const k of['N','E','L']){const s=pl[k]?TM[pl[k]]:null,x0={N:470,E:500,L:530}[k];if(s)h+=`<path d="M${x0} 570 C${x0} 500 ${s[0]} ${s[1]+80} ${s[0]} ${s[1]}" fill="none" stroke="${WR[k][1]}" stroke-width="12" stroke-linecap="round"/>`}
+ h+=`<rect x="30" y="640" width="940" height="110" rx="18" fill="#0b1626" stroke="#2c4263" stroke-width="2"/>`;
+ [['L',150],['N',360],['E',570],['F',800]].forEach(([k,x])=>{if(k==='F'){if(fuse)return;h+=`<g data-id="F" class="drag"><rect x="${x-90}" y="648" width="180" height="94" rx="12" fill="#1b2f49"/><rect x="${x-40}" y="662" width="80" height="36" rx="14" fill="#e9edf1"/>${T(x,728,'الفاصم '+fr+'A',17)}</g>`;return}
+  if(pl[k])return;h+=`<g data-id="${k}" class="drag"><rect x="${x-95}" y="648" width="190" height="94" rx="12" fill="#1b2f49"/><rect x="${x-60}" y="670" width="120" height="16" rx="8" fill="${WR[k][1]}"/>${T(x,728,WR[k][0],16)}</g>`});
+ const I=ok&&!blown?Id():0;put('labD',h);$('nDo').textContent=$('nD').value;$('dI').textContent=F(I)+' A';$('dF').textContent=!fuse?'غير موضوع':blown?'منصهر ✂️':'سليم';
+ warn($('wD'),msg||'');$('cD').classList.toggle('show',tkD.upd())}
+dragger($('labD'),(id,x,y,m)=>{if(id==='F'){if(!m||Math.hypot(x-650,y-310)<120){if(pl.L!=='L')return drawD('أولاً وصّلوا السلك الحي بطرفه L، لأن الفاصم يُربط على التوالي مع السلك الحي.');fuse=true;blown=false}return drawD()}
+ let to=null;if(!m)to=id;else{const d=Object.keys(TM).map(k=>[Math.hypot(x-TM[k][0],y-TM[k][1]),k]).sort((a,b)=>a[0]-b[0])[0];if(d[0]<90)to=d[1]}
+ if(to&&to!==id){drawD(`⚠️ ${WR[id][0]} لا يوصل بالطرف ${to}. ${id==='E'?'السلك المؤرض يوصل بالطرف العلوي E المتصل بالأرض.':id==='L'?'السلك الحي يوصل بالطرف L الذي فيه الفاصم.':'السلك المتعادل يوصل بالطرف N.'}`);return}
+ if(to)pl[id]=to;drawD()});
+$('nD').oninput=()=>{const ok=pl.L==='L'&&pl.N==='N'&&pl.E==='E'&&fuse;if(!ok)return drawD('أكملوا تركيب القابس أولاً.');
+ if(!blown&&Id()>fr){blown=true;return drawD(`✂️ انصهر الفاصم! التيار ${F(Id())}A أكبر من التيار المصمم له (${fr}A)، فانقطعت الدائرة وحُميت الأجهزة. قاطع الدورة يعمل العمل نفسه لكنه يفصل التيار تلقائياً ويمكن إعادته.`)}drawD()};
+$('fsD').onclick=e=>{const b=e.target.closest('button');if(!b)return;fr=+b.dataset.f;blown=false;[...$('fsD').children].forEach(z=>z.classList.toggle('on',z===b));drawD()};
+$('rD').onclick=()=>{pl={};fuse=false;blown=false;fr=13;$('nD').value=0;tkD.reset();[...$('fsD').children].forEach(z=>z.classList.toggle('on',z.dataset.f==='13'));drawD()};drawD();
+
+/* ---------- Lab E: earthing ---------- */
+let eg=true,fault=false,touch=false,res=null,seenE={};
+const tkE=B.tasks($('tkE'),[
+ {t:'أحدثوا <b>تماساً</b> بين السلك الحي والغلاف المعدني والتأريض موصول، ثم المسوا الغسالة.',ok:()=>seenE.safe},
+ {t:'افصلوا <b>سلك التأريض</b> وكرّروا التجربة: ماذا حدث؟',ok:()=>seenE.shock}]);
+function drawE(){let h=DF;
+ h+=`<rect x="300" y="200" width="300" height="360" rx="20" fill="url(#gM)" stroke="#6b7885" stroke-width="4"/><circle cx="450" cy="400" r="100" fill="#13243a" stroke="#9aa8b5" stroke-width="10"/><circle cx="450" cy="400" r="70" fill="#2b5b88" opacity=".6"/>`+T(450,250,'غسالة (غلاف معدني)',20,'#1b2833');
+ if(fault)h+=`<path d="M560 230 l-30 40 l20 0 l-30 50" fill="none" stroke="#ffe066" stroke-width="6" class="zap"/>`+T(650,240,'تماس!',22,'#ffe066');
+ h+=`<path d="M520 200 V110 H960" fill="none" stroke="#8a4b22" stroke-width="8"/>`+T(900,95,'الحي L',20,'#e0a070');
+ h+=`<path d="M380 200 V140 H960" fill="none" stroke="#2f6fd6" stroke-width="8"/>`+T(900,170,'المتعادل N',20,'#7fb0ff');
+ h+=eg?`<path d="M300 520 H200 V650" fill="none" stroke="#2e9e4f" stroke-width="12"/><path d="M160 650 H240 M172 668 H228 M186 686 H214" stroke="#2e9e4f" stroke-width="6"/>`+T(150,600,'سلك التأريض',20,'#7ddc9a'):`<path d="M300 520 H240" stroke="#2e9e4f" stroke-width="12"/><path d="M240 520 l-20 18" stroke="#2e9e4f" stroke-width="6"/>`+T(160,600,'التأريض مفصول',20,'#ff9aa8');
+ // person
+ const px=touch?690:800,sh=res==='shock';h+=`<g transform="translate(${px},440)"><circle cx="0" cy="-90" r="30" fill="#f1c27d"/><rect x="-28" y="-58" width="56" height="120" rx="20" fill="${sh?'#ff5c7a':'#3b6ea5'}"/><path d="M-28 -40 L${touch?-90:-50} ${touch?-70:20}" stroke="#f1c27d" stroke-width="14" stroke-linecap="round"/><path d="M-16 60 V160 M16 60 V160" stroke="#2c3e50" stroke-width="16" stroke-linecap="round"/></g>`;
+ if(sh)h+=`<path d="M${px-90} 370 l20 -30 l-10 0 l20 -30" fill="none" stroke="#ffe066" stroke-width="6" class="zap"/>`+electrons(`M520 110 V330 H${px-90} L${px} 600 V700`,5,2);
+ if(res==='safe')h+=electrons('M520 110 V520 H200 V650',6,1.6)+T(500,120,'✂️ انصهر الفاصم: التيار ذهب إلى الأرض عبر سلك التأريض',22,'#7dffb0');
+ if(sh)h+=T(500,120,'⚡ صعقة كهربائية! التيار انساب في جسم الإنسان إلى الأرض',22,'#ff9aa8');
+ h+=`<rect x="0" y="700" width="1000" height="60" fill="#3b2f25"/>`+T(500,742,'الأرض',20,'#d8c3a5');
+ put('labE',h);$('gE').textContent=eg?'افصلوا سلك التأريض':'أعيدوا سلك التأريض';$('fE').textContent=fault?'أزيلوا التماس':'أحدثوا تماساً';$('cE').classList.toggle('show',tkE.upd())}
+$('gE').onclick=()=>{eg=!eg;res=null;touch=false;warn($('wE'),'');drawE()};
+$('fE').onclick=()=>{fault=!fault;res=null;touch=false;if(fault&&eg){res='safe';warn($('wE'),'بمجرد حدوث التماس انساب تيار كبير في سلك التأريض (مقاومته صغيرة جداً) فتكوّنت دائرة قصيرة وانصهر الفاصم. الغلاف الآن غير مكهرب.')}else warn($('wE'),'');drawE()};
+$('tE').onclick=()=>{touch=true;if(fault&&!eg){res='shock';seenE.shock=1;warn($('wE'),'⚡ بدون تأريض يبقى الغلاف المعدني مكهرباً، ويصبح جسم الإنسان طريق التيار إلى الأرض فيتعرض للصعقة، وهي تسبب أضراراً في عمل الخلايا والجهاز العصبي.')}
+ else if(fault&&eg){res='safe';seenE.safe=1;warn($('wE'),'✔️ لمستم الغلاف بأمان: سلك التأريض أخذ التيار إلى الأرض وانصهر الفاصم.')}else warn($('wE'),'لا يوجد تماس: الغلاف آمن. أحدثوا تماساً أولاً.');drawE()};
+$('rE').onclick=()=>{eg=true;fault=false;touch=false;res=null;seenE={};tkE.reset();warn($('wE'),'');drawE()};drawE();
+
+/* ---------- Q&A + quiz ---------- */
+const wz=y=>y?` <span class="wz">وزاري ${y}</span>`:'';
+$('qas').innerHTML=[
+ ['س','ما المقصود بالقدرة الكهربائية؟ وما وحدة قياسها؟','هي مقدار <b>الطاقة</b> التي يستهلكها (أو يستثمرها) الجهاز الكهربائي في <b>وحدة الزمن</b> <span dir="ltr">(P = E / t)</span>، وتقاس بوحدة جول/ثانية وهي <b>الواط (W)</b>.','2022 د2'],
+ ['علل','المصباح الذي قدرته 100W أكثر إضاءة من مصباح قدرته 20W','لأنه يستهلك طاقة مقدارها <b dir="ltr">100J</b> لكل ثانية، أما مصباح <b dir="ltr">20W</b> فيستهلك <b dir="ltr">20J</b> في الثانية الواحدة.','2023 د1 · 2025 د2'],
+ ['س','علامَ تعتمد القدرة الكهربائية لجهاز ما؟','على <b>التيار</b> المنساب في الجهاز، و<b>فرق الجهد</b> على طرفيه <span dir="ltr">(P = I × V)</span>.',''],
+ ['س','علامَ يعتمد مقدار الطاقة الكهربائية المستهلكة؟','على <b>القدرة</b> الكهربائية للجهاز، و<b>زمن</b> استخدامه <span dir="ltr">(E = P × t)</span>.',''],
+ ['س','مِمَّ يتركب القابس ذو الفاصم؟','السلك الحي (L)، والسلك المتعادل (N)، والسلك المؤرض (E)، والفاصم (الفيوز).','2019 د1 · 2022 د1'],
+ ['س','ما المقصود بالفاصم؟ ومِمَّ يتكوّن؟','أداة وظيفتها الحماية وقطع الدائرة عند انسياب تيار أكبر من التيار المناسب لها، ويتكوّن من سلك فلزي لا يتحمّل تياراً يزيد مقداره عن حد معين.',''],
+ ['علل','يوضع الفاصم على التوالي مع السلك الحي قبل دخول التيار في الجهاز','لكي يؤدي وظيفة الحماية فيقطع الدائرة عندما ينساب تيار أكبر من التيار المصمم له.','2025 د2'],
+ ['س','ما الفائدة العملية من قاطع الدورة الكهربائية؟','يقطع التيار الكهربائي <b>تلقائياً</b> إذا انساب تيار أكبر من التيار المصمم له، لحماية الأجهزة الكهربائية.','2023 د2'],
+ ['علل','تؤرض الأجهزة الكهربائية ذات الغلاف المعدني','لتجنب الصعقة الكهربائية وحماية الأجهزة، لأن سلك التأريض مقاومته صغيرة جداً أقل من مقاومة جسم الإنسان، فتتكون دائرة قصيرة من غير أن يكون جسم الإنسان ضمنها.','2019 د2 · 2025 د1'],
+ ['س','ما الإجراءات الواجب اتباعها لتجنب الصعقة الكهربائية؟','عدم ملامسة شخص تعرض لصعقة إلا بعد فصله عن مصدر الكهرباء، وتجنب وضع جسم معدني في نقطة الكهرباء، وعدم ترك الأسلاك متهرئة، وتجنب أن يتصل جسمك بين السلك الحي والمتعادل أو بين الحي والأرض.','2025 تمهيدي']
+].map(q=>`<div class="qa"><button><span class="b">${q[0]}</span><span>${q[1]}${wz(q[3])}</span></button><div class="in">${q[2]}</div></div>`).join('');
+B.quiz($('quiz'),[
+ ['الكيلو واط - ساعة (kWh) هي وحدة قياس:',['القدرة','فرق الجهد','المقاومة','الطاقة الكهربائية'],3,'2019 د1'],
+ ['إحدى الوحدات الآتية ليست من وحدات القدرة الكهربائية:',['J/s','A×V','Watt','J×s'],3,'2023 د1'],
+ ['إبريق شاي قدرته (1200W) والتيار المنساب فيه (5A)، فإن فولطيته:',['60V','120V','240V','600V'],2],
+ ['جهاز يستثمر طاقة (12000J) في أربع دقائق، فإن قدرته:',['50W','3000W','200W','48000W'],0,'2024 تمهيدي'],
+ ['قاطع الدورة الكهربائية يجب أن يُربط:',['على التوالي مع السلك الحي','على التوالي مع السلك المتعادل','مع سلك التأريض','على التوازي مع السلك الحي'],0],
+ ['تؤرض الأجهزة ذات الغلاف المعدني وذلك:',['لزيادة قدرتها','لحماية المستخدم من الصعقة الكهربائية','لتقليل كلفة الطاقة','لزيادة التيار'],1,'2019 د2']],$('score'));
+B.init();
+}
+</script>
+</body>
+</html>
