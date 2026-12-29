@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المحولة الكهربائية — الملزمة الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css">
+<style>
+.bench svg text{font-family:Alexandria,Tahoma,sans-serif}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:.6em;align-items:center;font-size:.9em;font-weight:600}
+.sl input{width:100%;accent-color:#ffb347;min-height:2em}.sl b{direction:ltr;color:var(--orange);min-width:3.6em;text-align:center}
+</style>
+</head>
+<body>
+<div class="book">
+
+<section class="spread" data-name="البداية">
+<div class="top"><span class="no">الفصل السابع</span><h1>المحولة الكهربائية</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="intro">
+<div class="scroll">
+<div class="big">كيف تصل الكهرباء من المحطة البعيدة إلى بيتك بفولطية 220V؟</div>
+<div class="teacher"><img src="teacher.jpg" alt="الأستاذ" onerror="this.style.display='none'">
+<div class="bubble"><span id="t0">المحولة الكهربائية ترفع الفولطية المتناوبة أو تخفضها، وتعمل على مبدأ الحث المتبادل بين ملفين. في هذا المختبر تولّدون تياراً محتثاً في ملف ثانوي، وتبنون محولة رافعة وخافضة، وتحسبون الكفاءة والخسائر، وتكتشفون لماذا تُنقل الكهرباء بفولطية عالية.</span><br>
+<button class="say" data-t="t0">▶ اسمعوا الشرح</button></div></div>
+</div>
+<div class="card scroll">
+<h2>ماذا سنجرّب؟</h2>
+<ul class="goals">
+<li>نولّد <span class="term">تياراً محتثاً</span> في الملف الثانوي، ونجرّب التيار المستمر.</li>
+<li>نبني <span class="term">محولة رافعة وخافضة</span> ونحسب الفولطية والتيار.</li>
+<li>نحسب <span class="term">الكفاءة والخسائر</span> ونقلل التيارات الدوامة.</li>
+<li>ننقل القدرة إلى مدينة بعيدة بـ<span class="term">فولطية عالية وتيار واطئ</span>.</li>
+</ul>
+<div class="row"><button class="btn pri next">ابدؤوا التجارب ←</button></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: التيار المحتث">
+<div class="top"><span class="no">1-7</span><h1>نشاط: توليد تيار محتث في الملف الثانوي</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labA" viewBox="0 0 1000 760" aria-label="ملف أسطواني حول ساق حديد وملف حلقي ومصباح"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="srcA"><button class="on" data-s="ac">مصدر متناوب AC</button><button data-s="dc">بطارية DC</button></div>
+<div class="row" style="margin-top:0"><button class="btn pri" id="swA">أغلقوا دائرة الملف الابتدائي</button><button class="btn" id="coA">ارفعوا ساق الحديد</button></div>
+<ol class="tasks" id="tkA"></ol>
+<div class="warn" id="wA"></div>
+<div class="concl" id="cA"><b>الاستنتاج:</b> يتولد <b>تيار محتث</b> في الملف الثانوي نتيجة لتغير خطوط المجال المغناطيسي في وحدة الزمن، المتولد في الملف الابتدائي الذي سببه انسياب <b>التيار المتناوب</b> فيه. أما التيار المستمر فلا يولد تغيراً في المجال، لذلك لا تعمل المحولة عليه.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: رافعة أم خافضة">
+<div class="top"><span class="no">2-7</span><h1>ابنوا محولة رافعة أو خافضة</h1><span class="wz">وزاري</span><span class="pg" dir="ltr">N₂/N₁ = V₂/V₁ = I₁/I₂</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labB" viewBox="0 0 1000 760" aria-label="محولة بملفين حول قلب حديدي"></svg></div>
+<div class="side scroll">
+<label class="sl">لفات الابتدائي N₁<input type="range" id="n1" min="100" max="2000" step="50" value="500"><b id="n1o"></b></label>
+<label class="sl">لفات الثانوي N₂<input type="range" id="n2" min="25" max="2000" step="25" value="25"><b id="n2o"></b></label>
+<label class="sl">فولطية الابتدائي V₁<input type="range" id="v1" min="12" max="240" step="4" value="240"><b id="v1o"></b></label>
+<label class="sl">تيار الثانوي I₂<input type="range" id="i2" min=".1" max="5" step=".1" value="2"><b id="i2o"></b></label>
+<ol class="tasks" id="tkB"></ol>
+<div class="meters"><div>نسبة التحويل<b id="bR"></b></div><div>V₂<b id="bV"></b></div><div>I₁<b id="bI"></b></div></div>
+<div class="warn" id="wB"></div>
+<div class="concl" id="cB"><b>الاستنتاج:</b> إذا كانت نسبة التحويل <b dir="ltr">N₂/N₁</b> أكبر من واحد فالمحولة <b>رافعة</b> (<b dir="ltr">V₂ &gt; V₁</b> و <b dir="ltr">I₂ &lt; I₁</b>)، وإذا كانت أقل من واحد فهي <b>خافضة</b>. وفي المحولة المثالية <b dir="ltr">P₁ = P₂</b> أي <b dir="ltr">I₁V₁ = I₂V₂</b>.</div>
+<div id="prB"></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: الكفاءة والخسائر">
+<div class="top"><span class="no">3-7</span><h1>الكفاءة وخسائر القدرة في المحولة</h1><span class="wz">وزاري</span><span class="pg" dir="ltr">η = P₂/P₁ × 100%</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labC" viewBox="0 0 1000 760" aria-label="قلب المحولة وأسلاك الملفين وعداد الحرارة"></svg></div>
+<div class="side scroll">
+<div class="tabs" id="coreC"><button class="on" data-c="0">قلب حديد مصمت</button><button data-c="1">صفائح رقيقة معزولة</button></div>
+<div class="tabs" id="wireC"><button class="on" data-w="0">أسلاك حديد رفيعة</button><button data-w="1">أسلاك نحاس</button></div>
+<ol class="tasks" id="tkC"></ol>
+<div class="meters"><div>P₁ الداخلة<b>1000 W</b></div><div>الخسائر<b id="cL"></b></div><div>الكفاءة η<b id="cE"></b></div></div>
+<div class="concl" id="cC"><b>الاستنتاج:</b> خسائر القدرة نوعان: (1) خسائر <b>مقاومة أسلاك الملفين</b>: نقللها بصنع الأسلاك من <b>النحاس</b> ذي المقاومة الصغيرة. (2) خسائر <b>التيارات الدوامة</b>: نقللها بصنع القلب من <b>صفائح رقيقة من الحديد المطاوع معزولة ومكبوسة</b> ومستواها موازٍ للمجال. و <b dir="ltr">P_lost = P₁ − P₂</b>.</div>
+<div id="prC"></div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="مختبر: نقل الطاقة">
+<div class="top"><span class="no">2-7</span><h1>انقلوا القدرة إلى المدينة: فولطية عالية أم واطئة؟</h1><span class="wz">وزاري</span><a class="home" href="index.html">الفهرس</a></div>
+<div class="body"><div class="lab">
+<div class="bench"><svg id="labD" viewBox="0 0 1000 760" aria-label="محطة توليد ومحولة رافعة وخطوط نقل ومحولة خافضة ومدينة"></svg></div>
+<div class="side scroll">
+<label class="sl">فولطية خط النقل<input type="range" id="vD" min="0" max="4" step="1" value="0"><b id="vDo"></b></label>
+<ol class="tasks" id="tkD"></ol>
+<div class="meters"><div>تيار الخط<b id="dI"></b></div><div>الضائع حرارة<b id="dL"></b></div><div>يصل للمدينة<b id="dP"></b></div></div>
+<div class="concl" id="cD"><b>الاستنتاج:</b> تُنقل القدرة لمسافات بعيدة <b>بفولطية عالية وتيار واطئ</b> لتقليل الخسائر في أسلاك النقل بسبب مقاومتها الكبيرة. لذلك نستعمل <b>محولة رافعة</b> عند محطة التوليد، و<b>محولة خافضة</b> في نهاية الخطوط قبل البيوت والمصانع.</div>
+</div>
+</div></div>
+</section>
+
+<section class="spread" data-name="أسئلة وأجوبة">
+<div class="top"><span class="no">الفصل السابع</span><h1>اختبروا معلوماتكم قبل أن تقرؤوا الجواب</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols" id="qas"></div></div>
+</section>
+
+<section class="spread" data-name="اختبار قصير">
+<div class="top"><span class="no">الفصل السابع</span><h1>اختبار قصير</h1><a class="home" href="index.html">الفهرس</a></div>
+<div class="body scroll"><div class="cols"><div id="quiz"></div><div class="score" id="score"></div></div></div>
+</section>
+
+</div>
+<script src="voice.js"></script>
+<script src="lab.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),B=Book,F=B.fmt,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const warn=(el,m)=>{el.innerHTML=m||'';el.classList.toggle('show',!!m)};
+const T=(x,y,s,z=20,f='#eef3fa')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" font-weight="700" ${/[؀-ۿ]/.test(s)?'direction="rtl"':'direction="ltr"'}>${s}</text>`;
+const tabs=(id,cb)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(z=>z.classList.toggle('on',z===b));cb(b.dataset)}};
+const DF=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient></defs>`;
+const bulb=(x,y,k)=>{k=Math.max(0,Math.min(1,k));return `${k>.02?`<circle cx="${x}" cy="${y}" r="${50+70*k}" fill="url(#gl)" opacity="${.3+.7*k}"/>`:''}<circle cx="${x}" cy="${y}" r="34" fill="${k>.02?'#ffe27a':'#dfeaf3'}" fill-opacity="${k>.02?.4+.6*k:.25}" stroke="#cfe0ec" stroke-width="4"/><rect x="${x-18}" y="${y+30}" width="36" height="24" rx="5" fill="#9aa8b5"/>`};
+const coil=(x,y,n,h,col='#c8743a')=>{let s='';for(let i=0;i<n;i++){const yy=y+i*h/n;s+=`<ellipse cx="${x}" cy="${yy}" rx="48" ry="12" fill="none" stroke="${col}" stroke-width="7"/>`}return s};
+
+/* A */
+let srcA='ac',onA=false,coreA=true,seenA={},tA=0,tmA=null;
+const tkA=B.tasks($('tkA'),[{t:'أغلقوا دائرة الملف الابتدائي بالمصدر المتناوب: هل توهج المصباح؟',ok:()=>seenA.ac},{t:'ارفعوا <b>ساق الحديد</b>: ماذا حدث لتوهج المصباح؟',ok:()=>seenA.nocore},{t:'استبدلوا المصدر <b>ببطارية</b> (تيار مستمر).',ok:()=>seenA.dc}]);
+function drawA(){let h=DF;const k=onA?(srcA==='ac'?(coreA?1:.25):0):0;const flick=srcA==='ac'&&onA?(.85+.15*Math.abs(Math.sin(tA))):1;
+ if(coreA)h+=`<rect x="380" y="90" width="44" height="560" rx="8" fill="#7e8a95"/>`+T(402,80,'ساق حديد مطاوع',18,'#9db0c8');
+ h+=coil(402,380,16,250);h+=T(640,560,'الملف الابتدائي (أسطواني)',20,'#ffd9a8');
+ h+=`<ellipse cx="402" cy="250" rx="80" ry="22" fill="none" stroke="#2e9e4f" stroke-width="10"/>`+T(640,300,'الملف الثانوي (حلقي)',20,'#7ddc9a');
+ h+=`<path d="M482 250 H640 V180 M322 250 H260 V120 H640 V140" fill="none" stroke="#2e9e4f" stroke-width="5"/>`+bulb(640,170,k*flick);
+ h+=`<path d="M354 630 H200 V700 H300 M450 630 H600 V700 H500" fill="none" stroke="#5b7291" stroke-width="5"/>`;
+ h+=srcA==='ac'?`<circle cx="400" cy="700" r="40" fill="#13243a" stroke="#ffb347" stroke-width="4"/><path d="M372 700 q14 -26 28 0 t28 0" fill="none" stroke="#ffb347" stroke-width="4"/>`+T(580,700,'مصدر متناوب',16,'#ffb347'):`<rect x="340" y="676" width="120" height="48" rx="8" fill="#d98a2b"/>`+T(400,708,'+  −',22,'#1b2833')+T(580,700,'بطارية',16,'#ffb347');
+ h+=`<g style="cursor:pointer" id="swg"><circle cx="300" cy="700" r="6" fill="#cfd6dc"/><line x1="300" y1="700" x2="${onA?336:330}" y2="${onA?700:672}" stroke="#ffb347" stroke-width="6"/></g>`;
+ if(onA&&srcA==='ac'&&!still)for(const dy of[-1,1])h+=`<path d="M402 ${380} C ${402+dy*200} 300 ${402+dy*200} 120 402 120" fill="none" stroke="#ffe066" stroke-width="2" stroke-dasharray="6 6" opacity="${.3+.5*Math.abs(Math.sin(tA))}"/>`;
+ h+=T(780,420,onA?(srcA==='ac'?(coreA?'المجال يتغير باستمرار ← تيار محتث':'بدون قلب: المجال ضعيف ← توهج خافت'):'التيار ثابت ← لا تغير في المجال ← المصباح مطفأ'):'الدائرة مفتوحة',20,onA&&k?'#7dffb0':'#ff9aa8');
+ $('labA').innerHTML=h;$('swA').textContent=onA?'افتحوا الدائرة':'أغلقوا دائرة الملف الابتدائي';$('coA').textContent=coreA?'ارفعوا ساق الحديد':'أعيدوا ساق الحديد';$('cA').classList.toggle('show',tkA.upd())}
+function stA(){if(onA&&srcA==='ac'){seenA.ac=seenA.ac||coreA;if(!coreA&&seenA.ac)seenA.nocore=1}if(onA&&srcA==='dc'){seenA.dc=1;warn($('wA'),'التيار المستمر ثابت المقدار والاتجاه، فلا يولد تغيراً في المجال المغناطيسي، فلا يتولد تيار محتث في الملف الثانوي. (لحظة الغلق فقط يتغير المجال تغيراً قصيراً جداً.)')}else warn($('wA'),'');clearInterval(tmA);if(onA&&srcA==='ac'&&!still)tmA=setInterval(()=>{tA+=.3;drawA()},60);drawA()}
+$('swA').onclick=()=>{onA=!onA;stA()};$('coA').onclick=()=>{coreA=!coreA;stA()};tabs('srcA',d=>{srcA=d.s;stA()});drawA();
+
+/* B */
+const tkB=B.tasks($('tkB'),[{t:'ابنوا محولة <b>خافضة</b>: <span dir="ltr">V₁=240V</span>، <span dir="ltr">N₁=500</span>، واجعلوا <span dir="ltr">V₂=12V</span>.',ok:()=>+$('v1').value===240&&+$('n1').value===500&&+$('n2').value===25},{t:'حوّلوها إلى <b>رافعة</b>: اجعلوا <span dir="ltr">N₂</span> أكبر من <span dir="ltr">N₁</span>.',ok:()=>seenB.up},{t:'لاحظوا: في الرافعة هل التيار <span dir="ltr">I₁</span> أكبر أم أصغر من <span dir="ltr">I₂</span>؟',ok:()=>seenB.up&&seenB.cmp}]);
+let seenB={};
+function drawB(){const N1=+$('n1').value,N2=+$('n2').value,V1=+$('v1').value,I2=+$('i2').value,r=N2/N1,V2=V1*r,I1=I2*r;let h='';
+ h+=`<rect x="250" y="140" width="500" height="360" rx="14" fill="none" stroke="#7e8a95" stroke-width="50"/>`+T(500,128,'قلب من الحديد المطاوع',18,'#9db0c8');
+ const c1=Math.max(3,Math.round(N1/100)),c2=Math.max(2,Math.round(N2/100));
+ for(let i=0;i<c1;i++)h+=`<ellipse cx="250" cy="${180+i*280/c1}" rx="42" ry="10" fill="none" stroke="#c8743a" stroke-width="6"/>`;
+ for(let i=0;i<c2;i++)h+=`<ellipse cx="750" cy="${180+i*280/c2}" rx="42" ry="10" fill="none" stroke="#2e9e4f" stroke-width="6"/>`;
+ h+=T(250,560,`N₁ = ${N1}`,24,'#ffd9a8')+T(750,560,`N₂ = ${N2}`,24,'#7ddc9a');
+ h+=`<path d="M208 180 H90 V460 H208" fill="none" stroke="#5b7291" stroke-width="5"/><circle cx="90" cy="320" r="34" fill="#13243a" stroke="#ffb347" stroke-width="4"/>`+T(90,328,'~',30,'#ffb347')+T(90,390,`${V1}V`,20,'#ffb347');
+ h+=`<path d="M792 180 H910 V460 H792" fill="none" stroke="#5b7291" stroke-width="5"/><rect x="880" y="290" width="60" height="60" rx="8" fill="#13243a" stroke="#7ddc9a" stroke-width="3"/>`+T(910,328,'حمل',16,'#7ddc9a')+T(910,390,`${F(V2)}V`,20,'#7ddc9a');
+ const type=r>1?'رافعة':r<1?'خافضة':'نسبة التحويل = 1';h+=`<rect x="300" y="610" width="400" height="60" rx="30" fill="${r>1?'#7a1b2b':r<1?'#1f6f78':'#35507a'}"/>`+T(500,650,`محولة ${type}`,26);
+ h+=T(500,720,`P₁ = I₁V₁ = ${F(I1)} × ${V1} = ${F(I1*V1)}W  ·  P₂ = I₂V₂ = ${F(I2)} × ${F(V2)} = ${F(I2*V2)}W`,18,'#9db0c8');
+ $('labB').innerHTML=h;$('n1o').textContent=N1;$('n2o').textContent=N2;$('v1o').textContent=V1+'V';$('i2o').textContent=I2+'A';$('bR').textContent=F(r);$('bV').textContent=F(V2)+' V';$('bI').textContent=F(I1)+' A';
+ if(r>1)seenB.up=1;warn($('wB'),r>1?`في الرافعة: <span dir="ltr">I₁ = ${F(I1)}A</span> أكبر من <span dir="ltr">I₂ = ${F(I2)}A</span>. الفولطية ارتفعت والتيار انخفض والقدرة بقيت نفسها.`:'');
+ $('cB').classList.toggle('show',tkB.upd())}
+['n1','n2','v1','i2'].forEach(i=>$(i).oninput=()=>{if(+$('n2').value>+$('n1').value&&i==='i2')seenB.cmp=1;if(+$('n2').value>+$('n1').value)seenB.cmp=seenB.cmp||i!=='n2';drawB()});drawB();
+B.practice($('prB'),()=>{const N1=B.pick([400,500,600,800,1000,6000]),r=B.pick([.05,.1,.25,.5,2,3]),N2=N1*r,V1=B.pick([120,220,240]);return {q:`محولة عدد لفات ملفها الابتدائي (${N1}) والثانوي (${N2})، وفولطية الابتدائي (${V1}V). احسبوا فولطية الثانوي.`,ans:+F(V1*r),unit:'V',sol:`V₂ = V₁ × N₂/N₁ = ${V1} × ${N2}/${N1} = ${F(V1*r)} V (${r>1?'رافعة':'خافضة'})`}});
+
+/* C */
+let coreC=0,wireC=0,seenC={};
+const tkC=B.tasks($('tkC'),[{t:'اختاروا <b>صفائح رقيقة معزولة</b>: ماذا حدث للتيارات الدوامة؟',ok:()=>seenC.lam},{t:'استبدلوا الأسلاك <b>بالنحاس</b> واقرؤوا الكفاءة.',ok:()=>seenC.cu&&seenC.lam}]);
+function drawC(){const ed=coreC?20:180,cu=wireC?30:120,L=ed+cu,P2=1000-L,eta=P2/10;let h='';
+ h+=`<rect x="120" y="120" width="420" height="320" rx="10" fill="#7e8a95"/>`;
+ if(coreC)for(let x=130;x<540;x+=16)h+=`<line x1="${x}" y1="122" x2="${x}" y2="438" stroke="#4a545e" stroke-width="3"/>`;
+ const n=coreC?3:10;for(let i=0;i<n;i++){const cx=330,cy=280,rr=40+i*14;h+=`<ellipse cx="${cx}" cy="${cy}" rx="${coreC?rr*.3:rr*1.4}" ry="${rr*.8}" fill="none" stroke="#ff5c3a" stroke-width="2.5" opacity="${.9-i*.06}" ${still?'':'stroke-dasharray="10 8"'}><animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1s" repeatCount="indefinite"/></ellipse>`}
+ h+=T(330,100,coreC?'صفائح رقيقة معزولة: تيارات دوامة صغيرة':'قلب مصمت: تيارات دوامة كبيرة (حرارة)',20,coreC?'#7dffb0':'#ff9aa8');
+ h+=`<rect x="600" y="150" width="60" height="260" rx="8" fill="none" stroke="${wireC?'#c8743a':'#9aa8b5'}" stroke-width="${wireC?14:5}"/>`+T(630,440,wireC?'أسلاك نحاس':'أسلاك حديد رفيعة',18,'#ffd9a8');
+ // thermometer
+ const hot=L/300;h+=`<rect x="760" y="120" width="40" height="320" rx="20" fill="#13243a" stroke="#9aa8b5" stroke-width="3"/><rect x="768" y="${430-300*hot}" width="24" height="${300*hot}" rx="12" fill="#ff5c3a"/><circle cx="780" cy="450" r="30" fill="#ff5c3a"/>`+T(780,510,'الحرارة',18,'#9db0c8');
+ // bar
+ h+=`<rect x="100" y="560" width="800" height="50" rx="10" fill="#1b2f49"/><rect x="100" y="560" width="${800*P2/1000}" height="50" rx="10" fill="#1f9d57"/><rect x="${100+800*P2/1000}" y="560" width="${800*L/1000}" height="50" fill="#d62f3a"/>`+T(100+400*P2/1000,593,`P₂ = ${P2}W`,20)+T(500,650,`η = P₂/P₁ × 100% = ${P2}/1000 × 100% = ${F(eta)}%   ·   P_lost = ${L}W`,20,'#ffd9a8');
+ $('labC').innerHTML=h;$('cL').textContent=L+' W';$('cE').textContent=F(eta)+'%';if(coreC)seenC.lam=1;if(wireC)seenC.cu=1;$('cC').classList.toggle('show',tkC.upd())}
+tabs('coreC',d=>{coreC=+d.c;drawC()});tabs('wireC',d=>{wireC=+d.w;drawC()});drawC();
+B.practice($('prC'),()=>{const t=B.pick([0,1,2]);if(t===0){const P1=B.pick([200,220,500,1000]),L=B.pick([10,11,20,50]);return {q:`محولة القدرة الداخلة في ملفها الابتدائي (${P1}W) وخسائر القدرة فيها (${L}W). جدوا الكفاءة.`,ans:+F((P1-L)/P1*100),unit:'%',sol:`P₂ = ${P1} − ${L} = ${P1-L}W ،  η = ${P1-L}/${P1} × 100% = ${F((P1-L)/P1*100)}%`}}
+ if(t===1){const e=B.pick([80,90,95]),P2=B.pick([4.8,7.2,9.6]);return {q:`محولة كفاءتها (${e}%) والقدرة الخارجة منها (${P2}kW). ما القدرة الداخلة؟`,ans:+F(P2*100/e),unit:'kW',sol:`P₁ = P₂ × 100/η = ${P2} × 100/${e} = ${F(P2*100/e)} kW`}}
+ const e=B.pick([80,95]),P1=B.pick([5,9.5,10]);return {q:`محولة كفاءتها (${e}%) والقدرة الداخلة فيها (${P1}kW). ما القدرة الخارجة؟`,ans:+F(P1*e/100),unit:'kW',sol:`P₂ = η × P₁ = ${e}/100 × ${P1} = ${F(P1*e/100)} kW`}});
+
+/* D */
+const VL=[1000,11000,33000,132000,400000],P=20e6,R=10;let seenD={};
+const tkD=B.tasks($('tkD'),[{t:'انقلوا <span dir="ltr">20MW</span> بفولطية <span dir="ltr">1kV</span> فقط: كم يصل إلى المدينة؟',ok:()=>seenD.lo},{t:'ارفعوا فولطية الخط إلى <span dir="ltr">400kV</span> وقارنوا الضائع.',ok:()=>seenD.hi}]);
+function drawD(){const V=VL[+$('vD').value],I=P/V,loss=Math.min(P,I*I*R),got=P-loss,k=got/P;let h=DF;
+ h+=`<rect x="40" y="380" width="120" height="160" fill="#5a6774"/><rect x="60" y="300" width="30" height="80" fill="#5a6774"/>`+T(100,580,'محطة التوليد',18,'#9db0c8');
+ h+=`<rect x="200" y="420" width="60" height="80" rx="6" fill="#7a1b2b"/>`+T(230,530,'رافعة',16,'#ff9aa8');
+ for(const x of[350,520,690])h+=`<path d="M${x} 540 L${x-30} 260 H${x+30} Z" fill="none" stroke="#9aa8b5" stroke-width="5"/><line x1="${x-50}" y1="280" x2="${x+50}" y2="280" stroke="#9aa8b5" stroke-width="5"/>`;
+ const glow=Math.min(1,loss/P*1.2);h+=`<path d="M260 440 Q 350 300 350 280 Q 435 330 520 280 Q 605 330 690 280 Q 760 320 800 440" fill="none" stroke="${glow>.3?'#ff5c3a':'#c8743a'}" stroke-width="${4+8*glow}" opacity="${.6+.4*glow}"/>`;
+ if(glow>.05)h+=T(520,240,'🔥 حرارة ضائعة في الأسلاك',20,'#ff9aa8');
+ h+=`<rect x="790" y="420" width="60" height="80" rx="6" fill="#1f6f78"/>`+T(820,530,'خافضة',16,'#7ddc9a');
+ for(let i=0;i<4;i++)h+=`<rect x="${870+(i%2)*55}" y="${360+Math.floor(i/2)*90}" width="45" height="80" fill="#13243a" stroke="#35507a"/>`+bulb(892+(i%2)*55,390+Math.floor(i/2)*90,k).replace(/r="34"/g,'r="12"').replace(/width="36" height="24"/,'width="0" height="0"');
+ h+=T(500,650,`I = P/V = ${(P/1e6)}MW ÷ ${V>=1000?V/1000+'kV':V+'V'} = ${F(I)} A`,22,'#ffd9a8')+T(500,700,`P_lost = I²R = ${F(loss/1e6)} MW  /  20 MW`,22,loss>P*.3?'#ff9aa8':'#7dffb0');
+ $('labD').innerHTML=h;$('vDo').textContent=(V/1000)+' kV';$('dI').textContent=F(I)+' A';$('dL').textContent=F(loss/1e6)+' MW';$('dP').textContent=F(got/1e6)+' MW';
+ if(V===1000)seenD.lo=1;if(V===400000&&seenD.lo)seenD.hi=1;$('cD').classList.toggle('show',tkD.upd())}
+$('vD').oninput=drawD;drawD();
+
+const wz=y=>y?` <span class="wz">وزاري ${y}</span>`:'';
+$('qas').innerHTML=[
+ ['س','ما المقصود بالمحولة الكهربائية؟ وما مبدأ عملها؟','جهاز يعمل على رفع الفولطية المتناوبة أو خفضها (فيقل التيار أو يزداد)، ويعمل وفق مبدأ <b>الحث المتبادل</b> بين ملفين.',''],
+ ['علل','لا تعمل المحولة الكهربائية على التيار المستمر.','لأن التيار المستمر ثابت المقدار والاتجاه، فلا يحدث تغير في المجال المغناطيسي داخل القلب الحديدي، فلا يتولد تيار محتث في الملف الثانوي.','2025 د1'],
+ ['علل','تُنقل الطاقة الكهربائية لمسافات بعيدة بفولطية عالية وتيار واطئ.','لتقليل الخسائر التي تحصل بسبب المقاومة الكبيرة لأسلاك النقل.','2025 د2'],
+ ['س','ما نوعا خسائر القدرة في المحولة؟','خسائر ناتجة عن مقاومة أسلاك الملفين، وخسارة التيارات الدوامة.','2018 د2 · 2023 د1'],
+ ['علل','يصنع قلب المحولة من صفائح رقيقة من الحديد المطاوع معزولة ومكبوسة.','لتقليل الخسائر الناتجة عن التيارات الدوامة.','2019 د1 · 2024 د1'],
+ ['س','ماذا نعني أن المحولة مثالية؟','لا يحدث فيها ضياع في الطاقة في أسلاك الملفين والقلب الحديدي: <span dir="ltr">P₁ = P₂</span> و <span dir="ltr">η = 100%</span>.',''],
+ ['س','متى تكون المحولة رافعة ومتى تكون خافضة بالاعتماد على نسبة التحويل؟','رافعة إذا كانت نسبة التحويل أكبر من واحد، وخافضة إذا كانت أقل من واحد.','2019 د2']
+].map(q=>`<div class="qa"><button><span class="b">${q[0]}</span><span>${q[1]}${wz(q[3])}</span></button><div class="in">${q[2]}</div></div>`).join('');
+B.quiz($('quiz'),[
+ ['التيار المتناوب في الملف الثانوي للمحولة يتولد بواسطة:',['مجال كهربائي متغير','مجال متغير خلال قلب الحديد','قلب حديد للمحولة','حركة الملف'],1],
+ ['النسبة بين فولطية الملف الثانوي والابتدائي لا تعتمد على:',['نسبة عدد اللفات','مقاومة أسلاك الملفين','الفولطية الخارجة','فولطية الابتدائي'],1],
+ ['محولة مثالية N₁=800 وN₂=200 وتيار الثانوي 40A، فإن تيار الابتدائي:',['80A','10A','160A','8000A'],1],
+ ['محولة N₂=300 وN₁=6000 وV₁=240V، فإن فولطية الثانوي:',['12V','24V','80V','4800V'],0,'2025 تمهيدي'],
+ ['محولة كفاءتها 80% والقدرة الخارجة 4.8kW، فإن القدرة الداخلة:',['3.84kW','5kW','6kW','8kW'],2,'2022 د1 · 2025 د1'],
+ ['في بداية خطوط نقل القدرة عند محطة الإرسال تستعمل:',['محولة خافضة','محولة رافعة','بطارية','مولد مستمر'],1]],$('score'));
+B.init();
+}
+</script>
+</body>
+</html>
